@@ -71,6 +71,7 @@ typedef enum _DSMgr_EventId_t {
 	IARM_BUS_DSMGR_EVENT_DISPLAY_FRAMRATE_PRECHANGE,   /*!< Frame rate pre change */
 	IARM_BUS_DSMGR_EVENT_DISPLAY_FRAMRATE_POSTCHANGE,     /*!< Frame rate post change */
         IARM_BUS_DSMGR_EVENT_AUDIO_PORT_STATE,  /*!< Audio Port Init State */
+        IARM_BUS_DSMGR_EVENT_SLEEP_MODE_CHANGED,           /*!< Sleep Mode Change Event*/
 	IARM_BUS_DSMGR_EVENT_MAX,					       /*!< Max Event  */
 } IARM_Bus_DSMgr_EventId_t;
 
@@ -161,6 +162,10 @@ typedef struct _DSMgr_EventData_t {
         {
         	dsHdcpProtocolVersion_t  protocolVersion;
         }HDCPProtocolVersion;
+        struct _SLEEP_MODE_DATA
+        {
+            dsSleepMode_t sleepMode;
+        }sleepModeInfo;
 
         struct _AUDIO_LEVEL_DATA
         {

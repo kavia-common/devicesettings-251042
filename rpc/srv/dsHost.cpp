@@ -47,6 +47,7 @@
 #include <dlfcn.h>
 
 #include "safec_lib.h"
+#include "dsMgr.h"
 
 static int m_isInitialized = 0;
 static pthread_mutex_t hostLock = PTHREAD_MUTEX_INITIALIZER;
@@ -128,6 +129,10 @@ IARM_Result_t _dsSetPreferredSleepMode(void *arg)
         
         device::HostPersistence::getInstance().persistHostProperty("Power.Mode",enumToString(param->mode));
         _SleepMode  = param->mode;
+        IARM_Bus_DSMgr_EventData_t eventData;
+        eventData.data.sleepModeInfo.sleepMode = _SleepMode;
+        IARM_Bus_BroadcastEvent(IARM_BUS_DSMGR_NAME,(IARM_EventId_t)IARM_BUS_DSMGR_EVENT_SLEEP_MODE_CHANGED,(void *)&eventData, sizeof(eventData));
+        printf("callaing IARM_BUS_DSMGR_EVENT_SLEEP_MODE_CHANGED :%d \n",_SleepMode);
         ret = IARM_RESULT_SUCCESS;
     }
     catch(...)
