@@ -275,6 +275,7 @@ typedef enum _dsAudioCapabilities_t {
     dsAUDIOSUPPORT_DAD = 0x08,
     dsAUDIOSUPPORT_DAPv2 = 0x10,
     dsAUDIOSUPPORT_MS12 = 0x20,
+    dsAUDIOSUPPORT_MS12V2 = 0x40,
     dsAUDIOSUPPORT_Invalid = 0x80,
 } dsAudioCapabilities_t;
 
