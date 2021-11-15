@@ -269,6 +269,36 @@ extern "C" {
 #define IARM_BUS_DSMGR_API_dsResetSurroundVirtualizer  "dsResetSurroundVirtualizer"
 #define IARM_BUS_DSMGR_API_dsResetVolumeLeveller       "dsResetVolumeLeveller"
 
+#define IARM_BUS_DSMGR_API_SetStandbyVideoState "SetStandbyVideoState"
+#define IARM_BUS_DSMGR_API_GetStandbyVideoState "GetStandbyVideoState"
+#define IARM_BUS_DSMGR_API_SetAvPortState       "SetAvPortState"
+#define IARM_BUS_DSMGR_API_SetLEDStatus         "SetLEDStatus"
+#define IARM_BUS_DSMGR_API_SetRebootConfig         "SetRebootConfig"
+#define DSMGR_MAX_VIDEO_PORT_NAME_LENGTH 16
+#define PWRMGR_MAX_REBOOT_REASON_LENGTH 100
+
+typedef struct _dsMgrStandbyVideoStateParam_t{
+     char port[DSMGR_MAX_VIDEO_PORT_NAME_LENGTH]; 
+     int isEnabled;
+     int result;
+} dsMgrStandbyVideoStateParam_t;
+
+typedef struct _dsMgrRebootConfigParam_t{
+     char reboot_reason_custom[PWRMGR_MAX_REBOOT_REASON_LENGTH];
+     int powerState;
+     int result;
+} dsMgrRebootConfigParam_t;
+
+typedef struct _dsMgrAVPortStateParam_t{
+     int avPortPowerState;
+     int result;
+} dsMgrAVPortStateParam_t;
+
+typedef struct _dsMgrLEDStatusParam_t{
+     int ledState;
+     int result;
+} dsMgrLEDStatusParam_t;
+
 typedef struct _dsAudioGetHandleParam_t {
 	dsAudioPortType_t type;
 	int index;
