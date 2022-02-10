@@ -450,9 +450,37 @@ IARM_Result_t _dsForceDisableHDR(void *arg)
     _DEBUG_ENTER();
 
     IARM_BUS_Lock(lock);
+
+    typedef dsError_t (*dsDisableHDRSupportFunc_t)(int handle, bool enable);
+    static dsDisableHDRSupportFunc_t func = 0;
+    if (func == 0) {
+        void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
+        if (dllib) {
+            func = (dsDisableHDRSupportFunc_t)dlsym(dllib, "dsForceDisableHDRSupport");
+            if (func) {
+                printf("dsForceDisableHDRSupport() is defined and loaded\r\n");
+            }
+            else {
+                printf("dsForceDisableHDRSupport() is not defined\r\n");
+            }
+            dlclose(dllib);
+        }
+        else {
+            printf("dsForceDisableHDRSupport() Opening RDK_DSHAL_NAME [%s] failed\r\n", RDK_DSHAL_NAME);
+        }
+    }
     
     dsForceDisableHDRParam_t *param = (dsForceDisableHDRParam_t *)arg;
 	param->result = dsERR_NONE;
+
+    if(0 != func )
+    {
+        param->result = func(param->handle, param->disable);
+        printf("dsForceDisableHDRSupport() enable:%d \n",param->disable);
+    }
+    else {
+        param->disable = 0;
+    }
 
 	force_disable_hdr = param->disable;
 	if(force_disable_hdr)
