@@ -1105,6 +1105,14 @@ typedef enum tv_hdmi_edid_version_e {
     HDMI_EDID_VER_MAX,
 } tv_hdmi_edid_version_t;
 
+/**
+ * @brief Structure that captures Supported Game Features list
+ */
+#define MAX_FEATURE_LIST_BUFFER_LEN 1024
+typedef struct _dsSupportedGameFeatureList_t {
+    char gameFeatureList[MAX_FEATURE_LIST_BUFFER_LEN];     // buffer containing the list of comma separated supported game features (e.g: "allm")
+    int gameFeatureCount;                                // Total number of supported game features
+} dsSupportedGameFeatureList_t;
 
 typedef enum _dsAudioPortState {
    dsAUDIOPORT_STATE_UNINITIALIZED,

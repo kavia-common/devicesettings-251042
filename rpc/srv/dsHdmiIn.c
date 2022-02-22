@@ -103,11 +103,14 @@ IARM_Result_t _dsGetEDIDBytesInfo (void *arg);
 IARM_Result_t _dsGetHDMISPDInfo (void *arg);
 IARM_Result_t _dsSetEdidVersion (void *arg);
 IARM_Result_t _dsGetEdidVersion (void *arg);
+IARM_Result_t _dsGetAllmStatus (void *arg);
+IARM_Result_t _dsGetSupportedGameFeaturesList (void *arg);
 
 void _dsHdmiInConnectCB(dsHdmiInPort_t port, bool isPortConnected);
 void _dsHdmiInSignalChangeCB(dsHdmiInPort_t port, dsHdmiInSignalStatus_t sigStatus);
 void _dsHdmiInStatusChangeCB(dsHdmiInStatus_t inputStatus);
 void _dsHdmiInVideoModeUpdateCB(dsHdmiInPort_t port, dsVideoPortResolution_t videoResolution);
+void _dsHdmiInAllmChangeCB(dsHdmiInPort_t port, bool allm_mode);
 
 static dsHdmiInCap_t hdmiInCap_gs;
 
@@ -297,6 +300,68 @@ static dsError_t getEdidVersion (int iHdmiPort, int *iEdidVersion) {
     return eRet;
 }
 
+static dsError_t getAllmStatus (int iHdmiPort, bool *allmStatus) {
+    dsError_t eRet = dsERR_GENERAL;
+    typedef dsError_t (*dsGetAllmStatus_t)(int iHdmiPort, bool *allmStatus);
+    static dsGetAllmStatus_t dsGetAllmStatusFunc = 0;
+    if (dsGetAllmStatusFunc == 0) {
+       void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
+       if (dllib) {
+            dsGetAllmStatusFunc = (dsGetAllmStatus_t) dlsym(dllib, "dsGetAllmStatus");
+            if(dsGetAllmStatusFunc == 0) {
+                printf("%s:%d dsGetAllmStatus (int) is not defined %s\r\n", __FUNCTION__, __LINE__, dlerror());
+            }
+            else {
+                printf("%s:%d dsGetAllmStatusFunc loaded\r\n", __FUNCTION__, __LINE__);
+            }
+            dlclose(dllib);
+        }
+        else {
+            printf("%s:%d dsGetAllmStatus  Opening RDK_DSHAL_NAME [%] failed %s\r\n",
+                   __FUNCTION__, __LINE__, RDK_DSHAL_NAME, dlerror());
+        }
+    }
+    if (0 != dsGetAllmStatusFunc) {
+        eRet = dsGetAllmStatusFunc (iHdmiPort, allmStatus);
+        printf("[srv] %s: dsGetAllmStatusFunc eRet: %d \r\n", __FUNCTION__, eRet);
+    }
+    else {
+        printf("%s:  dsGetAllmStatusFunc = %p\n", __FUNCTION__, dsGetAllmStatusFunc);
+    }
+    return eRet;
+}
+
+static dsError_t getSupportedGameFeaturesList (dsSupportedGameFeatureList_t *fList) {
+    dsError_t eRet = dsERR_GENERAL;
+    typedef dsError_t (*dsGetSupportedGameFeaturesList_t)(dsSupportedGameFeatureList_t *fList);
+    static dsGetSupportedGameFeaturesList_t dsGetSupportedGameFeaturesListFunc = 0;
+    if (dsGetSupportedGameFeaturesListFunc == 0) {
+       void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
+       if (dllib) {
+            dsGetSupportedGameFeaturesListFunc = (dsGetSupportedGameFeaturesList_t) dlsym(dllib, "dsGetSupportedGameFeaturesList");
+            if(dsGetSupportedGameFeaturesListFunc == 0) {
+                printf("%s:%d dsGetSupportedGameFeaturesList (int) is not defined %s\r\n", __FUNCTION__, __LINE__, dlerror());
+            }
+            else {
+                printf("%s:%d dsGetSupportedGameFeaturesList loaded\r\n", __FUNCTION__, __LINE__);
+            }
+            dlclose(dllib);
+        }
+        else {
+            printf("%s:%d dsGetSupportedGameFeaturesList  Opening RDK_DSHAL_NAME [%] failed %s\r\n",
+                   __FUNCTION__, __LINE__, RDK_DSHAL_NAME, dlerror());
+        }
+    }
+    if (0 != dsGetSupportedGameFeaturesListFunc) {
+        eRet = dsGetSupportedGameFeaturesListFunc (fList);
+        printf("[srv] %s: dsGetSupportedGameFeaturesListFunc eRet: %d \r\n", __FUNCTION__, eRet);
+    }
+    else {
+        printf("%s:  dsGetSupportedGameFeaturesListFunc = %p\n", __FUNCTION__, dsGetSupportedGameFeaturesListFunc);
+    }
+    return eRet;
+}
+
 IARM_Result_t dsHdmiInMgr_init()
 {
     _dsHdmiInInit(NULL);
@@ -393,6 +458,26 @@ IARM_Result_t _dsHdmiInInit(void *arg)
              videoModeUpdateCBFunc(_dsHdmiInVideoModeUpdateCB);
         }
 
+        typedef dsError_t (*dsHdmiInRegisterAllmChangeCB_t)(dsHdmiInAllmChangeCB_t CBFunc);
+        static dsHdmiInRegisterAllmChangeCB_t allmChangeCBFunc = 0;
+        if (allmChangeCBFunc == 0) {
+            void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
+            if (dllib) {
+                allmChangeCBFunc = (dsHdmiInRegisterAllmChangeCB_t) dlsym(dllib, "dsHdmiInRegisterAllmChangeCB");
+                if(statusChangeCBFunc == 0) {
+                    printf("dsHdmiInRegisterAllmChangeCB(dsHdmiInAllmChangeCB_t) is not defined\r\n");
+                }
+                dlclose(dllib);
+            }
+            else {
+                printf("Opening RDK_DSHAL_NAME [%s] failed\r\n", RDK_DSHAL_NAME);
+            }
+        }
+
+        if(allmChangeCBFunc) {
+            allmChangeCBFunc(_dsHdmiInAllmChangeCB);
+        }
+
 #endif
         IARM_Bus_RegisterCall(IARM_BUS_DSMGR_API_dsHdmiInTerm,                  _dsHdmiInTerm);
         IARM_Bus_RegisterCall(IARM_BUS_DSMGR_API_dsHdmiInGetNumberOfInputs,     _dsHdmiInGetNumberOfInputs);
@@ -407,6 +492,8 @@ IARM_Result_t _dsHdmiInInit(void *arg)
         IARM_Bus_RegisterCall(IARM_BUS_DSMGR_API_dsGetHDMISPDInfo,              _dsGetHDMISPDInfo);
         IARM_Bus_RegisterCall(IARM_BUS_DSMGR_API_dsSetEdidVersion,              _dsSetEdidVersion);
         IARM_Bus_RegisterCall(IARM_BUS_DSMGR_API_dsGetEdidVersion,              _dsGetEdidVersion);
+        IARM_Bus_RegisterCall(IARM_BUS_DSMGR_API_dsGetAllmStatus,               _dsGetAllmStatus);
+        IARM_Bus_RegisterCall(IARM_BUS_DSMGR_API_dsGetSupportedGameFeaturesList,_dsGetSupportedGameFeaturesList);
 
         int itr = 0;
         bool isARCCapable = false;
@@ -688,6 +775,20 @@ void _dsHdmiInVideoModeUpdateCB(dsHdmiInPort_t port, dsVideoPortResolution_t vid
 
 }
 
+void _dsHdmiInAllmChangeCB(dsHdmiInPort_t port, bool allm_mode)
+{
+    IARM_Bus_DSMgr_EventData_t hdmi_in_allmMode_eventData;
+    __TIMESTAMP();
+    printf("%s:%d - HDMI In ALLM Mode update!!!!!! Port: %d, ALLM Mode: %d\r\n", __FUNCTION__,__LINE__,port, allm_mode);
+    hdmi_in_allmMode_eventData.data.hdmi_in_allm_mode.port = port;
+    hdmi_in_allmMode_eventData.data.hdmi_in_allm_mode.allm_mode = allm_mode;
+
+    IARM_Bus_BroadcastEvent(IARM_BUS_DSMGR_NAME,
+                                (IARM_EventId_t)IARM_BUS_DSMGR_EVENT_HDMI_IN_ALLM_STATUS,
+                                (void *)&hdmi_in_allmMode_eventData,
+                                sizeof(hdmi_in_allmMode_eventData));
+
+}
 
 IARM_Result_t _dsGetEDIDBytesInfo (void *arg) 
 {
@@ -761,6 +862,38 @@ IARM_Result_t _dsGetEdidVersion (void *arg)
     param->result = getEdidVersion (param->iHdmiPort, &edidVer);
     param->iEdidVersion = edidVer;
     printf("[srv] %s: dsGetEdidVersion edidVer: %d\r\n", __FUNCTION__, param->iEdidVersion);
+    IARM_BUS_Unlock(lock);
+    return IARM_RESULT_SUCCESS;
+}
+
+IARM_Result_t _dsGetAllmStatus (void *arg)
+{
+    bool allmStatus = false;
+    _DEBUG_ENTER();
+
+    dsAllmStatusParam_t *param = (dsAllmStatusParam_t *) arg;
+    IARM_BUS_Lock(lock);
+    param->result = getAllmStatus (param->iHdmiPort, &allmStatus);
+    param->allmStatus = allmStatus;
+    printf("[srv] %s: dsGetAllmStatus allmStatus: %d\r\n", __FUNCTION__, param->allmStatus);
+    IARM_BUS_Unlock(lock);
+    return IARM_RESULT_SUCCESS;
+}
+
+IARM_Result_t _dsGetSupportedGameFeaturesList (void *arg)
+{
+    dsSupportedGameFeatureList_t    fList;
+    _DEBUG_ENTER();
+
+    dsSupportedGameFeatureListParam_t *param = (dsSupportedGameFeatureListParam_t *) arg;
+    IARM_BUS_Lock(lock);
+    param->result = getSupportedGameFeaturesList (&fList);
+    param->featureList.gameFeatureCount = fList.gameFeatureCount;
+    strncpy(param->featureList.gameFeatureList,fList.gameFeatureList,MAX_PROFILE_LIST_BUFFER_LEN);
+
+    printf("%s: Total number of supported game features: %d\n",__FUNCTION__, fList.gameFeatureCount);
+    printf("%s: Supported Game Features List: %s\n",__FUNCTION__, fList.gameFeatureList);
+
     IARM_BUS_Unlock(lock);
     return IARM_RESULT_SUCCESS;
 }

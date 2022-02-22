@@ -580,7 +580,6 @@ void HdmiInput::setEdidVersion (int iHdmiPort, int iEdidVersion) {
 }
 
 void HdmiInput::getEdidVersion (int iHdmiPort, int *iEdidVersion) {
-
     printf ("HdmiInput::getEdidVersion \r\n");
     dsError_t ret = dsGetEdidVersion (iHdmiPort, iEdidVersion);
     if (ret != dsERR_NONE)
@@ -588,6 +587,40 @@ void HdmiInput::getEdidVersion (int iHdmiPort, int *iEdidVersion) {
         throw Exception(ret);
     }
     printf ("%s:%d - EDID Version = %d\n", __PRETTY_FUNCTION__, __LINE__, *iEdidVersion);
+}
+
+void HdmiInput::getHdmiALLMStatus (int iHdmiPort, bool *allmStatus) {
+    printf ("HdmiInput::getHdmiALLMStatus \r\n");
+    dsError_t ret = dsGetAllmStatus (iHdmiPort, allmStatus);
+    if (ret != dsERR_NONE)
+    {
+        throw Exception(ret);
+    }
+    printf ("%s:%d - ALLM Status = %d\n", __FUNCTION__, __LINE__, *allmStatus);
+}
+
+void HdmiInput::getSupportedGameFeatures (std::vector<std::string> &featureList) {
+    dsError_t ret = dsERR_NONE;
+
+    dsSupportedGameFeatureList_t feList;
+    ret = dsGetSupportedGameFeaturesList(&feList);
+    if ( ret != dsERR_NONE)
+    {
+        throw Exception(ret);
+    }
+
+    char* token;
+
+    token = strtok(feList.gameFeatureList, ",");
+    while(token != NULL) {
+        featureList.emplace_back(token);
+        token = strtok(NULL, ",");
+    }
+
+    if(featureList.size() != feList.gameFeatureCount){
+        printf ("%s:%d - Number of Supported Game Features in list doesn't match with count from HAL", __FUNCTION__, __LINE__);
+        throw Exception(dsERR_GENERAL);
+    }
 }
 
 }

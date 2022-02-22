@@ -90,7 +90,9 @@ public:
     void getHDMISPDInfo (int iHdmiPort, std::vector<uint8_t> &data);
     void setEdidVersion (int iHdmiPort, int iEdidVersion);
     void getEdidVersion (int iHdmiPort, int *iEdidVersion);
-    
+    void getHdmiALLMStatus (int iHdmiPort, bool *allmStatus);
+    void getSupportedGameFeatures (std::vector<std::string> &featureList);
+
 private:
     HdmiInput ();           /* default constructor */
     virtual ~HdmiInput ();  /* destructor */

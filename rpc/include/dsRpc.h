@@ -234,6 +234,8 @@ extern "C" {
 #define IARM_BUS_DSMGR_API_dsGetHDMISPDInfo             "dsGetHDMISPDInfo"
 #define IARM_BUS_DSMGR_API_dsSetEdidVersion             "dsSetEdidVersion"
 #define IARM_BUS_DSMGR_API_dsGetEdidVersion             "dsGetEdidVersion"
+#define IARM_BUS_DSMGR_API_dsGetAllmStatus              "dsGetAllmStatus"
+#define IARM_BUS_DSMGR_API_dsGetSupportedGameFeaturesList              "dsGetSupportedGameFeaturesList"
 
 /*
  * Declare RPC COMPOSITE INPUT API names
@@ -942,6 +944,19 @@ typedef struct _dsGetHDMIARCPortIdParam_t {
         dsError_t result;
         int portId;
 } dsGetHDMIARCPortIdParam_t;
+
+typedef struct _dsAllmStatusParam_t
+{
+    dsError_t               result;
+    int                     iHdmiPort;
+    bool                    allmStatus;
+}dsAllmStatusParam_t;
+
+typedef struct _dsSupportedGameFeatureListParam_t
+{
+    dsError_t                       result;
+    dsSupportedGameFeatureList_t    featureList;
+}dsSupportedGameFeatureListParam_t;
 
 #ifdef __cplusplus
 }

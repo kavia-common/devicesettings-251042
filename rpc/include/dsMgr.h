@@ -55,6 +55,7 @@ typedef enum _DSMgr_EventId_t {
 	IARM_BUS_DSMGR_EVENT_HDMI_IN_SIGNAL_STATUS,    /*!< HDMI IN signal status change event */
 	IARM_BUS_DSMGR_EVENT_HDMI_IN_STATUS,          /*!< HDMI IN status change event */
 	IARM_BUS_DSMGR_EVENT_HDMI_IN_VIDEO_MODE_UPDATE,          /*!< HDMI IN video mode update event */
+	IARM_BUS_DSMGR_EVENT_HDMI_IN_ALLM_STATUS,          /*!< HDMI IN ALLM mode update event */
 	IARM_BUS_DSMGR_EVENT_COMPOSITE_IN_HOTPLUG,         /*!< COMPOSITE IN HPD change event */
 	IARM_BUS_DSMGR_EVENT_COMPOSITE_IN_SIGNAL_STATUS,    /*!< COMPOSITE IN signal status change event */
 	IARM_BUS_DSMGR_EVENT_COMPOSITE_IN_STATUS,          /*!< COMPOSITE IN status change event */
@@ -202,6 +203,12 @@ typedef struct _DSMgr_EventData_t {
         {
            dsAudioPortState_t audioPortState;
         }AudioPortStateInfo;
+
+        struct _HDMI_IN_ALLM_MODE_DATA{
+         /* Declare HDMI In ALLM Mode*/
+            dsHdmiInPort_t port;
+            bool allm_mode;
+        }hdmi_in_allm_mode; /*HDMI in ALLM Mode change*/
 
     } data;
 }IARM_Bus_DSMgr_EventData_t;

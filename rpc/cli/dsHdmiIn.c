@@ -388,5 +388,49 @@ dsError_t dsGetEdidVersion (int iHdmiPort, int *iEdidVersion)
     return dsERR_GENERAL;
 }
 
+dsError_t dsGetAllmStatus (int iHdmiPort, bool *allmStatus)
+{
+    _DEBUG_ENTER();
+
+    dsAllmStatusParam_t param;
+    IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
+    param.iHdmiPort = iHdmiPort;
+    rpcRet = IARM_Bus_Call (IARM_BUS_DSMGR_NAME,
+                            (char *)IARM_BUS_DSMGR_API_dsGetAllmStatus,
+                            (void *)&param,
+                            sizeof(param));
+
+    if (IARM_RESULT_SUCCESS == rpcRet)
+    {
+        *allmStatus =  param.allmStatus;
+        printf ("[cli] %s: dsGetAllmStatus ALLM Status: %d \r\n", __FUNCTION__, param.allmStatus);
+        return param.result;
+    }
+    printf("%s:%d - dsERR_GENERAL\n", __FUNCTION__,__LINE__);
+    return dsERR_GENERAL;
+}
+
+dsError_t dsGetSupportedGameFeaturesList (dsSupportedGameFeatureList_t *feature)
+{
+    _DEBUG_ENTER();
+
+    dsSupportedGameFeatureListParam_t param;
+    IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
+    rpcRet = IARM_Bus_Call (IARM_BUS_DSMGR_NAME,
+                            (char *)IARM_BUS_DSMGR_API_dsGetSupportedGameFeaturesList,
+                            (void *)&param,
+                            sizeof(param));
+
+    if (IARM_RESULT_SUCCESS == rpcRet)
+    {
+        feature->gameFeatureCount = param.featureList.gameFeatureCount;
+        strncpy(feature->gameFeatureList, param.featureList.gameFeatureList, MAX_FEATURE_LIST_BUFFER_LEN);
+        printf ("[cli] %s: dsGetSupportedGameFeaturesList: %s count:%d \r\n",
+                __FUNCTION__, param.featureList.gameFeatureList, param.featureList.gameFeatureCount);
+        return param.result;
+    }
+    printf("%s:%d - dsERR_GENERAL\n", __FUNCTION__,__LINE__);
+    return dsERR_GENERAL;
+}
 /** @} */
 /** @} */

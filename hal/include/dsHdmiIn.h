@@ -267,6 +267,20 @@ typedef void (*dsHdmiInStatusChangeCB_t)(dsHdmiInStatus_t inputStatus);
 typedef void (*dsHdmiInVideoModeUpdateCB_t)(dsHdmiInPort_t port, dsVideoPortResolution_t videoResolution);
 
 /**
+ * @brief Callback function used to notify applications of HDMI Input ALLM Mode
+ *
+ * HAL Implementation should call this method to deliver HDMI Input ALLM Mode
+ * to the application (e.g. port, allm_mode(true/false) etc. for HDMI In ports).
+ *
+ * @param port                HDMI Input port.
+ * @param allm_mode           ALLM Mode of HDMI In Port.
+ *
+ *
+ * @return None.
+ */
+typedef void (*dsHdmiInAllmChangeCB_t)(dsHdmiInPort_t port, bool allm_mode);
+
+/**
  * @brief Register for the HDMI Input hot plug event.
  * 
  * This function is used to register for the HDMI Input hot plug event.
@@ -310,13 +324,25 @@ dsError_t dsHdmiInRegisterStatusChangeCB (dsHdmiInStatusChangeCB_t CBFunc);
  */
 dsError_t dsHdmiInRegisterVideoModeUpdateCB(dsHdmiInVideoModeUpdateCB_t CBFunc);
 
+/**
+ * @brief Register for the HDMI Input ALLM Mode Change event.
+ *
+ * This function is used to register for the HDMI Input ALLM Mode Change event.
+ *
+ * @param[in] CBFunc HDMI Input ALLM Mode change callback function.
+ * @return Device Settings error code
+ * @retval    ::dsError_t
+ */
+dsError_t dsHdmiInRegisterAllmChangeCB (dsHdmiInAllmChangeCB_t CBFunc);
+
 bool dsIsHdmiARCPort (int iPort);
 
 dsError_t dsGetEDIDBytesInfo (int iHdmiPort, unsigned char **edid, int *length);
 dsError_t dsGetHDMISPDInfo (int iHdmiPort, unsigned char **data);
 dsError_t dsSetEdidVersion (int iHdmiPort, int iEdidVersion);
 dsError_t dsGetEdidVersion (int iHdmiPort, int *iEdidVersion);
-
+dsError_t dsGetAllmStatus (int iHdmiPort, bool *allmStatus);
+dsError_t dsGetSupportedGameFeaturesList (dsSupportedGameFeatureList_t* features);
 /* End of DSHAL_HdmiIn_API doxygen group */
 /**
  * @}
