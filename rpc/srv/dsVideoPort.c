@@ -764,7 +764,7 @@ IARM_Result_t _dsGetResolution(void *arg)
 			__TIMESTAMP();printf("Reading HDMI  persistent resolution %s\r\n",_Resolution.c_str());
 		}
 		else{
-			dsError_t error = dsGetResolution(_VPortType,resolution);
+			dsError_t error = dsGetResolution(param->handle,resolution);
 			if(error == dsERR_NONE) {
 				_Resolution = resolution->name;
 				__TIMESTAMP();printf("ResOverride platform reported resolution is: %s. Cached resolution is: %s\r\n",_Resolution.c_str(), _dsHDMIResolution.c_str());
