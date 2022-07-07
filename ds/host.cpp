@@ -861,6 +861,34 @@ namespace device
        return strDefaultVideoPortName;
    }
 
+   std::string  Host::getDefaultAudioPortName()
+   {
+       std::string strDefaultAudioPortName = "HDMI0";
+       bool isDefaultPortfound = false;
+       List<AudioOutputPortType> aTypes = AudioOutputPortConfig::getInstance().getSupportedTypes();
+       for (size_t i = 0; i < aTypes.size(); i++) {
+           List<AudioOutputPort> aPorts = aTypes.at(i).getPorts();
+           for (size_t j = 0; j < aPorts.size(); j++) {
+               string portName  = aPorts.at(j).getName();
+               /*By default assign first port as default port*/
+               if (0==i && 0==j) {
+                   strDefaultAudioPortName.assign (portName);
+               }
+               /*If HDMI0/SPEAKER0 present assign it as default video port*/
+               if (portName.find("HDMI0") != string::npos || portName.find("SPEAKER0") != string::npos) {
+                   strDefaultAudioPortName.assign (portName);
+                   isDefaultPortfound = true;
+                   break;
+               }
+           }
+           if (isDefaultPortfound) {
+               break;
+           }
+       }
+
+       return strDefaultAudioPortName;
+   }
+
 }
 
 

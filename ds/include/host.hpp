@@ -100,6 +100,7 @@ public:
     void getSecondaryLanguage(std::string &sLang);
     bool isHDMIOutPortPresent();
     std::string getDefaultVideoPortName();
+    std::string getDefaultAudioPortName();
     void getCurrentAudioFormat(dsAudioFormat_t &audioFormat);
 
 private:
