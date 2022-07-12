@@ -522,8 +522,8 @@ void AudioConfigInit()
                             }
                     }
                     m_audioDelayOffset = atoi(_AudioDelayOffset.c_str());
-                    if (dsSetAudioDelayFunc(handle, m_audioDelayOffset) == dsERR_NONE) {
-                        printf("Port %s: Initialized audio delay : %d\n","HDMI_ARC0", m_audioDelayOffset);
+                    if (dsSetAudioDelayOffsetFunc(handle, m_audioDelayOffset) == dsERR_NONE) {
+                        printf("Port %s: Initialized audio delay offset : %d\n","HDMI_ARC0", m_audioDelayOffset);
                     }
                 }
             }
