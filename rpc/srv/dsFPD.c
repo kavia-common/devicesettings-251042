@@ -672,7 +672,7 @@ IARM_Result_t _dsSetFPState(void *arg)
                 if(dsStatus == dsERR_NONE)
                 {
 		    if(param->eIndicator == dsFPD_INDICATOR_POWER)
-			INT_INFO("_dsSetFPState Setting Power LED to OFF with Brightness %d \r\n",_dsPowerBrightness);  //CID:127891 - Print_args
+			INT_INFO("_dsSetFPState Setting Power LED to OFF with Brightness 0 \r\n");  //CID:127891 - Print_args
 
 		    srvFPDSettings[param->eIndicator].state = param->state;
                 }
