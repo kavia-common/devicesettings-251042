@@ -696,60 +696,6 @@ void AudioConfigInit()
         }
     }
 
-
-    typedef dsError_t (*dsSetAudioAtmosOutputMode_t)(int handle, bool enable);
-    static dsSetAudioAtmosOutputMode_t dsSetAudioAtmosOutputModeFunc = 0;
-    if (dsSetAudioAtmosOutputModeFunc == 0) {
-        dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
-        if (dllib) {
-            dsSetAudioAtmosOutputModeFunc = (dsSetAudioAtmosOutputMode_t) dlsym(dllib, "dsSetAudioAtmosOutputMode");
-            if (dsSetAudioAtmosOutputModeFunc) {
-                printf("dsSetAudioAtmosOutputMode_t (int handle, bool enable ) is defined and loaded\r\n");
-                std::string _AudioAtmosOutputMode("FALSE");
-                bool m_audioAtmosOutputMode = false;
-                try {
-                    _AudioAtmosOutputMode = device::HostPersistence::getInstance().getProperty("audio.AtmosOutputMode");
-                }
-                catch(...) {
-                    try {
-                        printf("audio.AtmosOutputMode not found in persistence store. Try system default\n");
-                        _AudioAtmosOutputMode = device::HostPersistence::getInstance().getDefaultProperty("audio.AtmosOutputMode");
-                    }
-                    catch(...) {
-                        _AudioAtmosOutputMode = "FALSE";
-                    }
-                }
-                if (_AudioAtmosOutputMode == "TRUE") { 
-                    m_audioAtmosOutputMode = true;
-                }
-                else {
-                    m_audioAtmosOutputMode = false;
-                }
-//SPEAKER init
-                handle = 0;
-                if(dsGetAudioPort(dsAUDIOPORT_TYPE_SPEAKER,0,&handle) == dsERR_NONE) {
-                    if (dsSetAudioAtmosOutputModeFunc(handle, m_audioAtmosOutputMode) == dsERR_NONE) {
-                        printf("Port %s: Initialized AudioAtmosOutputModeFunc : %d\n","SPEAKER0", m_audioAtmosOutputMode);
-                    }
-                }
-//HDMI init
-                handle = 0;
-                if(dsGetAudioPort(dsAUDIOPORT_TYPE_HDMI,0,&handle) == dsERR_NONE) {
-                    if (dsSetAudioAtmosOutputModeFunc(handle, m_audioAtmosOutputMode) == dsERR_NONE) {
-                        printf("Port %s: Initialized AudioAtmosOutputModeFunc : %d\n","HDMI0", m_audioAtmosOutputMode);
-                    }
-                }
-            }
-            else {
-                printf("dsSetAudioAtmosOutputMode_t (int handle, bool enable) is not defined\r\n");
-            }
-            dlclose(dllib);
-        }
-        else {
-            printf("Opening RDK_DSHAL_NAME [%s] failed\r\n", RDK_DSHAL_NAME);
-        }
-    }
-
     std::string _AProfileSupport("FALSE");
     std::string _AProfile("Off");
     try {
@@ -3756,10 +3702,6 @@ IARM_Result_t _dsSetAudioAtmosOutputMode(void *arg)
         if(func(param->handle, param->enable) == dsERR_NONE) {
             result = IARM_RESULT_SUCCESS;
         }
-#ifdef DS_AUDIO_SETTINGS_PERSISTENCE
-        printf("%s: persist atmos output mode: %s\n",__func__, param->enable ? "TRUE":"FALSE");
-        device::HostPersistence::getInstance().persistHostProperty("audio.AtmosOutputMode",param->enable ? "TRUE":"FALSE");
-#endif
     }
 
     IARM_BUS_Unlock(lock);
