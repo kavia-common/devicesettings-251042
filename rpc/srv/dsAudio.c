@@ -1502,6 +1502,7 @@ void AudioConfigInit()
 
            typedef dsError_t (*dsSetDolbyVolumeMode_t)(int handle, bool enable);
            static dsSetDolbyVolumeMode_t dsSetDolbyVolumeModeFunc = 0;
+           bool bDolbyVolumeOverrideCheck = true; //DolbyVolume setting only overrides when DolbyVolume is present and VolumeLeveller is not present in persistence.
            if (dsSetDolbyVolumeModeFunc == 0) {
                dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
                if (dllib) {
@@ -1512,6 +1513,7 @@ void AudioConfigInit()
                        bool m_dolbyVolumeMode = false;
                        try {
                            _DolbyVolumeMode = device::HostPersistence::getInstance().getProperty("audio.DolbyVolumeMode");
+                           bDolbyVolumeOverrideCheck = false;
                        }
                        catch(...) {
                            try {
@@ -1618,6 +1620,7 @@ void AudioConfigInit()
                        try {
                            _volLevellerMode = device::HostPersistence::getInstance().getProperty("audio.VolumeLeveller.mode");
 			   _volLevellerLevel = device::HostPersistence::getInstance().getProperty("audio.VolumeLeveller.level");
+                           bDolbyVolumeOverrideCheck = true;
                        }
                        catch(...) {
                            try {
@@ -1634,14 +1637,15 @@ void AudioConfigInit()
 		       m_volumeLeveller.level = atoi(_volLevellerLevel.c_str());
            //SPEAKER init
                        handle = 0;
-                       if(dsGetAudioPort(dsAUDIOPORT_TYPE_SPEAKER,0,&handle) == dsERR_NONE) {
+                       printf("bDolbyVolumeOverrideCheck value:  %d\n", bDolbyVolumeOverrideCheck);
+                       if(bDolbyVolumeOverrideCheck && dsGetAudioPort(dsAUDIOPORT_TYPE_SPEAKER,0,&handle) == dsERR_NONE) {
                            if (dsSetVolumeLevellerFunc(handle, m_volumeLeveller) == dsERR_NONE) {
                                printf("Port %s: Initialized Volume Leveller : Mode: %d, Level: %d\n","SPEAKER0", m_volumeLeveller.mode, m_volumeLeveller.level);
                            }
                        }
            //HDMI init
                        handle = 0;
-                       if(dsGetAudioPort(dsAUDIOPORT_TYPE_HDMI,0,&handle) == dsERR_NONE) {
+                       if(bDolbyVolumeOverrideCheck && dsGetAudioPort(dsAUDIOPORT_TYPE_HDMI,0,&handle) == dsERR_NONE) {
                            if (dsSetVolumeLevellerFunc(handle, m_volumeLeveller) == dsERR_NONE) {
                                printf("Port %s: Initialized Volume Leveller : Mode: %d, Level: %d\n","HDMI0", m_volumeLeveller.mode, m_volumeLeveller.level);
                            }
