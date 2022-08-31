@@ -43,6 +43,9 @@
 #include "dslogger.h"
 #include "host.hpp"
 
+
+#include <thread>
+#include <mutex>
 #include <iostream>
 #include <string.h>
 using namespace std;
@@ -50,6 +53,7 @@ using namespace std;
 namespace device {
 
 static VideoResolution* defaultVideoResolution;
+static std::mutex gSupportedResolutionsMutex;
 VideoOutputPortConfig::VideoOutputPortConfig() {
 	// TODO Auto-generated constructor stub
 	defaultVideoResolution = new   VideoResolution(
@@ -90,6 +94,7 @@ const StereoScopicMode &VideoOutputPortConfig::getSSMode(int id) const
 
 const VideoResolution &VideoOutputPortConfig::getVideoResolution (int id) const
 {
+    {std::lock_guard<std::mutex> lock(gSupportedResolutionsMutex);
 	if (id < _supportedResolutions.size()){
 		return _supportedResolutions.at(id);
 	}
@@ -98,6 +103,7 @@ const VideoResolution &VideoOutputPortConfig::getVideoResolution (int id) const
 		//If id not found return the 720p default resolution.
 		return  *defaultVideoResolution;
 	}
+    }
 }
 
 const FrameRate &VideoOutputPortConfig::getFrameRate(int id) const
@@ -242,10 +248,12 @@ List<VideoResolution>  VideoOutputPortConfig::getSupportedResolutions(bool isIgn
 		    supportedResolutions.push_back(*it);
 	    }
 	}
-	cout<<"_supportedResolutions cache updated"<<endl;
-	_supportedResolutions.clear ();
-	for (VideoResolution resolution : tmpsupportedResolutions){
-		_supportedResolutions.push_back(resolution);
+	{std::lock_guard<std::mutex> lock(gSupportedResolutionsMutex);
+		cout<<"_supportedResolutions cache updated"<<endl;
+		_supportedResolutions.clear ();
+		for (VideoResolution resolution : tmpsupportedResolutions){
+			_supportedResolutions.push_back(resolution);
+		}
 	}
 	return supportedResolutions;
 }
@@ -281,7 +289,8 @@ void VideoOutputPortConfig::load()
 		size_t numResolutions = dsUTL_DIM(kResolutions);
 		for (size_t i = 0; i < numResolutions; i++) {
 			dsVideoPortResolution_t *resolution = &kResolutions[i];
-			_supportedResolutions.push_back(
+			{std::lock_guard<std::mutex> lock(gSupportedResolutionsMutex);
+				_supportedResolutions.push_back(
 									VideoResolution(
 										i, /* id */
 										std::string(resolution->name),
@@ -290,6 +299,7 @@ void VideoOutputPortConfig::load()
 										resolution->stereoScopicMode,
 										resolution->frameRate,
 										resolution->interlaced));
+			}
 		}
 
 
@@ -335,7 +345,9 @@ void VideoOutputPortConfig::release()
               _vStereoScopieModes.clear();
               _vFrameRates.clear();
               _vPortTypes.clear();                            
-              _supportedResolutions.clear();
+              {std::lock_guard<std::mutex> lock(gSupportedResolutionsMutex);
+                      _supportedResolutions.clear();
+              }
               _vPorts.clear();
 	}
 	catch (const Exception &e) {
