@@ -87,7 +87,7 @@ namespace device
  */
     Host& Host::getInstance()
     {
-        static Host instance;
+        static Host instance; // instance is in thread-safe now.
         static bool isFirstTime = true;
         try {
 			if (isFirstTime) {
@@ -317,7 +317,6 @@ namespace device
             	rPorts.push_back(aPorts.at(j));
             }
         }
-
     	return rPorts;
     }
 

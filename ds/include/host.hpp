@@ -106,8 +106,9 @@ public:
 private:
 	Host();
 	virtual ~Host();
-    Host (const Host&);
-    Host& operator=(const Host&);
+    //To Make the instance as thread-safe, using = delete, the result is, automatically generated methods (constructor, for example) from the compiler will not be created and, therefore, can not be called
+    Host (const Host&)= delete;
+    Host& operator=(const Host&)= delete;
 
     std::list < PowerModeChangeListener* > powerEvntListeners;
     std::list < DisplayConnectionChangeListener* > dispEvntListeners;

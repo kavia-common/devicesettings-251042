@@ -50,6 +50,9 @@ class AudioOutputPortConfig {
 
 	AudioOutputPortConfig();
 	virtual ~AudioOutputPortConfig();
+	//To Make the instance as thread-safe, using = delete, the result is, automatically generated methods (constructor, for example) from the compiler will not be created and, therefore, can not be called
+	AudioOutputPortConfig(const AudioOutputPortConfig&)= delete;
+	AudioOutputPortConfig& operator=(const AudioOutputPortConfig&)= delete;
 
 public:
 	static AudioOutputPortConfig & getInstance();

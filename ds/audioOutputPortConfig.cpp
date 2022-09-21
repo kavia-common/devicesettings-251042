@@ -37,18 +37,16 @@
 
 namespace device {
 
+//To Make the instance as thread-safe, using = default, that can request special methods from the compiler. They are Special because only compiler can create them.
 
-AudioOutputPortConfig::AudioOutputPortConfig()
-{
-}
+AudioOutputPortConfig::AudioOutputPortConfig()= default;
 
-AudioOutputPortConfig::~AudioOutputPortConfig()
-{
-}
+AudioOutputPortConfig::~AudioOutputPortConfig()= default;
+
 
 AudioOutputPortConfig & AudioOutputPortConfig::getInstance()
 {
-    static AudioOutputPortConfig _singleton;
+    static AudioOutputPortConfig _singleton; // _singleton instance is in thread-safe now.
 	return _singleton;
 }
 
