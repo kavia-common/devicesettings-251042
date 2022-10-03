@@ -1316,6 +1316,7 @@ static int  _dsVideoPortPreResolutionCall(dsVideoPortResolution_t *resolution)
 	}
 
 	if (ret == dsERR_NONE){
+		        IARM_Bus_DSMgr_EventData_t eventData;
 			IARM_Bus_CommonAPI_ResChange_Param_t param;
 
 			switch(resolution->pixelResolution) {
@@ -1351,7 +1352,10 @@ static int  _dsVideoPortPreResolutionCall(dsVideoPortResolution_t *resolution)
 				param.height = 720;
 			break;
 			}
-		IARM_BusDaemon_ResolutionPrechange(param);
+			eventData.data.resn.width = param.width;
+			eventData.data.resn.height = param.height;
+			IARM_BusDaemon_ResolutionPrechange(param);
+			IARM_Bus_BroadcastEvent(IARM_BUS_DSMGR_NAME,(IARM_EventId_t)IARM_BUS_DSMGR_EVENT_RES_PRECHANGE,(void *)&eventData, sizeof(eventData));
 		}
 	return ret;
 }
