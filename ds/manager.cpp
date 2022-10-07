@@ -39,7 +39,8 @@
 #include "dsDisplay.h"
 #include "dsFPD.h"
 #include "dslogger.h"
-
+#include <mutex>
+#include <pthread.h>
 
 /**
  * @file manager.cpp
@@ -57,7 +58,8 @@ using namespace std;
 
 namespace device {
 
-bool Manager::IsInitialized = false;   //!< Indicates the application has initialized with devicettings modules.
+int Manager::IsInitialized = 0;   //!< Indicates the application has initialized with devicettings modules.
+static std::mutex gManagerInitMutex;
 
 Manager::Manager() {
 	// TODO Auto-generated constructor stub
@@ -94,19 +96,23 @@ Manager::~Manager() {
  */
 void Manager::Initialize()
 {
+	printf("Entering %s count %d with thread id %lu\n",__FUNCTION__,IsInitialized,pthread_self());
 	
-	if (false == IsInitialized) {	
+	if (0 == IsInitialized) {	
 	
 		dsDisplayInit();
 		dsAudioPortInit();
 		dsVideoPortInit();
 		dsVideoDeviceInit();
 		
+	{std::lock_guard<std::mutex> lock(gManagerInitMutex);
 		AudioOutputPortConfig::getInstance().load();
 		VideoOutputPortConfig::getInstance().load();
 		VideoDeviceConfig::getInstance().load();
-		IsInitialized = true;
 	}
+	}
+	IsInitialized++;
+	printf("Exiting %s with thread %lu\n",__FUNCTION__,pthread_self());
 }
 
 
@@ -131,18 +137,22 @@ void Manager::Initialize()
  */
 void Manager::DeInitialize()
 {
-	if (true == IsInitialized) {	
+	printf("Entering %s count %d with thread id: %lu\n",__FUNCTION__,IsInitialized,pthread_self());
+	if(IsInitialized>0)IsInitialized--;
+	if (0 == IsInitialized) {	
 	
 		VideoDeviceConfig::getInstance().release();
 		VideoOutputPortConfig::getInstance().release();
 		AudioOutputPortConfig::getInstance().release();
 
+	{std::lock_guard<std::mutex> lock(gManagerInitMutex);
 		dsVideoDeviceTerm();
 		dsVideoPortTerm();
 		dsAudioPortTerm();
 		dsDisplayTerm();
-		IsInitialized = false;
 	}
+	}
+	printf("Exiting %s with thread %lu\n",__FUNCTION__,pthread_self());
 
 }
 

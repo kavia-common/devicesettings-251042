@@ -168,7 +168,7 @@ class Manager {
 public:
 	static void Initialize();
 	static void DeInitialize();
-	static bool IsInitialized;   //!< Indicates the application has initialized with devicettings modules.
+	static int IsInitialized;   //!< Indicates the application has initialized with devicettings modules.
 };
 
 }
