@@ -690,12 +690,14 @@ typedef struct _dsVideoPortTypeConfig_t {
 * of the standards.
  */
 typedef enum _dsHDRStandard_t {
-    dsHDRSTANDARD_NONE = 0x0,
-    dsHDRSTANDARD_HDR10 = 0x01,
-    dsHDRSTANDARD_HLG = 0x02,
-    dsHDRSTANDARD_DolbyVision = 0x04,
-    dsHDRSTANDARD_TechnicolorPrime = 0x08,
-    dsHDRSTANDARD_Invalid = 0x80,
+    dsHDRSTANDARD_NONE = 0x0,           /**< When No video in decoded */
+    dsHDRSTANDARD_HDR10 = 0x01,         /**< Video Format HDR */
+    dsHDRSTANDARD_HLG = 0x02,           /**< Video Format HLG */
+    dsHDRSTANDARD_DolbyVision = 0x04,   /**< Video Format Dolby Vision */
+    dsHDRSTANDARD_TechnicolorPrime = 0x8, /**< Video Format Techinicolor Prime */
+    dsHDRSTANDARD_HDR10PLUS = 0x10,     /**< Video Format HDRPlus */
+    dsHDRSTANDARD_SDR= 0x20,     /**< Video Format SDR */
+    dsHDRSTANDARD_Invalid = 0x80, /**< When invalid value observed */
 } dsHDRStandard_t;
 
 
