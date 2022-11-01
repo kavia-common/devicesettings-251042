@@ -355,7 +355,7 @@ IARM_Result_t _dsGetHostEDID(void *arg)
         dsError_t ret = func(edidBytes, &length);
         if (ret == dsERR_NONE && length <= 1024) {
             printf("dsSRV ::getHostEDID returns %d bytes\r\n", length);
-            rc = memcpy_s(param->bytes,sizeof(param->bytes),edidBytes,length);
+            rc = memcpy_s(param->bytes,sizeof(param->bytes),edidBytes,EDID_MAX_DATA_SIZE);
             if(rc!=EOK){
                     ERR_CHK(rc);
             }

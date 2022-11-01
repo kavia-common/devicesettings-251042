@@ -293,7 +293,7 @@ AudioOutputPort &VideoOutputPort::getAudioOutputPort()
 const VideoResolution & VideoOutputPort::getResolution() 
 {
 	dsVideoPortResolution_t resolution;
-	memset(resolution.name,'\0',sizeof(resolution.name));
+	memset(&resolution, 0, sizeof(resolution));
 	
 	dsGetResolution(_handle,&resolution);
 
@@ -325,11 +325,12 @@ const VideoResolution & VideoOutputPort::getDefaultResolution() const
  * @return Returns a reference to the connected display device. If the vedio port is not connected to the display then
  * it throws an IllegalStateException.
  */
-const VideoOutputPort::Display &VideoOutputPort::getDisplay()
+const VideoOutputPort::Display &VideoOutputPort::getDisplay() 
 {
 	if (isDisplayConnected()) {
 		dsVideoAspectRatio_t aspect;
 		dsDisplayEDID_t edid;
+                memset(&edid, 0, sizeof(edid));
 		dsError_t dsError = dsERR_NONE;
 		if (_display._handle != 0) {
 			dsGetDisplayAspectRatio(_display._handle, &aspect);
@@ -463,6 +464,7 @@ void VideoOutputPort::setResolution(const std::string &resolutionName, bool pers
 	VideoResolution newResolution = VideoResolution::getInstance(resolutionName, isIgnoreEdid);
 
 	dsVideoPortResolution_t resolution;
+        memset(&resolution, 0, sizeof(resolution));
 	resolution.aspectRatio 		= (dsVideoAspectRatio_t)		newResolution.getAspectRatio().getId();
 	resolution.frameRate 		= (dsVideoFrameRate_t) 	 	newResolution.getFrameRate().getId();
 	resolution.interlaced 		= (bool)					newResolution.isInterlaced();
@@ -578,7 +580,13 @@ void VideoOutputPort::disable()
  * @param[in] vPort Video port handle associated with connected display.
  * @return None.
  */
-VideoOutputPort::Display::Display(VideoOutputPort &vPort)
+VideoOutputPort::Display::Display(VideoOutputPort &vPort) :
+                                                          _productCode(0), _serialNumber(0),
+                                                          _manufacturerYear(0), _manufacturerWeek(0),
+                                                          _hdmiDeviceType(true), _isSurroundCapable(false),
+                                                          _isDeviceRepeater(false), _aspectRatio(0),
+                                                          _physicalAddressA(1), _physicalAddressB(0),
+                                                          _physicalAddressC(0), _physicalAddressD(0)
 {
 	dsError_t ret = dsERR_NONE;
 	ret = dsGetDisplay((dsVideoPortType_t)vPort.getType().getId(), vPort.getIndex(), &_handle);

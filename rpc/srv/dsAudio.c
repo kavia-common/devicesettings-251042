@@ -3226,7 +3226,10 @@ IARM_Result_t _dsAudioPortTerm(void *arg)
 
     if (0 == m_isPlatInitialized)
     {
-        dsAudioPortTerm();
+        dsError_t ret = dsAudioPortTerm();
+        if(ret != dsERR_NONE) {
+            printf("_dsAudioPortTerm is not success\r\n");
+        }
     }
 
     IARM_BUS_Unlock(lock);
@@ -5269,7 +5272,8 @@ IARM_Result_t _dsSetPrimaryLanguage(void *arg)
 #endif
             IARM_Bus_DSMgr_EventData_t primary_language_event_data;
             printf("%s: Primary Language changed :%s \r\n", __FUNCTION__, param->primaryLanguage);
-            strncpy(primary_language_event_data.data.AudioLanguageInfo.audioLanguage, param->primaryLanguage, MAX_LANGUAGE_LEN);
+	    memset(primary_language_event_data.data.AudioLanguageInfo.audioLanguage,'\0',MAX_LANGUAGE_LEN);
+            strncpy(primary_language_event_data.data.AudioLanguageInfo.audioLanguage, param->primaryLanguage, MAX_LANGUAGE_LEN-1);
  
             IARM_Bus_BroadcastEvent(IARM_BUS_DSMGR_NAME,
                                    (IARM_EventId_t)IARM_BUS_DSMGR_EVENT_AUDIO_PRIMARY_LANGUAGE_CHANGED,
@@ -5376,7 +5380,8 @@ IARM_Result_t _dsSetSecondaryLanguage(void *arg)
 #endif
             IARM_Bus_DSMgr_EventData_t secondary_language_event_data;
             printf("%s: Secondary Language changed :%s \r\n", __FUNCTION__, param->secondaryLanguage);
-            strncpy(secondary_language_event_data.data.AudioLanguageInfo.audioLanguage, param->secondaryLanguage, MAX_LANGUAGE_LEN);
+	    memset(secondary_language_event_data.data.AudioLanguageInfo.audioLanguage,'\0',MAX_LANGUAGE_LEN);
+            strncpy(secondary_language_event_data.data.AudioLanguageInfo.audioLanguage, param->secondaryLanguage, MAX_LANGUAGE_LEN-1);
 
             IARM_Bus_BroadcastEvent(IARM_BUS_DSMGR_NAME,
                                    (IARM_EventId_t)IARM_BUS_DSMGR_EVENT_AUDIO_SECONDARY_LANGUAGE_CHANGED,
