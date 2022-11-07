@@ -2649,12 +2649,19 @@ IARM_Result_t _dsSetAudioDucking(void *arg)
 
     IARM_BUS_Lock(lock);
     int volume = 0;
+    bool portEnabled = false;
     dsAudioSetDuckingParam_t *param = (dsAudioSetDuckingParam_t *)arg;
     IARM_Bus_DSMgr_EventData_t eventData;
     printf("%s action : %d type :%d val :%d m_volumeLevel:%f \n",__FUNCTION__,param->action,param->type,param->level,m_volumeLevel );
-    if(m_MuteStatus)
+
+    dsError_t ret = dsIsAudioPortEnabled(param->handle, &portEnabled);
+    if (ret == dsERR_NONE) {
+        printf("%s failed dsIsAudioPortEnabled\n",__FUNCTION__);
+    }
+
+    if(m_MuteStatus || !portEnabled)
     {
-        printf("%s mute on so ignore the duckig request\n",__FUNCTION__);
+        printf("%s mute on/port disabled so ignore the duckig request\n",__FUNCTION__);
         IARM_BUS_Unlock(lock);
         return IARM_RESULT_SUCCESS;
     }
