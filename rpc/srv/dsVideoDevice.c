@@ -337,7 +337,7 @@ IARM_Result_t _dsGetHDRCapabilities(void *arg)
 
     IARM_BUS_Lock(lock);
     
-    typedef dsError_t (*dsGetHDRCapabilitiesFunc_t)(int handle, int *capabilities);
+    typedef dsError_t (*dsGetHDRCapabilitiesFunc_t)(intptr_t handle, int *capabilities);
     static dsGetHDRCapabilitiesFunc_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -378,7 +378,7 @@ IARM_Result_t _dsGetSupportedVideoCodingFormats(void *arg)
 
     IARM_BUS_Lock(lock);
     
-    typedef dsError_t (*dsGetSupportedVideoCodingFormatsFunc_t)(int handle, unsigned int *supported_formats);
+    typedef dsError_t (*dsGetSupportedVideoCodingFormatsFunc_t)(intptr_t handle, unsigned int *supported_formats);
     static dsGetSupportedVideoCodingFormatsFunc_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -414,7 +414,7 @@ IARM_Result_t _dsGetVideoCodecInfo(void *arg)
 
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetVideoCodecInfoFunc_t)(int handle, dsVideoCodingFormat_t codec, dsVideoCodecInfo_t * info);
+    typedef dsError_t (*dsGetVideoCodecInfoFunc_t)(intptr_t handle, dsVideoCodingFormat_t codec, dsVideoCodecInfo_t * info);
     static dsGetVideoCodecInfoFunc_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -451,7 +451,7 @@ IARM_Result_t _dsForceDisableHDR(void *arg)
 
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsDisableHDRSupportFunc_t)(int handle, bool enable);
+    typedef dsError_t (*dsDisableHDRSupportFunc_t)(intptr_t handle, bool enable);
     static dsDisableHDRSupportFunc_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -531,7 +531,7 @@ IARM_Result_t _dsSetFRFMode(void *arg)
 
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSetFRFModeFunc_t)(int handle, int frfmode);
+    typedef dsError_t (*dsSetFRFModeFunc_t)(intptr_t handle, int frfmode);
     static dsSetFRFModeFunc_t func = 0;
     if (func == 0) {
             void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -563,7 +563,7 @@ IARM_Result_t _dsGetFRFMode(void *arg)
 
         IARM_BUS_Lock(lock);
 
-        typedef dsError_t (*dsGetFRFModeFunc_t)(int handle, int *frfmode);
+        typedef dsError_t (*dsGetFRFModeFunc_t)(intptr_t handle, int *frfmode);
         static dsGetFRFModeFunc_t func = 0;
         if (func == 0) {
                 void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -596,7 +596,7 @@ IARM_Result_t _dsGetCurrentDisframerate(void *arg)
 
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetCurrentDisframerateFunc_t)(int handle, char *framerate);
+    typedef dsError_t (*dsGetCurrentDisframerateFunc_t)(intptr_t handle, char *framerate);
     static dsGetCurrentDisframerateFunc_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -630,7 +630,7 @@ IARM_Result_t _dsSetDisplayframerate(void *arg)
 
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSetDisplayframerateFunc_t)(int handle, char *frfmode);
+    typedef dsError_t (*dsSetDisplayframerateFunc_t)(intptr_t handle, char *frfmode);
     static dsSetDisplayframerateFunc_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);

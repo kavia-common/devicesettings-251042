@@ -155,28 +155,28 @@ IARM_Result_t _dsSetMS12SetttingsOverride(void *arg);
 IARM_Result_t _dsGetHDMIARCPortId(void *arg);
 
 static void _GetAudioModeFromPersistent(void *arg);
-static dsAudioPortType_t _GetAudioPortType(int handle);
+static dsAudioPortType_t _GetAudioPortType(intptr_t handle);
 void _dsAudioOutPortConnectCB(dsAudioPortType_t portType, unsigned int uiPortNo, bool isPortConnected);
 static dsError_t _dsAudioOutRegisterConnectCB (dsAudioOutPortConnectCB_t cbFun);
 void _dsAudioFormatUpdateCB(dsAudioFormat_t audioFormat);
 static dsError_t _dsAudioFormatUpdateRegisterCB (dsAudioFormatUpdateCB_t cbFun);
 static std::string _dsGetCurrentProfileProperty(std::string property);
-static void _dsMS12ProfileSettingOverride(int handle);
+static void _dsMS12ProfileSettingOverride(intptr_t handle);
 static std::string _dsGenerateProfileProperty(std::string profile,std::string property);
-static bool _dsMs12ProfileSupported(int handle,std::string profile);
-static IARM_Result_t _resetDialogEnhancerLevel(int handle);
-static IARM_Result_t _resetBassEnhancer(int handle);
-static IARM_Result_t _resetVolumeLeveller(int handle);
-static IARM_Result_t _resetSurroundVirtualizer(int handle);
-static IARM_Result_t _setDialogEnhancement(int handle, int enhancerLevel);
-static IARM_Result_t _setBassEnhancer(int handle ,int boost);
-static IARM_Result_t _setVolumeLeveller(int handle, int volLevellerMode, int volLevellerLevel);
-static IARM_Result_t _setSurroundVirtualizer(int handle , int virtualizerMode , int virtualizerBoost);
+static bool _dsMs12ProfileSupported(intptr_t handle,std::string profile);
+static IARM_Result_t _resetDialogEnhancerLevel(intptr_t handle);
+static IARM_Result_t _resetBassEnhancer(intptr_t handle);
+static IARM_Result_t _resetVolumeLeveller(intptr_t handle);
+static IARM_Result_t _resetSurroundVirtualizer(intptr_t handle);
+static IARM_Result_t _setDialogEnhancement(intptr_t handle, int enhancerLevel);
+static IARM_Result_t _setBassEnhancer(intptr_t handle ,int boost);
+static IARM_Result_t _setVolumeLeveller(intptr_t handle, int volLevellerMode, int volLevellerLevel);
+static IARM_Result_t _setSurroundVirtualizer(intptr_t handle , int virtualizerMode , int virtualizerBoost);
 
 void AudioConfigInit()
 {
-    typedef dsError_t  (*dsEnableLEConfig_t)(int handle, const bool enable);
-    int handle = 0;
+    typedef dsError_t  (*dsEnableLEConfig_t)(intptr_t handle, const bool enable);
+    intptr_t handle = 0;
     void *dllib = NULL;
     static dsEnableLEConfig_t func = NULL;
     if (dsGetAudioPort(dsAUDIOPORT_TYPE_HDMI,0,&handle) == dsERR_NONE) {
@@ -225,7 +225,7 @@ void AudioConfigInit()
     }
 
 #ifdef DS_AUDIO_SETTINGS_PERSISTENCE
-    typedef dsError_t (*dsSetAudioGain_t)(int handle, float gain);
+    typedef dsError_t (*dsSetAudioGain_t)(intptr_t handle, float gain);
     static dsSetAudioGain_t dsSetAudioGainFunc = 0;
     if (dsSetAudioGainFunc == 0) {
         dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -288,7 +288,7 @@ void AudioConfigInit()
     }
 
 
-    typedef dsError_t (*dsSetAudioLevel_t)(int handle, float level);
+    typedef dsError_t (*dsSetAudioLevel_t)(intptr_t handle, float level);
     static dsSetAudioLevel_t dsSetAudioLevelFunc = 0;
     if (dsSetAudioLevelFunc == 0) {
         dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -372,7 +372,7 @@ void AudioConfigInit()
     }
 
 
-    typedef dsError_t (*dsSetAudioDelay_t)(int handle, uint32_t audioDelayMs);
+    typedef dsError_t (*dsSetAudioDelay_t)(intptr_t handle, uint32_t audioDelayMs);
     static dsSetAudioDelay_t dsSetAudioDelayFunc = 0;
     if (dsSetAudioDelayFunc == 0) {
         dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -456,7 +456,7 @@ void AudioConfigInit()
     }
 
 
-    typedef dsError_t (*dsSetAudioDelayOffset_t)(int handle, uint32_t audioDelayOffsetMs);
+    typedef dsError_t (*dsSetAudioDelayOffset_t)(intptr_t handle, uint32_t audioDelayOffsetMs);
     static dsSetAudioDelayOffset_t dsSetAudioDelayOffsetFunc = 0;
     if (dsSetAudioDelayOffsetFunc == 0) {
         dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -538,7 +538,7 @@ void AudioConfigInit()
     }
 
 
-    typedef dsError_t (*dsSetPrimaryLanguage_t)(int handle, const char* pLang);;
+    typedef dsError_t (*dsSetPrimaryLanguage_t)(intptr_t handle, const char* pLang);;
     static dsSetPrimaryLanguage_t dsSetPrimaryLanguageFunc = 0;
     if (dsSetPrimaryLanguageFunc == 0) {
         dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -575,7 +575,7 @@ void AudioConfigInit()
     }
 
 
-    typedef dsError_t (*dsSetSecondaryLanguage_t)(int handle, const char* sLang);;
+    typedef dsError_t (*dsSetSecondaryLanguage_t)(intptr_t handle, const char* sLang);;
     static dsSetSecondaryLanguage_t dsSetSecondaryLanguageFunc = 0;
     if (dsSetSecondaryLanguageFunc == 0) {
         dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -612,7 +612,7 @@ void AudioConfigInit()
     }
 
 
-    typedef dsError_t (*dsSetFaderControl_t)(int handle, int mixerbalance);
+    typedef dsError_t (*dsSetFaderControl_t)(intptr_t handle, int mixerbalance);
     static dsSetFaderControl_t dsSetFaderControlFunc = 0;
     if (dsSetFaderControlFunc == 0) {
         dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -653,14 +653,14 @@ void AudioConfigInit()
     }
 
 
-    typedef dsError_t (*dsSetAssociatedAudioMixing_t)(int handle, bool mixing);
+    typedef dsError_t (*dsSetAssociatedAudioMixing_t)(intptr_t handle, bool mixing);
     static dsSetAssociatedAudioMixing_t dsSetAssociatedAudioMixingFunc = 0;
     if (dsSetAssociatedAudioMixingFunc == 0) {
         dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
         if (dllib) {
             dsSetAssociatedAudioMixingFunc = (dsSetAssociatedAudioMixing_t) dlsym(dllib, "dsSetAssociatedAudioMixing");
             if (dsSetAssociatedAudioMixingFunc) {
-                printf("dsSetAssociatedAudioMixing_t (int handle, bool mixing ) is defined and loaded\r\n");
+                printf("dsSetAssociatedAudioMixing_t (intptr_t handle, bool mixing ) is defined and loaded\r\n");
                 std::string _AssociatedAudioMixing("Disabled");
                 bool m_AssociatedAudioMixing = false;
                 try {
@@ -687,7 +687,7 @@ void AudioConfigInit()
                 }
             }
             else {
-                printf("dsSetAssociatedAudioMixing_t (int handle, bool enable) is not defined\r\n");
+                printf("dsSetAssociatedAudioMixing_t (intptr_t handle, bool enable) is not defined\r\n");
             }
             dlclose(dllib);
         }
@@ -709,7 +709,7 @@ void AudioConfigInit()
 
 
     if(_AProfileSupport == "TRUE") {
-        typedef dsError_t (*dsSetMS12AudioProfile_t)(int handle, const char* profile);
+        typedef dsError_t (*dsSetMS12AudioProfile_t)(intptr_t handle, const char* profile);
         static dsSetMS12AudioProfile_t dsSetMS12AudioProfileFunc = 0;
         if (dsSetMS12AudioProfileFunc == 0) {
             dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -778,7 +778,7 @@ void AudioConfigInit()
         printf(" audio.Compression.ms12ProfileOverride = %s ..... \r\n",_profileOverride.c_str());
 
         if(_profileOverride == "TRUE") {
-            typedef dsError_t (*dsSetAudioCompression_t)(int handle, int compressionLevel);
+            typedef dsError_t (*dsSetAudioCompression_t)(intptr_t handle, int compressionLevel);
             static dsSetAudioCompression_t dsSetAudioCompressionFunc = 0;
             if (dsSetAudioCompressionFunc == 0) {
                 void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -833,7 +833,7 @@ void AudioConfigInit()
         printf(" audio.DialogEnhancer.ms12ProfileOverride = %s ..... \r\n",_profileOverride.c_str());
 
         if(_profileOverride == "TRUE") {
-            typedef dsError_t (*dsSetDialogEnhancement_t)(int handle, int enhancerLevel);
+            typedef dsError_t (*dsSetDialogEnhancement_t)(intptr_t handle, int enhancerLevel);
             static dsSetDialogEnhancement_t dsSetDialogEnhancementFunc = 0;
             if (dsSetDialogEnhancementFunc == 0) {
                 void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -888,7 +888,7 @@ void AudioConfigInit()
         printf(" audio.DolbyVolumeMode.ms12ProfileOverride = %s ..... \r\n",_profileOverride.c_str());
 
         if(_profileOverride == "TRUE") {
-            typedef dsError_t (*dsSetDolbyVolumeMode_t)(int handle, bool enable);
+            typedef dsError_t (*dsSetDolbyVolumeMode_t)(intptr_t handle, bool enable);
             static dsSetDolbyVolumeMode_t dsSetDolbyVolumeModeFunc = 0;
             if (dsSetDolbyVolumeModeFunc == 0) {
                 dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -947,7 +947,7 @@ void AudioConfigInit()
         printf(" audio.IntelligentEQ.ms12ProfileOverride = %s ..... \r\n",_profileOverride.c_str());
 
         if(_profileOverride == "TRUE") {
-            typedef dsError_t (*dsSetIntelligentEqualizerMode_t)(int handle, int mode);
+            typedef dsError_t (*dsSetIntelligentEqualizerMode_t)(intptr_t handle, int mode);
             static dsSetIntelligentEqualizerMode_t dsSetIntelligentEqualizerModeFunc = 0;
             if (dsSetIntelligentEqualizerModeFunc == 0) {
                 dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1003,7 +1003,7 @@ void AudioConfigInit()
         printf(" audio.VolumeLeveller.ms12ProfileOverride = %s ..... \r\n",_profileOverride.c_str());
 
         if(_profileOverride == "TRUE") {
-            typedef dsError_t (*dsSetVolumeLeveller_t)(int handle, dsVolumeLeveller_t volLeveller);
+            typedef dsError_t (*dsSetVolumeLeveller_t)(intptr_t handle, dsVolumeLeveller_t volLeveller);
             static dsSetVolumeLeveller_t dsSetVolumeLevellerFunc = 0;
             if (dsSetVolumeLevellerFunc == 0) {
                 dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1062,7 +1062,7 @@ void AudioConfigInit()
         printf(" audio.BassBoost.ms12ProfileOverride = %s ..... \r\n",_profileOverride.c_str());
 
         if(_profileOverride == "TRUE") {
-            typedef dsError_t (*dsSetBassEnhancer_t)(int handle, int boost);
+            typedef dsError_t (*dsSetBassEnhancer_t)(intptr_t handle, int boost);
             static dsSetBassEnhancer_t dsSetBassEnhancerFunc = 0;
             if (dsSetBassEnhancerFunc == 0) {
                 dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1116,7 +1116,7 @@ void AudioConfigInit()
         printf(" audio.SurroundDecoder.ms12ProfileOverride = %s ..... \r\n",_profileOverride.c_str());
 
         if(_profileOverride == "TRUE") {
-            typedef dsError_t (*dsEnableSurroundDecoder_t)(int handle, bool enabled);
+            typedef dsError_t (*dsEnableSurroundDecoder_t)(intptr_t handle, bool enabled);
             static dsEnableSurroundDecoder_t dsEnableSurroundDecoderFunc = 0;
             if (dsEnableSurroundDecoderFunc == 0) {
                 dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1175,7 +1175,7 @@ void AudioConfigInit()
         printf(" audio.DRCMode.ms12ProfileOverride = %s ..... \r\n",_profileOverride.c_str());
 
         if(_profileOverride == "TRUE") {
-            typedef dsError_t (*dsSetDRCMode_t)(int handle, int mode);
+            typedef dsError_t (*dsSetDRCMode_t)(intptr_t handle, int mode);
             static dsSetDRCMode_t dsSetDRCModeFunc = 0;
             if (dsSetDRCModeFunc == 0) {
                 dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1234,7 +1234,7 @@ void AudioConfigInit()
         printf(" audio.SurroundVirtualizer.ms12ProfileOverride = %s ..... \r\n",_profileOverride.c_str());
 
         if(_profileOverride == "TRUE") {
-            typedef dsError_t (*dsSetSurroundVirtualizer_t)(int handle, dsSurroundVirtualizer_t virtualizer);
+            typedef dsError_t (*dsSetSurroundVirtualizer_t)(intptr_t handle, dsSurroundVirtualizer_t virtualizer);
             static dsSetSurroundVirtualizer_t dsSetSurroundVirtualizerFunc = 0;
             if (dsSetSurroundVirtualizerFunc == 0) {
                 dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1293,7 +1293,7 @@ void AudioConfigInit()
         printf(" audio.MISteering.ms12ProfileOverride = %s ..... \r\n",_profileOverride.c_str());
 
         if(_profileOverride == "TRUE") {
-            typedef dsError_t (*dsSetMISteering_t)(int handle, bool enabled);
+            typedef dsError_t (*dsSetMISteering_t)(intptr_t handle, bool enabled);
             static dsSetMISteering_t dsSetMISteeringFunc = 0;
             if (dsSetMISteeringFunc == 0) {
                 dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1354,7 +1354,7 @@ void AudioConfigInit()
         printf(" audio.GraphicEQ.ms12ProfileOverride = %s ..... \r\n",_profileOverride.c_str());
 
         if(_profileOverride == "TRUE") {
-            typedef dsError_t (*dsSetGraphicEqualizerMode_t)(int handle, int mode);
+            typedef dsError_t (*dsSetGraphicEqualizerMode_t)(intptr_t handle, int mode);
             static dsSetGraphicEqualizerMode_t dsSetGraphicEqualizerModeFunc = 0;
             if (dsSetGraphicEqualizerModeFunc == 0) {
                 dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1402,7 +1402,7 @@ void AudioConfigInit()
 //MS12 Audio Profile not there
 //Initialize individual settings from persistence store / system default if persistence store empty
     else if(_AProfileSupport == "FALSE") {
-           typedef dsError_t (*dsSetAudioCompression_t)(int handle, int compressionLevel);
+           typedef dsError_t (*dsSetAudioCompression_t)(intptr_t handle, int compressionLevel);
            static dsSetAudioCompression_t dsSetAudioCompressionFunc = 0;
            if (dsSetAudioCompressionFunc == 0) {
                void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1451,7 +1451,7 @@ void AudioConfigInit()
            }
 
 
-           typedef dsError_t (*dsSetDialogEnhancement_t)(int handle, int enhancerLevel);
+           typedef dsError_t (*dsSetDialogEnhancement_t)(intptr_t handle, int enhancerLevel);
            static dsSetDialogEnhancement_t dsSetDialogEnhancementFunc = 0;
            if (dsSetDialogEnhancementFunc == 0) {
                void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1500,7 +1500,7 @@ void AudioConfigInit()
            }
 
 
-           typedef dsError_t (*dsSetDolbyVolumeMode_t)(int handle, bool enable);
+           typedef dsError_t (*dsSetDolbyVolumeMode_t)(intptr_t handle, bool enable);
            static dsSetDolbyVolumeMode_t dsSetDolbyVolumeModeFunc = 0;
            bool bDolbyVolumeOverrideCheck = true; //DolbyVolume setting only overrides when DolbyVolume is present and VolumeLeveller is not present in persistence.
            if (dsSetDolbyVolumeModeFunc == 0) {
@@ -1555,7 +1555,7 @@ void AudioConfigInit()
                }
            }
 
-           typedef dsError_t (*dsSetIntelligentEqualizerMode_t)(int handle, int mode);
+           typedef dsError_t (*dsSetIntelligentEqualizerMode_t)(intptr_t handle, int mode);
            static dsSetIntelligentEqualizerMode_t dsSetIntelligentEqualizerModeFunc = 0;
            if (dsSetIntelligentEqualizerModeFunc == 0) {
                dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1606,7 +1606,7 @@ void AudioConfigInit()
                }
            }
 
-           typedef dsError_t (*dsSetVolumeLeveller_t)(int handle, dsVolumeLeveller_t volLeveller);
+           typedef dsError_t (*dsSetVolumeLeveller_t)(intptr_t handle, dsVolumeLeveller_t volLeveller);
            static dsSetVolumeLeveller_t dsSetVolumeLevellerFunc = 0;
            if (dsSetVolumeLevellerFunc == 0) {
                dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1662,7 +1662,7 @@ void AudioConfigInit()
            }
 
 
-           typedef dsError_t (*dsSetBassEnhancer_t)(int handle, int boost);
+           typedef dsError_t (*dsSetBassEnhancer_t)(intptr_t handle, int boost);
            static dsSetBassEnhancer_t dsSetBassEnhancerFunc = 0;
            if (dsSetBassEnhancerFunc == 0) {
                dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1712,7 +1712,7 @@ void AudioConfigInit()
            }
 
 
-           typedef dsError_t (*dsEnableSurroundDecoder_t)(int handle, bool enabled);
+           typedef dsError_t (*dsEnableSurroundDecoder_t)(intptr_t handle, bool enabled);
            static dsEnableSurroundDecoder_t dsEnableSurroundDecoderFunc = 0;
            if (dsEnableSurroundDecoderFunc == 0) {
                dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1766,7 +1766,7 @@ void AudioConfigInit()
            }
 
 
-           typedef dsError_t (*dsSetDRCMode_t)(int handle, int mode);
+           typedef dsError_t (*dsSetDRCMode_t)(intptr_t handle, int mode);
            static dsSetDRCMode_t dsSetDRCModeFunc = 0;
            if (dsSetDRCModeFunc == 0) {
                dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1820,7 +1820,7 @@ void AudioConfigInit()
            }
 
 
-           typedef dsError_t (*dsSetSurroundVirtualizer_t)(int handle, dsSurroundVirtualizer_t virtualizer);
+           typedef dsError_t (*dsSetSurroundVirtualizer_t)(intptr_t handle, dsSurroundVirtualizer_t virtualizer);
            static dsSetSurroundVirtualizer_t dsSetSurroundVirtualizerFunc = 0;
            if (dsSetSurroundVirtualizerFunc == 0) {
                dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1877,7 +1877,7 @@ void AudioConfigInit()
            }
 
 
-           typedef dsError_t (*dsSetMISteering_t)(int handle, bool enabled);
+           typedef dsError_t (*dsSetMISteering_t)(intptr_t handle, bool enabled);
            static dsSetMISteering_t dsSetMISteeringFunc = 0;
            if (dsSetMISteeringFunc == 0) {
                dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1934,7 +1934,7 @@ void AudioConfigInit()
            }
 
 
-           typedef dsError_t (*dsSetGraphicEqualizerMode_t)(int handle, int mode);
+           typedef dsError_t (*dsSetGraphicEqualizerMode_t)(intptr_t handle, int mode);
            static dsSetGraphicEqualizerMode_t dsSetGraphicEqualizerModeFunc = 0;
            if (dsSetGraphicEqualizerModeFunc == 0) {
                dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -2003,7 +2003,7 @@ void AudioConfigInit()
       }
       if (_ARCAudioModeAuto.compare("TRUE") == 0)
       {
-         typedef dsError_t (*dsSetStereoAuto_t)(int handle, int autoMode);
+         typedef dsError_t (*dsSetStereoAuto_t)(intptr_t handle, int autoMode);
          static dsSetStereoAuto_t func = 0;
          if (func == 0) {
             void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -2609,7 +2609,7 @@ IARM_Result_t _dsSetStereoAuto(void *arg)
     }
 
     if ((_APortType == dsAUDIOPORT_TYPE_HDMI_ARC) || (_APortType == dsAUDIOPORT_TYPE_SPDIF)) {
-        typedef dsError_t (*dsSetStereoAuto_t)(int handle, int autoMode);
+        typedef dsError_t (*dsSetStereoAuto_t)(intptr_t handle, int autoMode);
         static dsSetStereoAuto_t func = 0;
         if (func == 0) {
             void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -2695,7 +2695,7 @@ IARM_Result_t _dsSetAudioDucking(void *arg)
     // apply volume to hal layer
     dsAudioPortType_t _APortType = _GetAudioPortType(param->handle);
 
-    typedef dsError_t (*dsSetAudioLevel_t)(int handle, float level);
+    typedef dsError_t (*dsSetAudioLevel_t)(intptr_t handle, float level);
     static dsSetAudioLevel_t func = 0;
     if (func == 0)
     {
@@ -2760,7 +2760,7 @@ IARM_Result_t _dsGetAudioGain(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetAudioGain_t)(int handle, float *gain);
+    typedef dsError_t (*dsGetAudioGain_t)(intptr_t handle, float *gain);
     static dsGetAudioGain_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -2806,7 +2806,7 @@ IARM_Result_t _dsGetAudioLevel(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetAudioLevel_t)(int handle, float *level);
+    typedef dsError_t (*dsGetAudioLevel_t)(intptr_t handle, float *level);
     static dsGetAudioLevel_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -2852,7 +2852,7 @@ IARM_Result_t _dsSetAudioGain(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSetAudioGain_t)(int handle, float gain);
+    typedef dsError_t (*dsSetAudioGain_t)(intptr_t handle, float gain);
     static dsSetAudioGain_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -2917,7 +2917,7 @@ IARM_Result_t _dsSetAudioLevel(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSetAudioLevel_t)(int handle, float level);
+    typedef dsError_t (*dsSetAudioLevel_t)(intptr_t handle, float level);
     static dsSetAudioLevel_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -3251,7 +3251,7 @@ IARM_Result_t _dsGetAudioFormat(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetAudioFormat_t)(int handle, dsAudioFormat_t *audioFormat);
+    typedef dsError_t (*dsGetAudioFormat_t)(intptr_t handle, dsAudioFormat_t *audioFormat);
     static dsGetAudioFormat_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -3321,10 +3321,10 @@ IARM_Result_t _dsGetEncoding(void *arg)
     return result;
 }
 
-static dsAudioPortType_t _GetAudioPortType(int handle)
+static dsAudioPortType_t _GetAudioPortType(intptr_t handle)
 {
     int numPorts,i;
-    int halhandle = 0;
+    intptr_t halhandle = 0;
 
     numPorts = dsUTL_DIM(kSupportedPortTypes);
     
@@ -3356,7 +3356,7 @@ IARM_Result_t _dsIsAudioMSDecode(void *arg)
     IARM_BUS_Lock(lock);
 
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
-    typedef dsError_t  (*dsIsAudioMSDecode_t)(int handle, bool *HasMS11Decode);
+    typedef dsError_t  (*dsIsAudioMSDecode_t)(intptr_t handle, bool *HasMS11Decode);
     static dsIsAudioMSDecode_t func = NULL;
     if (func == NULL) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -3406,7 +3406,7 @@ IARM_Result_t _dsIsAudioMS12Decode(void *arg)
     IARM_BUS_Lock(lock);
     
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
-    typedef dsError_t  (*dsIsAudioMS12Decode_t)(int handle, bool *HasMS12Decode);
+    typedef dsError_t  (*dsIsAudioMS12Decode_t)(intptr_t handle, bool *HasMS12Decode);
     static dsIsAudioMS12Decode_t func = NULL;
     if (func == NULL) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -3452,7 +3452,7 @@ IARM_Result_t _dsSetAudioDelay(void *arg)
     IARM_BUS_Lock(lock);
 
     IARM_Result_t result = IARM_RESULT_SUCCESS;
-    typedef dsError_t (*dsSetAudioDelay_t)(int handle, uint32_t audioDelayMs);
+    typedef dsError_t (*dsSetAudioDelay_t)(intptr_t handle, uint32_t audioDelayMs);
     static dsSetAudioDelay_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -3526,7 +3526,7 @@ IARM_Result_t _dsGetAudioDelay(void *arg)
     IARM_BUS_Lock(lock);
 
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
-    typedef dsError_t (*dsGetAudioDelay_t)(int handle, uint32_t *audioDelayMs);
+    typedef dsError_t (*dsGetAudioDelay_t)(intptr_t handle, uint32_t *audioDelayMs);
     static dsGetAudioDelay_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -3572,7 +3572,7 @@ IARM_Result_t _dsSetAudioDelayOffset(void *arg)
     IARM_BUS_Lock(lock);
 
     IARM_Result_t result = IARM_RESULT_SUCCESS;
-    typedef dsError_t (*dsSetAudioDelayOffset_t)(int handle, uint32_t audioDelayOffsetMs);
+    typedef dsError_t (*dsSetAudioDelayOffset_t)(intptr_t handle, uint32_t audioDelayOffsetMs);
     static dsSetAudioDelayOffset_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -3644,7 +3644,7 @@ IARM_Result_t _dsGetAudioDelayOffset(void *arg)
     IARM_BUS_Lock(lock);
 
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
-    typedef dsError_t (*dsGetAudioDelayOffset_t)(int handle, uint32_t *audioDelayOffsetMs);
+    typedef dsError_t (*dsGetAudioDelayOffset_t)(intptr_t handle, uint32_t *audioDelayOffsetMs);
     static dsGetAudioDelayOffset_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -3690,17 +3690,17 @@ IARM_Result_t _dsSetAudioAtmosOutputMode(void *arg)
     IARM_BUS_Lock(lock);
 
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
-    typedef dsError_t (*dsSetAudioAtmosOutputMode_t)(int handle, bool enable);
+    typedef dsError_t (*dsSetAudioAtmosOutputMode_t)(intptr_t handle, bool enable);
     static dsSetAudioAtmosOutputMode_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
         if (dllib) {
             func = (dsSetAudioAtmosOutputMode_t) dlsym(dllib, "dsSetAudioAtmosOutputMode");
             if (func) {
-                printf("dsSetAudioAtmosOutputMode_t (int handle, bool enable ) is defined and loaded\r\n");
+                printf("dsSetAudioAtmosOutputMode_t (intptr_t handle, bool enable ) is defined and loaded\r\n");
             }
             else {
-                printf("dsSetAudioAtmosOutputMode_t (int handle, bool enable) is not defined\r\n");
+                printf("dsSetAudioAtmosOutputMode_t (intptr_t handle, bool enable) is not defined\r\n");
             }
             dlclose(dllib);
         }
@@ -3732,17 +3732,17 @@ IARM_Result_t _dsGetSinkDeviceAtmosCapability(void *arg)
     IARM_BUS_Lock(lock);
 
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
-    typedef dsError_t (*dsGetSinkDeviceAtmosCapability_t)(int handle, dsATMOSCapability_t *capability);
+    typedef dsError_t (*dsGetSinkDeviceAtmosCapability_t)(intptr_t handle, dsATMOSCapability_t *capability);
     static dsGetSinkDeviceAtmosCapability_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
         if (dllib) {
             func = (dsGetSinkDeviceAtmosCapability_t) dlsym(dllib, "dsGetSinkDeviceAtmosCapability");
             if (func) {
-                printf("dsGetSinkDeviceAtmosCapability_t (int handle, dsATMOSCapability_t *capability ) is defined and loaded\r\n");
+                printf("dsGetSinkDeviceAtmosCapability_t (intptr_t handle, dsATMOSCapability_t *capability ) is defined and loaded\r\n");
             }
             else {
-                printf("dsGetSinkDeviceAtmosCapability_t (int handle, dsATMOSCapability_t *capability ) is not defined\r\n");
+                printf("dsGetSinkDeviceAtmosCapability_t (intptr_t handle, dsATMOSCapability_t *capability ) is not defined\r\n");
             }
             dlclose(dllib);
         }
@@ -3779,7 +3779,7 @@ IARM_Result_t _dsSetAudioCompression(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSetAudioCompression_t)(int handle, int compressionLevel);
+    typedef dsError_t (*dsSetAudioCompression_t)(intptr_t handle, int compressionLevel);
     static dsSetAudioCompression_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -3827,7 +3827,7 @@ IARM_Result_t _dsGetAudioCompression(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetAudioCompression_t)(int handle, int *compressionLevel);
+    typedef dsError_t (*dsGetAudioCompression_t)(intptr_t handle, int *compressionLevel);
     static dsGetAudioCompression_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -3879,9 +3879,9 @@ IARM_Result_t _dsSetDialogEnhancement(void *arg)
     return result;
 }
 
-static IARM_Result_t _setDialogEnhancement(int handle, int enhancerLevel)
+static IARM_Result_t _setDialogEnhancement(intptr_t handle, int enhancerLevel)
 {
-    typedef dsError_t (*dsSetDialogEnhancement_t)(int handle, int enhancerLevel);
+    typedef dsError_t (*dsSetDialogEnhancement_t)(intptr_t handle, int enhancerLevel);
     static dsSetDialogEnhancement_t func = 0;
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
 
@@ -3929,7 +3929,7 @@ IARM_Result_t _dsGetDialogEnhancement(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetDialogEnhancement_t)(int handle, int *enhancerLevel);
+    typedef dsError_t (*dsGetDialogEnhancement_t)(intptr_t handle, int *enhancerLevel);
     static dsGetDialogEnhancement_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -3976,7 +3976,7 @@ IARM_Result_t _dsSetDolbyVolumeMode(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSetDolbyVolumeMode_t)(int handle, bool enable);
+    typedef dsError_t (*dsSetDolbyVolumeMode_t)(intptr_t handle, bool enable);
     static dsSetDolbyVolumeMode_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -4023,7 +4023,7 @@ IARM_Result_t _dsGetDolbyVolumeMode(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetDolbyVolumeMode_t)(int handle, bool *enable);
+    typedef dsError_t (*dsGetDolbyVolumeMode_t)(intptr_t handle, bool *enable);
     static dsGetDolbyVolumeMode_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -4069,7 +4069,7 @@ IARM_Result_t _dsSetIntelligentEqualizerMode(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSetIntelligentEqualizerMode_t)(int handle, int mode);
+    typedef dsError_t (*dsSetIntelligentEqualizerMode_t)(intptr_t handle, int mode);
     static dsSetIntelligentEqualizerMode_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -4118,7 +4118,7 @@ IARM_Result_t _dsGetIntelligentEqualizerMode(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetIntelligentEqualizerMode_t)(int handle, int *mode);
+    typedef dsError_t (*dsGetIntelligentEqualizerMode_t)(intptr_t handle, int *mode);
     static dsGetIntelligentEqualizerMode_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -4165,7 +4165,7 @@ IARM_Result_t _dsGetVolumeLeveller(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetVolumeLeveller_t)(int handle, dsVolumeLeveller_t *volLeveller);
+    typedef dsError_t (*dsGetVolumeLeveller_t)(intptr_t handle, dsVolumeLeveller_t *volLeveller);
     static dsGetVolumeLeveller_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -4223,9 +4223,9 @@ IARM_Result_t _dsSetVolumeLeveller(void *arg)
     return result;
 }
 
-static IARM_Result_t _setVolumeLeveller(int handle, int volLevellerMode, int volLevellerLevel)
+static IARM_Result_t _setVolumeLeveller(intptr_t handle, int volLevellerMode, int volLevellerLevel)
 {
-    typedef dsError_t (*dsSetVolumeLeveller_t)(int handle, dsVolumeLeveller_t volLeveller);
+    typedef dsError_t (*dsSetVolumeLeveller_t)(intptr_t handle, dsVolumeLeveller_t volLeveller);
     static dsSetVolumeLeveller_t func = 0;
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
 
@@ -4287,7 +4287,7 @@ IARM_Result_t _dsGetBassEnhancer(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetBassEnhancer_t)(int handle, int *boost);
+    typedef dsError_t (*dsGetBassEnhancer_t)(intptr_t handle, int *boost);
     static dsGetBassEnhancer_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -4339,9 +4339,9 @@ IARM_Result_t _dsSetBassEnhancer(void *arg)
     return result;
 }
 
-static IARM_Result_t _setBassEnhancer(int handle ,int boost)
+static IARM_Result_t _setBassEnhancer(intptr_t handle ,int boost)
 {
-    typedef dsError_t (*dsSetBassEnhancer_t)(int handle, int boost);
+    typedef dsError_t (*dsSetBassEnhancer_t)(intptr_t handle, int boost);
     static dsSetBassEnhancer_t func = 0;
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
 
@@ -4389,7 +4389,7 @@ IARM_Result_t _dsIsSurroundDecoderEnabled(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsIsSurroundDecoderEnabled_t)(int handle, bool *enabled);
+    typedef dsError_t (*dsIsSurroundDecoderEnabled_t)(intptr_t handle, bool *enabled);
     static dsIsSurroundDecoderEnabled_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -4436,7 +4436,7 @@ IARM_Result_t _dsEnableSurroundDecoder(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsEnableSurroundDecoder_t)(int handle, bool enabled);
+    typedef dsError_t (*dsEnableSurroundDecoder_t)(intptr_t handle, bool enabled);
     static dsEnableSurroundDecoder_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -4484,7 +4484,7 @@ IARM_Result_t _dsGetDRCMode(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetDRCMode_t)(int handle, int *mode);
+    typedef dsError_t (*dsGetDRCMode_t)(intptr_t handle, int *mode);
     static dsGetDRCMode_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -4531,7 +4531,7 @@ IARM_Result_t _dsSetDRCMode(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSetDRCMode_t)(int handle, int mode);
+    typedef dsError_t (*dsSetDRCMode_t)(intptr_t handle, int mode);
     static dsSetDRCMode_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -4578,7 +4578,7 @@ IARM_Result_t _dsGetSurroundVirtualizer(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetSurroundVirtualizer_t)(int handle, dsSurroundVirtualizer_t *virtualizer);
+    typedef dsError_t (*dsGetSurroundVirtualizer_t)(intptr_t handle, dsSurroundVirtualizer_t *virtualizer);
     static dsGetSurroundVirtualizer_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -4636,9 +4636,9 @@ IARM_Result_t _dsSetSurroundVirtualizer(void *arg)
     return result;
 }
 
-static IARM_Result_t _setSurroundVirtualizer(int handle , int virtualizerMode , int virtualizerBoost)
+static IARM_Result_t _setSurroundVirtualizer(intptr_t handle , int virtualizerMode , int virtualizerBoost)
 {
-    typedef dsError_t (*dsSetSurroundVirtualizer_t)(int handle, dsSurroundVirtualizer_t virtualizer);
+    typedef dsError_t (*dsSetSurroundVirtualizer_t)(intptr_t handle, dsSurroundVirtualizer_t virtualizer);
     static dsSetSurroundVirtualizer_t func = 0;
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
 
@@ -4700,7 +4700,7 @@ IARM_Result_t _dsGetMISteering(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetMISteering_t)(int handle, bool *enabled);
+    typedef dsError_t (*dsGetMISteering_t)(intptr_t handle, bool *enabled);
     static dsGetMISteering_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -4746,7 +4746,7 @@ IARM_Result_t _dsSetMISteering(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSetMISteering_t)(int handle, bool enabled);
+    typedef dsError_t (*dsSetMISteering_t)(intptr_t handle, bool enabled);
     static dsSetMISteering_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -4794,7 +4794,7 @@ IARM_Result_t _dsSetGraphicEqualizerMode(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSetGraphicEqualizerMode_t)(int handle, int mode);
+    typedef dsError_t (*dsSetGraphicEqualizerMode_t)(intptr_t handle, int mode);
     static dsSetGraphicEqualizerMode_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -4843,7 +4843,7 @@ IARM_Result_t _dsGetGraphicEqualizerMode(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetGraphicEqualizerMode_t)(int handle, int *mode);
+    typedef dsError_t (*dsGetGraphicEqualizerMode_t)(intptr_t handle, int *mode);
     static dsGetGraphicEqualizerMode_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -4890,7 +4890,7 @@ IARM_Result_t _dsGetMS12AudioProfileList(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetMS12AudioProfileList_t)(int handle, dsMS12AudioProfileList_t* profiles);
+    typedef dsError_t (*dsGetMS12AudioProfileList_t)(intptr_t handle, dsMS12AudioProfileList_t* profiles);
     static dsGetMS12AudioProfileList_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -4942,7 +4942,7 @@ IARM_Result_t _dsGetMS12AudioProfile(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetMS12AudioProfile_t)(int handle, char* profile);
+    typedef dsError_t (*dsGetMS12AudioProfile_t)(intptr_t handle, char* profile);
     static dsGetMS12AudioProfile_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -4991,7 +4991,7 @@ IARM_Result_t _dsSetMS12AudioProfile(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSetMS12AudioProfile_t)(int handle, const char* profile);
+    typedef dsError_t (*dsSetMS12AudioProfile_t)(intptr_t handle, const char* profile);
     static dsSetMS12AudioProfile_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -5040,7 +5040,7 @@ IARM_Result_t _dsSetAssociatedAudioMixing(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSetAssociatedAudioMixing_t)(int handle, bool mixing);
+    typedef dsError_t (*dsSetAssociatedAudioMixing_t)(intptr_t handle, bool mixing);
     static dsSetAssociatedAudioMixing_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -5096,7 +5096,7 @@ IARM_Result_t _dsGetAssociatedAudioMixing(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetAssociatedAudioMixing_t)(int handle, bool *mixing);
+    typedef dsError_t (*dsGetAssociatedAudioMixing_t)(intptr_t handle, bool *mixing);
     static dsGetAssociatedAudioMixing_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -5141,7 +5141,7 @@ IARM_Result_t _dsSetFaderControl(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSetFaderControl_t)(int handle, int mixerbalance);
+    typedef dsError_t (*dsSetFaderControl_t)(intptr_t handle, int mixerbalance);
     static dsSetFaderControl_t func = 0;
 
     if (func == 0) {
@@ -5202,7 +5202,7 @@ IARM_Result_t _dsGetFaderControl(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetFaderControl_t)(int handle, int *mixerbalance);
+    typedef dsError_t (*dsGetFaderControl_t)(intptr_t handle, int *mixerbalance);
     static dsGetFaderControl_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -5248,7 +5248,7 @@ IARM_Result_t _dsSetPrimaryLanguage(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSetPrimaryLanguage_t)(int handle, const char* pLang);
+    typedef dsError_t (*dsSetPrimaryLanguage_t)(intptr_t handle, const char* pLang);
     static dsSetPrimaryLanguage_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -5307,7 +5307,7 @@ IARM_Result_t _dsGetPrimaryLanguage(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetPrimaryLanguage_t)(int handle, char* pLang);
+    typedef dsError_t (*dsGetPrimaryLanguage_t)(intptr_t handle, char* pLang);
     static dsGetPrimaryLanguage_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -5356,7 +5356,7 @@ IARM_Result_t _dsSetSecondaryLanguage(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSetSecondaryLanguage_t)(int handle, const char* sLang);
+    typedef dsError_t (*dsSetSecondaryLanguage_t)(intptr_t handle, const char* sLang);
     static dsSetSecondaryLanguage_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -5415,7 +5415,7 @@ IARM_Result_t _dsGetSecondaryLanguage(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetSecondaryLanguage_t)(int handle, char* sLang);
+    typedef dsError_t (*dsGetSecondaryLanguage_t)(intptr_t handle, char* sLang);
     static dsGetSecondaryLanguage_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -5615,7 +5615,7 @@ IARM_Result_t _dsGetSupportedARCTypes(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetSupportedARCTypes_t)(int handle, int *types);
+    typedef dsError_t (*dsGetSupportedARCTypes_t)(intptr_t handle, int *types);
     static dsGetSupportedARCTypes_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -5662,7 +5662,7 @@ IARM_Result_t _dsAudioSetSAD(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsAudioSetSAD_t)(int handle, dsAudioSADList_t sad_list);
+    typedef dsError_t (*dsAudioSetSAD_t)(intptr_t handle, dsAudioSADList_t sad_list);
     static dsAudioSetSAD_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -5712,7 +5712,7 @@ IARM_Result_t _dsAudioEnableARC(void *arg)
     std::string _audoARCPortiCapVal("eARC");
 
 
-    typedef dsError_t (*dsAudioEnableARC_t)(int handle, dsAudioARCStatus_t arcStatus);
+    typedef dsError_t (*dsAudioEnableARC_t)(intptr_t handle, dsAudioARCStatus_t arcStatus);
     static dsAudioEnableARC_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -5779,7 +5779,7 @@ IARM_Result_t _dsEnableLEConfig(void *arg)
 
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t  (*dsEnableLEConfig_t)(int handle,const bool enable);
+    typedef dsError_t  (*dsEnableLEConfig_t)(intptr_t handle,const bool enable);
     static dsEnableLEConfig_t func = NULL;
     if (func == NULL) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -5840,7 +5840,7 @@ IARM_Result_t _dsGetLEConfig(void *arg)
     IARM_BUS_Lock(lock);
 
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
-    typedef dsError_t  (*dsGetLEConfig_t)(int handle, bool *enable);
+    typedef dsError_t  (*dsGetLEConfig_t)(intptr_t handle, bool *enable);
     static dsGetLEConfig_t func = NULL;
     if (func == NULL) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -5932,7 +5932,7 @@ IARM_Result_t _dsGetAudioCapabilities(void *arg)
 
     IARM_BUS_Lock(lock);
     
-    typedef dsError_t (*dsGetAudioCapabilitiesFunc_t)(int handle, int *capabilities);
+    typedef dsError_t (*dsGetAudioCapabilitiesFunc_t)(intptr_t handle, int *capabilities);
     static dsGetAudioCapabilitiesFunc_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -5969,7 +5969,7 @@ IARM_Result_t _dsGetMS12Capabilities(void *arg)
 
     IARM_BUS_Lock(lock);
     
-    typedef dsError_t (*dsGetMS12CapabilitiesFunc_t)(int handle, int *capabilities);
+    typedef dsError_t (*dsGetMS12CapabilitiesFunc_t)(intptr_t handle, int *capabilities);
     static dsGetMS12CapabilitiesFunc_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -6065,7 +6065,7 @@ IARM_Result_t _dsAudioOutIsConnected (void *arg) {
 
     printf("%s: %d - Inside \n", __FUNCTION__, __LINE__);
 
-    typedef dsError_t (*dsAudioOutIsConnected_t)(int handleArg, bool* pisConArg);
+    typedef dsError_t (*dsAudioOutIsConnected_t)(intptr_t handleArg, bool* pisConArg);
     static dsAudioOutIsConnected_t dsAudioOutIsConFunc = 0;
     if (dsAudioOutIsConFunc == 0) {
         printf("%s: %d -  dlerror:%s\n", __FUNCTION__, __LINE__, dlerror());
@@ -6162,16 +6162,16 @@ IARM_Result_t _dsResetBassEnhancer(void *arg)
    IARM_BUS_Lock(lock);
 
    IARM_Result_t result = IARM_RESULT_INVALID_STATE;
-   int *handle = (int*)arg;
+   intptr_t *handle = (intptr_t*)arg;
    result = _resetBassEnhancer(*handle);
    IARM_BUS_Unlock(lock);
    return result;
 
 }
 
-static IARM_Result_t _resetBassEnhancer(int handle)
+static IARM_Result_t _resetBassEnhancer(intptr_t handle)
 {
-    typedef dsError_t (*dsSetBassEnhancer_t)(int handle, int boost);
+    typedef dsError_t (*dsSetBassEnhancer_t)(intptr_t handle, int boost);
     static dsSetBassEnhancer_t func = 0;
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     if (func == 0) {
@@ -6218,7 +6218,7 @@ IARM_Result_t _dsResetVolumeLeveller(void *arg)
 {
     _DEBUG_ENTER();
     IARM_BUS_Lock(lock);
-    int *handle = (int*)arg;
+    intptr_t *handle = (intptr_t*)arg;
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
 
     result = _resetVolumeLeveller(*handle);
@@ -6226,9 +6226,9 @@ IARM_Result_t _dsResetVolumeLeveller(void *arg)
     return result;
 }
 
-static IARM_Result_t _resetVolumeLeveller(int handle)
+static IARM_Result_t _resetVolumeLeveller(intptr_t handle)
 {
-    typedef dsError_t (*dsSetVolumeLeveller_t)(int handle, dsVolumeLeveller_t volLeveller);
+    typedef dsError_t (*dsSetVolumeLeveller_t)(intptr_t handle, dsVolumeLeveller_t volLeveller);
     static dsSetVolumeLeveller_t func = 0;
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
 
@@ -6281,7 +6281,7 @@ IARM_Result_t _dsResetSurroundVirtualizer(void *arg)
 {
    _DEBUG_ENTER();
    IARM_BUS_Lock(lock);
-   int *handle = (int*)arg;
+   intptr_t *handle = (intptr_t*)arg;
    IARM_Result_t result = IARM_RESULT_INVALID_STATE;
 
    result = _resetSurroundVirtualizer(*handle);
@@ -6289,9 +6289,9 @@ IARM_Result_t _dsResetSurroundVirtualizer(void *arg)
    return result;
 }
 
-static IARM_Result_t _resetSurroundVirtualizer(int handle)
+static IARM_Result_t _resetSurroundVirtualizer(intptr_t handle)
 {
-   typedef dsError_t (*dsSetSurroundVirtualizer_t)(int handle, dsSurroundVirtualizer_t virtualizer);
+   typedef dsError_t (*dsSetSurroundVirtualizer_t)(intptr_t handle, dsSurroundVirtualizer_t virtualizer);
    static dsSetSurroundVirtualizer_t func = 0;
    IARM_Result_t result = IARM_RESULT_INVALID_STATE;
    if (func == 0) {
@@ -6343,16 +6343,16 @@ IARM_Result_t _dsResetDialogEnhancement(void *arg)
   _DEBUG_ENTER();
   IARM_BUS_Lock(lock);
   IARM_Result_t result = IARM_RESULT_INVALID_STATE;
-  int *handle = (int*)arg;
+  intptr_t *handle = (intptr_t*)arg;
 
   result = _resetDialogEnhancerLevel(*handle);
   IARM_BUS_Unlock(lock);
   return result;
 }
 
-static IARM_Result_t  _resetDialogEnhancerLevel(int handle)
+static IARM_Result_t  _resetDialogEnhancerLevel(intptr_t handle)
 {
-  typedef dsError_t (*dsSetDialogEnhancement_t)(int handle, int enhancerLevel);
+  typedef dsError_t (*dsSetDialogEnhancement_t)(intptr_t handle, int enhancerLevel);
   static dsSetDialogEnhancement_t func = 0;
   IARM_Result_t result = IARM_RESULT_INVALID_STATE;
   if (func == 0) {
@@ -6439,10 +6439,10 @@ static std::string _dsGenerateProfileProperty(std::string profile,std::string pr
    return profileProperty;
 }
 
-void _dsMS12ProfileSettingOverride(int handle)
+void _dsMS12ProfileSettingOverride(intptr_t handle)
 {
 
-    typedef dsError_t (*dsSetDialogEnhancement_t)(int handle, int enhancerLevel);
+    typedef dsError_t (*dsSetDialogEnhancement_t)(intptr_t handle, int enhancerLevel);
     static dsSetDialogEnhancement_t dsSetDialogEnhancementfunc = 0;
     if (dsSetDialogEnhancementfunc == 0) {
        void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -6484,7 +6484,7 @@ void _dsMS12ProfileSettingOverride(int handle)
        }
     }
  
-    typedef dsError_t (*dsSetBassEnhancer_t)(int handle, int boost);
+    typedef dsError_t (*dsSetBassEnhancer_t)(intptr_t handle, int boost);
     static dsSetBassEnhancer_t dsSetBassEnhancerFunc = 0;
     if (dsSetBassEnhancerFunc == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -6527,7 +6527,7 @@ void _dsMS12ProfileSettingOverride(int handle)
         }
     }
 
-    typedef dsError_t (*dsSetVolumeLeveller_t)(int handle, dsVolumeLeveller_t volLeveller);
+    typedef dsError_t (*dsSetVolumeLeveller_t)(intptr_t handle, dsVolumeLeveller_t volLeveller);
     static dsSetVolumeLeveller_t dsSetVolumeLevellerfunc = 0;
     if (dsSetVolumeLevellerfunc == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -6578,7 +6578,7 @@ void _dsMS12ProfileSettingOverride(int handle)
         }
     }   
     
-    typedef dsError_t (*dsSetSurroundVirtualizer_t)(int handle, dsSurroundVirtualizer_t virtualizer);
+    typedef dsError_t (*dsSetSurroundVirtualizer_t)(intptr_t handle, dsSurroundVirtualizer_t virtualizer);
     static dsSetSurroundVirtualizer_t dsSetSurroundVirtualizerfunc = 0;
     if (dsSetSurroundVirtualizerfunc == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -6631,9 +6631,9 @@ void _dsMS12ProfileSettingOverride(int handle)
     }
 }
 
-bool _dsMs12ProfileSupported(int handle,std::string profile)
+bool _dsMs12ProfileSupported(intptr_t handle,std::string profile)
 {
-    typedef dsError_t (*dsGetMS12AudioProfileList_t)(int handle, dsMS12AudioProfileList_t* profiles);
+    typedef dsError_t (*dsGetMS12AudioProfileList_t)(intptr_t handle, dsMS12AudioProfileList_t* profiles);
     static dsGetMS12AudioProfileList_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);

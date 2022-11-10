@@ -51,7 +51,7 @@ namespace device {
  * @ingroup devicesettingsclass
  */
 class VideoDevice : public DSConstant {
-	int _handle;
+	intptr_t _handle;
 	int _dfc; //!< Decoder format converter variable.
 	List<VideoDFC> _supportedDFCs; //!< List of supported dfc's.
 	void setDFC(const VideoDFC & dfc);

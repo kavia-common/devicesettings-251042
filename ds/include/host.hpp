@@ -79,9 +79,9 @@ public:
     List<AudioOutputPort> getAudioOutputPorts();
     List<VideoDevice> getVideoDevices();
     VideoOutputPort &getVideoOutputPort(const std::string &name);
-    VideoOutputPort &getVideoOutputPort(int handle);
+    VideoOutputPort &getVideoOutputPort(int id);
     AudioOutputPort &getAudioOutputPort(const std::string &name);
-    AudioOutputPort &getAudioOutputPort(int handle);
+    AudioOutputPort &getAudioOutputPort(int id);
     void notifyPowerChange(const  int mode);
     float getCPUTemperature();
     uint32_t  getVersion(void);

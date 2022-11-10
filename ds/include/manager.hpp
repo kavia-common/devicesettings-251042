@@ -43,7 +43,7 @@
  * It provides primitive and hardware specific implementation  for each controllable aspect of their device.
  * This level API is considered single-app mode only, even though its SoC implementation may potentially support
  * multiple-app mode.
- * Eg: API to get the current video resolution : dsError_t dsGetResolution ( int handle, dsVideoPortResolution_t *resolution )
+ * Eg: API to get the current video resolution : dsError_t dsGetResolution ( intptr_t handle, dsVideoPortResolution_t *resolution )
  *
  * @par IARM Support
  * If multiple applications need to control the device settings simultaneously, this component turns the single-app

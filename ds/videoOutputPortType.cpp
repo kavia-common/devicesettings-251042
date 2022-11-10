@@ -54,7 +54,7 @@
 using namespace std;
 
 
-extern "C" dsError_t dsEnableHDCP(int handle, bool contentProtect, char *hdcpKey, size_t keySize);
+extern "C" dsError_t dsEnableHDCP(intptr_t handle, bool contentProtect, char *hdcpKey, size_t keySize);
 
 namespace {
 	const char *_names[] = {

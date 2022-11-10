@@ -61,7 +61,7 @@ dsError_t dsVideoDeviceInit()
 	return dsERR_GENERAL;
 }
 
-dsError_t dsGetVideoDevice(int index, int *handle)
+dsError_t dsGetVideoDevice(int index, intptr_t *handle)
 {
     _DEBUG_ENTER();
     _RETURN_IF_ERROR((handle) != NULL, dsERR_INVALID_PARAM);
@@ -86,7 +86,7 @@ dsError_t dsGetVideoDevice(int index, int *handle)
 	return dsERR_GENERAL ;
 }
 
-dsError_t  dsSetDFC(int handle, dsVideoZoom_t dfc)
+dsError_t  dsSetDFC(intptr_t handle, dsVideoZoom_t dfc)
 {
     _DEBUG_ENTER();
    
@@ -114,7 +114,7 @@ dsError_t  dsSetDFC(int handle, dsVideoZoom_t dfc)
 
 
 
-dsError_t  dsGetDFC(int handle, dsVideoZoom_t *dfc)
+dsError_t  dsGetDFC(intptr_t handle, dsVideoZoom_t *dfc)
 {
     _DEBUG_ENTER();
    
@@ -159,7 +159,7 @@ dsError_t dsVideoDeviceTerm(void)
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsGetHDRCapabilities(int handle, int *capabilities)
+dsError_t dsGetHDRCapabilities(intptr_t handle, int *capabilities)
 {
 	_DEBUG_ENTER();
 
@@ -180,7 +180,7 @@ dsError_t dsGetHDRCapabilities(int handle, int *capabilities)
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsGetSupportedVideoCodingFormats(int handle, unsigned int * supported_formats)
+dsError_t dsGetSupportedVideoCodingFormats(intptr_t handle, unsigned int * supported_formats)
 {
     _DEBUG_ENTER();
 
@@ -200,7 +200,7 @@ dsError_t dsGetSupportedVideoCodingFormats(int handle, unsigned int * supported_
     return dsERR_GENERAL;
 }
 
-dsError_t dsGetVideoCodecInfo(int handle, dsVideoCodingFormat_t format, dsVideoCodecInfo_t* info)
+dsError_t dsGetVideoCodecInfo(intptr_t handle, dsVideoCodingFormat_t format, dsVideoCodecInfo_t* info)
 {
     _DEBUG_ENTER();
 
@@ -223,7 +223,7 @@ dsError_t dsGetVideoCodecInfo(int handle, dsVideoCodingFormat_t format, dsVideoC
     return dsERR_GENERAL;
 }
 
-dsError_t dsForceDisableHDRSupport(int handle, bool disable)
+dsError_t dsForceDisableHDRSupport(intptr_t handle, bool disable)
 {
 	_DEBUG_ENTER();
 
@@ -245,7 +245,7 @@ dsError_t dsForceDisableHDRSupport(int handle, bool disable)
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsGetFRFMode(int handle, int *frfmode)
+dsError_t dsGetFRFMode(intptr_t handle, int *frfmode)
 {
         dsFRFParam_t param = {0};
         param.handle = handle;
@@ -263,7 +263,7 @@ dsError_t dsGetFRFMode(int handle, int *frfmode)
         return dsERR_GENERAL ;
 }
 
-dsError_t dsSetFRFMode(int handle, int frfmode)
+dsError_t dsSetFRFMode(intptr_t handle, int frfmode)
 {
         dsFRFParam_t param = {0};
         param.handle = handle;
@@ -282,7 +282,7 @@ dsError_t dsSetFRFMode(int handle, int frfmode)
         return dsERR_GENERAL ;
 }
 
-dsError_t dsSetDisplayframerate(int handle, char *framerate)
+dsError_t dsSetDisplayframerate(intptr_t handle, char *framerate)
 {
         dsFramerateParam_t param = {0};
         param.handle = handle;
@@ -304,7 +304,7 @@ dsError_t dsSetDisplayframerate(int handle, char *framerate)
         return dsERR_GENERAL ;
 }
 
-dsError_t dsGetCurrentDisplayframerate(int handle, char *framerate)
+dsError_t dsGetCurrentDisplayframerate(intptr_t handle, char *framerate)
 {
 	errno_t rc = -1;
         dsFramerateParam_t param ={0};

@@ -85,7 +85,7 @@ typedef enum _dsDisplayEvent_t {
  *
  * @return None.
  */
-typedef void (*dsDisplayEventCallback_t)(int handle, dsDisplayEvent_t event, void *eventData/*Optional*/);
+typedef void (*dsDisplayEventCallback_t)(intptr_t handle, dsDisplayEvent_t event, void *eventData/*Optional*/);
 
 /**
  * @brief Initialize the Display sub-system.
@@ -114,7 +114,7 @@ dsError_t dsDisplayInit();
  * @retval dsERR_NONE If sucessfully dsGetDisplay api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
- dsError_t dsGetDisplay(dsVideoPortType_t vType, int index, int *handle);
+ dsError_t dsGetDisplay(dsVideoPortType_t vType, int index, intptr_t *handle);
   
 /** 
  * @brief Get the EDID information from the specified display device.
@@ -129,7 +129,7 @@ dsError_t dsDisplayInit();
  * @retval dsERR_NONE If sucessfully dsGetEDID api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t dsGetEDID(int handle, dsDisplayEDID_t *edid);
+dsError_t dsGetEDID(intptr_t handle, dsDisplayEDID_t *edid);
 
 /**
  * @brief This function is used to get the EDID buffer and length of the connected display.
@@ -146,7 +146,7 @@ dsError_t dsGetEDID(int handle, dsDisplayEDID_t *edid);
  * @retval dsERR_NONE If sucessfully dsGetEDIDBytes api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t dsGetEDIDBytes(int handle, unsigned char **edid, int *length);
+dsError_t dsGetEDIDBytes(intptr_t handle, unsigned char **edid, int *length);
 
 /**
  * @brief This function gets the aspect ratio for the dsiaply device.
@@ -159,7 +159,7 @@ dsError_t dsGetEDIDBytes(int handle, unsigned char **edid, int *length);
  * @retval dsERR_NONE If sucessfully dsGetDisplayAspectRatio api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t dsGetDisplayAspectRatio(int handle, dsVideoAspectRatio_t *aspectRatio);
+dsError_t dsGetDisplayAspectRatio(intptr_t handle, dsVideoAspectRatio_t *aspectRatio);
 
 /**
  * @brief This function deinitialize the display sub-system.
@@ -186,7 +186,7 @@ dsError_t dsDisplayTerm();
  * @return       Error code.
  * @retval       ::dsError_t 
  */
-dsError_t dsRegisterDisplayEventCallback(int handle, dsDisplayEventCallback_t cb);
+dsError_t dsRegisterDisplayEventCallback(intptr_t handle, dsDisplayEventCallback_t cb);
 
 /**
  * @}

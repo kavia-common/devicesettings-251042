@@ -92,7 +92,7 @@ dsError_t  dsAudioPortInit();
  * @retval dsERR_NONE Indicates dsGetAudioPort API was successfully called using iarmbus call.
  * @retval dsERR_GENERAL Indicates error due to general failure.
  */
-dsError_t  dsGetAudioPort(dsAudioPortType_t type, int index, int *handle);
+dsError_t  dsGetAudioPort(dsAudioPortType_t type, int index, intptr_t *handle);
 
 /**
  * @brief Get the encoding type of an audio port.
@@ -105,7 +105,7 @@ dsError_t  dsGetAudioPort(dsAudioPortType_t type, int index, int *handle);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates this call is not supported.
  */
-dsError_t  dsGetAudioEncoding(int handle, dsAudioEncoding_t *encoding);
+dsError_t  dsGetAudioEncoding(intptr_t handle, dsAudioEncoding_t *encoding);
 
 /**
  * @brief Get the current audio format.
@@ -118,7 +118,7 @@ dsError_t  dsGetAudioEncoding(int handle, dsAudioEncoding_t *encoding);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates dsGetAudioFormat call is not implemented.
  */
-dsError_t  dsGetAudioFormat(int handle, dsAudioFormat_t *audioFormat);
+dsError_t  dsGetAudioFormat(intptr_t handle, dsAudioFormat_t *audioFormat);
 
 /**
  * @brief Get the audio compressionof an audio port.
@@ -131,7 +131,7 @@ dsError_t  dsGetAudioFormat(int handle, dsAudioFormat_t *audioFormat);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates this call is not supported.
  */
-dsError_t  dsGetAudioCompression(int handle, int *compression);
+dsError_t  dsGetAudioCompression(intptr_t handle, int *compression);
 
 /**
  * @brief Get the Dialog Enhancement level of an audio port.
@@ -144,7 +144,7 @@ dsError_t  dsGetAudioCompression(int handle, int *compression);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates this call is not supported.
  */
-dsError_t  dsGetDialogEnhancement(int handle, int *level);
+dsError_t  dsGetDialogEnhancement(intptr_t handle, int *level);
 
 /**
  * @brief Get the dolby audio mode status.
@@ -157,7 +157,7 @@ dsError_t  dsGetDialogEnhancement(int handle, int *level);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates this call is not supported.
  */
-dsError_t  dsGetDolbyVolumeMode(int handle, bool *mode);
+dsError_t  dsGetDolbyVolumeMode(intptr_t handle, bool *mode);
 
 /**
  * @brief Get the Intelligent Equalizer Mode.
@@ -171,7 +171,7 @@ dsError_t  dsGetDolbyVolumeMode(int handle, bool *mode);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates this call is not supported.
  */
-dsError_t  dsGetIntelligentEqualizerMode(int handle, int *mode);
+dsError_t  dsGetIntelligentEqualizerMode(intptr_t handle, int *mode);
 
 /**
  * @brief To get the Dolby volume leveller
@@ -183,7 +183,7 @@ dsError_t  dsGetIntelligentEqualizerMode(int handle, int *mode);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsGetVolumeLeveller(int handle, dsVolumeLeveller_t* volLeveller);
+dsError_t  dsGetVolumeLeveller(intptr_t handle, dsVolumeLeveller_t* volLeveller);
 
 
 /**
@@ -196,7 +196,7 @@ dsError_t  dsGetVolumeLeveller(int handle, dsVolumeLeveller_t* volLeveller);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsGetBassEnhancer(int handle, int *boost);
+dsError_t  dsGetBassEnhancer(intptr_t handle, int *boost);
 
 
 /**
@@ -209,7 +209,7 @@ dsError_t  dsGetBassEnhancer(int handle, int *boost);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsIsSurroundDecoderEnabled(int handle, bool *enabled);
+dsError_t  dsIsSurroundDecoderEnabled(intptr_t handle, bool *enabled);
 
 
 /**
@@ -222,7 +222,7 @@ dsError_t  dsIsSurroundDecoderEnabled(int handle, bool *enabled);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsGetDRCMode(int handle, int *mode);
+dsError_t  dsGetDRCMode(intptr_t handle, int *mode);
 
 
 /**
@@ -235,7 +235,7 @@ dsError_t  dsGetDRCMode(int handle, int *mode);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsGetSurroundVirtualizer(int handle, dsSurroundVirtualizer_t *virtualizer);
+dsError_t  dsGetSurroundVirtualizer(intptr_t handle, dsSurroundVirtualizer_t *virtualizer);
 
 
 /**
@@ -248,7 +248,7 @@ dsError_t  dsGetSurroundVirtualizer(int handle, dsSurroundVirtualizer_t *virtual
  * @return dsError_t Error code.
  */
 
-dsError_t  dsGetMISteering(int handle, bool *enabled);
+dsError_t  dsGetMISteering(intptr_t handle, bool *enabled);
 
 
 /**
@@ -262,7 +262,7 @@ dsError_t  dsGetMISteering(int handle, bool *enabled);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates this call is not supported.
  */
-dsError_t  dsGetGraphicEqualizerMode(int handle, int *mode);
+dsError_t  dsGetGraphicEqualizerMode(intptr_t handle, int *mode);
 
 
 /**
@@ -275,7 +275,7 @@ dsError_t  dsGetGraphicEqualizerMode(int handle, int *mode);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsGetMS12AudioProfileList(int handle, dsMS12AudioProfileList_t* profiles);
+dsError_t  dsGetMS12AudioProfileList(intptr_t handle, dsMS12AudioProfileList_t* profiles);
 
 /**
  * @brief To get current audio profile selection
@@ -287,7 +287,7 @@ dsError_t  dsGetMS12AudioProfileList(int handle, dsMS12AudioProfileList_t* profi
  * @return dsError_t Error code.
  */
 
-dsError_t  dsGetMS12AudioProfile(int handle, char *profile);
+dsError_t  dsGetMS12AudioProfile(intptr_t handle, char *profile);
 
 
 /**
@@ -302,7 +302,7 @@ dsError_t  dsGetMS12AudioProfile(int handle, char *profile);
  * @retval dsERR_NONE Indicates dsGetSupportedARCTypes was successfully called using iarmbus.
  */
 
-dsError_t dsGetSupportedARCTypes(int handle, int *types);
+dsError_t dsGetSupportedARCTypes(intptr_t handle, int *types);
 
 
 /**
@@ -319,7 +319,7 @@ dsError_t dsGetSupportedARCTypes(int handle, int *types);
  * @retval dsERR_NONE Indicates dsGetSupportedARCTypes was successfully called using iarmbus.
  */
 
-dsError_t dsAudioSetSAD(int handle, dsAudioSADList_t sad_list);
+dsError_t dsAudioSetSAD(intptr_t handle, dsAudioSADList_t sad_list);
 
 /**
  * @brief enable/disable ARC/EARC and route audio to connected device
@@ -333,7 +333,7 @@ dsError_t dsAudioSetSAD(int handle, dsAudioSADList_t sad_list);
  * @retval dsERR_NONE Indicates dsAudioEnableARC was successfully called using iarmbus.
  */
 
-dsError_t dsAudioEnableARC(int handle, dsAudioARCStatus_t arcStatus);
+dsError_t dsAudioEnableARC(intptr_t handle, dsAudioARCStatus_t arcStatus);
 
 /**
  * @brief Get the stereo mode of an audio port.
@@ -347,7 +347,7 @@ dsError_t dsAudioEnableARC(int handle, dsAudioARCStatus_t arcStatus);
  * @return Device Settings error code
  * @retval dsERR_NONE Indicates dsGetStereoMode was successfully called using iarmbus.
  */
-dsError_t  dsGetStereoMode(int handle, dsAudioStereoMode_t *stereoMode);
+dsError_t  dsGetStereoMode(intptr_t handle, dsAudioStereoMode_t *stereoMode);
 
 /**
  * @brief This function is used to get the current auto mode setting of the specified
@@ -360,7 +360,7 @@ dsError_t  dsGetStereoMode(int handle, dsAudioStereoMode_t *stereoMode);
  * @return Device Settings error code
  * @retval dsERR_NONE Indicates dsGetStereoAuto was successfully called using iarmbus.
  */
-dsError_t  dsGetStereoAuto(int handle, int *autoMode);
+dsError_t  dsGetStereoAuto(intptr_t handle, int *autoMode);
 
 /**
  * @brief Get the audio gain of an audio port.
@@ -373,7 +373,7 @@ dsError_t  dsGetStereoAuto(int handle, int *autoMode);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates dsGetAudioGain call is not implemented.
  */
-dsError_t  dsGetAudioGain(int handle, float *gain);
+dsError_t  dsGetAudioGain(intptr_t handle, float *gain);
 
 /**
  * @brief Get the current audio dB level of an audio port.
@@ -386,7 +386,7 @@ dsError_t  dsGetAudioGain(int handle, float *gain);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates dsGetAudioGain call is not implemented.
  */
-dsError_t  dsGetAudioDB(int handle, float *db);
+dsError_t  dsGetAudioDB(intptr_t handle, float *db);
 
 /**
  * @brief Get the current audio volume level of an audio port.
@@ -399,7 +399,7 @@ dsError_t  dsGetAudioDB(int handle, float *db);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates dsGetAudioLevel call is not implemented.
  */
-dsError_t  dsGetAudioLevel(int handle, float *level);
+dsError_t  dsGetAudioLevel(intptr_t handle, float *level);
 
 /**
  * @brief Get the maximum audio dB level of an audio port.
@@ -412,7 +412,7 @@ dsError_t  dsGetAudioLevel(int handle, float *level);
  * @return Device Settings error code
  * @retval dsERR_NONE Indicates the call was successful.
  */
-dsError_t  dsGetAudioMaxDB(int handle, float *maxDb);
+dsError_t  dsGetAudioMaxDB(intptr_t handle, float *maxDb);
 
 /**
  * @brief Get the minimum audio dB level of an audio port.
@@ -425,7 +425,7 @@ dsError_t  dsGetAudioMaxDB(int handle, float *maxDb);
  * @return Device Settings error code
  * @retval dsERR_NONE Indicates the call was successful.
  */
-dsError_t  dsGetAudioMinDB(int handle, float *minDb);
+dsError_t  dsGetAudioMinDB(intptr_t handle, float *minDb);
 
 /**
  * @brief Get the optimal audio level of an audio port.
@@ -438,7 +438,7 @@ dsError_t  dsGetAudioMinDB(int handle, float *minDb);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates dsGetAudioOptimalLevel call is not implemented.
  */
-dsError_t  dsGetAudioOptimalLevel(int handle, float *optimalLevel);
+dsError_t  dsGetAudioOptimalLevel(intptr_t handle, float *optimalLevel);
 
 /**
  * @brief Get the audio delay in milliseconds
@@ -449,7 +449,7 @@ dsError_t  dsGetAudioOptimalLevel(int handle, float *optimalLevel);
  * @param [out] *audioDelayMs Audio delay in milliseconds
  * @return dsError_t Error code.
  */
-dsError_t dsGetAudioDelay(int handle, uint32_t *audioDelayMs);
+dsError_t dsGetAudioDelay(intptr_t handle, uint32_t *audioDelayMs);
 
 /**
  * @brief Get the audio delay offset in milliseconds
@@ -460,7 +460,7 @@ dsError_t dsGetAudioDelay(int handle, uint32_t *audioDelayMs);
  * @param [out] *audioDelayOffsetMs Audio delay offset in milliseconds
  * @return dsError_t Error code.
  */
-dsError_t dsGetAudioDelayOffset(int handle, uint32_t *audioDelayOffsetMs);
+dsError_t dsGetAudioDelayOffset(intptr_t handle, uint32_t *audioDelayOffsetMs);
 
 /**
  * @brief Set the audio ATMOS outout mode
@@ -471,7 +471,7 @@ dsError_t dsGetAudioDelayOffset(int handle, uint32_t *audioDelayOffsetMs);
  * @param [in] enable set audio ATMOS output mode
  * @return dsError_t Error code.
  */
-dsError_t dsSetAudioAtmosOutputMode(int handle, bool enable);
+dsError_t dsSetAudioAtmosOutputMode(intptr_t handle, bool enable);
   
 /**
  * @brief Get the sink device ATMOS capability
@@ -482,7 +482,7 @@ dsError_t dsSetAudioAtmosOutputMode(int handle, bool enable);
  * @param [out] *capability sink device ATMOS capability
  * @return dsError_t Error code.
  */
-dsError_t dsGetSinkDeviceAtmosCapability(int handle, dsATMOSCapability_t *capability);
+dsError_t dsGetSinkDeviceAtmosCapability(intptr_t handle, dsATMOSCapability_t *capability);
 
 /**
  * @brief Get the loop-through mode of an audio port.
@@ -495,7 +495,7 @@ dsError_t dsGetSinkDeviceAtmosCapability(int handle, dsATMOSCapability_t *capabi
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates dsIsAudioLoopThru call is not implemented.
  */
-dsError_t  dsIsAudioLoopThru(int handle, bool *loopThru);
+dsError_t  dsIsAudioLoopThru(intptr_t handle, bool *loopThru);
 
 /**
  * @brief Get the audio mute status of an audio port.
@@ -508,7 +508,7 @@ dsError_t  dsIsAudioLoopThru(int handle, bool *loopThru);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates dsIsAudioMute call is not implemented.
  */
-dsError_t  dsIsAudioMute(int handle, bool *muted);
+dsError_t  dsIsAudioMute(intptr_t handle, bool *muted);
 
 
 /**
@@ -521,7 +521,7 @@ dsError_t  dsIsAudioMute(int handle, bool *muted);
  * @retval dsERR_NONE If sucessfully dsIsAudioPortEnabled api has been called using IARM support.
  * @retval dsERR_GENERAL General failure .
  */
-dsError_t  dsIsAudioPortEnabled(int handle, bool *enabled);
+dsError_t  dsIsAudioPortEnabled(intptr_t handle, bool *enabled);
 
 
 /**
@@ -534,7 +534,7 @@ dsError_t  dsIsAudioPortEnabled(int handle, bool *enabled);
  * @retval dsERR_NONE If sucessfully dsEnableAudioPort api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t  dsEnableAudioPort(int handle, bool enabled);
+dsError_t  dsEnableAudioPort(intptr_t handle, bool enabled);
 
 /**
  * @brief This function is used to enable or disable MS12 DAPV2 and DE feature.
@@ -547,7 +547,7 @@ dsError_t  dsEnableAudioPort(int handle, bool enabled);
  * @retval dsERR_NONE If API executed successfully.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t  dsEnableMS12Config(int handle, dsMS12FEATURE_t feature,const bool enable);
+dsError_t  dsEnableMS12Config(intptr_t handle, dsMS12FEATURE_t feature,const bool enable);
 
 /**
  * @brief This function is used to enable or disable Loudness Equivalence feature.
@@ -559,7 +559,7 @@ dsError_t  dsEnableMS12Config(int handle, dsMS12FEATURE_t feature,const bool ena
  * @retval dsERR_NONE If API executed successfully.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t  dsEnableLEConfig(int handle, const bool enable);
+dsError_t  dsEnableLEConfig(intptr_t handle, const bool enable);
 
 /**
  * @brief To Get LE configuration
@@ -570,7 +570,7 @@ dsError_t  dsEnableLEConfig(int handle, const bool enable);
  * @param [in] *enable  true if LE is enabled else False
  * @return dsError_t Error code.
  */
-dsError_t dsGetLEConfig(int handle, bool *enable);
+dsError_t dsGetLEConfig(intptr_t handle, bool *enable);
 
 /**
  * @brief Set the encoding type of an audio port.
@@ -582,7 +582,7 @@ dsError_t dsGetLEConfig(int handle, bool *enable);
  * @return Device Settings error code
  * @retval dsERR_NONE Indicates the call was successful.
  */
-dsError_t  dsSetAudioEncoding(int handle, dsAudioEncoding_t encoding);
+dsError_t  dsSetAudioEncoding(intptr_t handle, dsAudioEncoding_t encoding);
 
 /**
  * @brief Set the audio compression of an audio port.
@@ -594,7 +594,7 @@ dsError_t  dsSetAudioEncoding(int handle, dsAudioEncoding_t encoding);
  *
  * @return dsERR_NONE Indicates the call was successful.
  */
-dsError_t  dsSetAudioCompression(int handle, int compression);
+dsError_t  dsSetAudioCompression(intptr_t handle, int compression);
 
 /**
  * @brief Get the Dialog Enhancement level of an audio port.
@@ -607,7 +607,7 @@ dsError_t  dsSetAudioCompression(int handle, int compression);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates this call is not supported.
  */
-dsError_t  dsSetDialogEnhancement(int handle, int level);
+dsError_t  dsSetDialogEnhancement(intptr_t handle, int level);
 
 /**
  * @brief Get the dolby audio mode status.
@@ -620,7 +620,7 @@ dsError_t  dsSetDialogEnhancement(int handle, int level);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates this call is not supported.
  */
-dsError_t  dsSetDolbyVolumeMode(int handle, bool mode);
+dsError_t  dsSetDolbyVolumeMode(intptr_t handle, bool mode);
 
 /**
  * @brief Set the Intelligent Equalizer Mode.
@@ -635,7 +635,7 @@ dsError_t  dsSetDolbyVolumeMode(int handle, bool mode);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates this call is not supported.
  */
-dsError_t  dsSetIntelligentEqualizerMode(int handle, int mode);
+dsError_t  dsSetIntelligentEqualizerMode(intptr_t handle, int mode);
 
 /**
  * @brief To set the Dolby volume leveller
@@ -647,7 +647,7 @@ dsError_t  dsSetIntelligentEqualizerMode(int handle, int mode);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsSetVolumeLeveller(int handle, dsVolumeLeveller_t volLeveller);
+dsError_t  dsSetVolumeLeveller(intptr_t handle, dsVolumeLeveller_t volLeveller);
 
 
 /**
@@ -660,7 +660,7 @@ dsError_t  dsSetVolumeLeveller(int handle, dsVolumeLeveller_t volLeveller);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsSetBassEnhancer(int handle, int boost);
+dsError_t  dsSetBassEnhancer(intptr_t handle, int boost);
 
 
 /**
@@ -673,7 +673,7 @@ dsError_t  dsSetBassEnhancer(int handle, int boost);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsEnableSurroundDecoder(int handle, bool enabled);
+dsError_t  dsEnableSurroundDecoder(intptr_t handle, bool enabled);
 
 
 /**
@@ -686,7 +686,7 @@ dsError_t  dsEnableSurroundDecoder(int handle, bool enabled);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsSetDRCMode(int handle, int mode);
+dsError_t  dsSetDRCMode(intptr_t handle, int mode);
 
 
 /**
@@ -699,7 +699,7 @@ dsError_t  dsSetDRCMode(int handle, int mode);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsSetSurroundVirtualizer(int handle, dsSurroundVirtualizer_t virtualizer);
+dsError_t  dsSetSurroundVirtualizer(intptr_t handle, dsSurroundVirtualizer_t virtualizer);
 
 
 /**
@@ -712,7 +712,7 @@ dsError_t  dsSetSurroundVirtualizer(int handle, dsSurroundVirtualizer_t virtuali
  * @return dsError_t Error code.
  */
 
-dsError_t  dsSetMISteering(int handle, bool enabled);
+dsError_t  dsSetMISteering(intptr_t handle, bool enabled);
 
 
 /**
@@ -726,7 +726,7 @@ dsError_t  dsSetMISteering(int handle, bool enabled);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates this call is not supported.
  */
-dsError_t  dsSetGraphicEqualizerMode(int handle, int mode);
+dsError_t  dsSetGraphicEqualizerMode(intptr_t handle, int mode);
 
 
 /**
@@ -739,7 +739,7 @@ dsError_t  dsSetGraphicEqualizerMode(int handle, int mode);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsSetMS12AudioProfile(int handle, const char* profile);
+dsError_t  dsSetMS12AudioProfile(intptr_t handle, const char* profile);
 
 
 /**
@@ -754,7 +754,7 @@ dsError_t  dsSetMS12AudioProfile(int handle, const char* profile);
  * @retval dsERR_NONE Indicates the dsSetStereoMode API was successfully called using iarmbus call.
  * @retval dsERR_GENERAL Indicates error due to general failure.
  */
-dsError_t  dsSetStereoMode(int handle, dsAudioStereoMode_t mode);
+dsError_t  dsSetStereoMode(intptr_t handle, dsAudioStereoMode_t mode);
 
 /**
  * @brief This function sets the auto mode to be used on the specified audio port.
@@ -766,7 +766,7 @@ dsError_t  dsSetStereoMode(int handle, dsAudioStereoMode_t mode);
  * @retval dsERR_NONE Indicates the dsSetStereoAuto API was successfully called using iarmbus call.
  * @retval dsERR_GENERAL Indicates error due to general failure.
  */
-dsError_t  dsSetStereoAuto(int handle, int autoMode);
+dsError_t  dsSetStereoAuto(intptr_t handle, int autoMode);
 
 /**
  * @brief Set the audio gain of an audio port.
@@ -779,7 +779,7 @@ dsError_t  dsSetStereoAuto(int handle, int autoMode);
  * @return Device Settings error code
  * @retval dsERR_NONE Indicates the call was successful.
  */
-dsError_t  dsSetAudioGain(int handle, float gain);
+dsError_t  dsSetAudioGain(intptr_t handle, float gain);
 
 /**
  * @brief This function sets the dB level to be used on the specified audio port.
@@ -789,7 +789,7 @@ dsError_t  dsSetAudioGain(int handle, float gain);
  * @return    Error Code.
  * @retval    ::dsError_t
  */
-dsError_t  dsSetAudioDB(int handle, float db);
+dsError_t  dsSetAudioDB(intptr_t handle, float db);
 
 /**
  * @brief This function sets the audio volume level to be used on the specified audio port.
@@ -799,7 +799,7 @@ dsError_t  dsSetAudioDB(int handle, float db);
  * @return    Error Code.
  * @retval    ::dsError_t
  */
-dsError_t  dsSetAudioLevel(int handle, float level);
+dsError_t  dsSetAudioLevel(intptr_t handle, float level);
 
 /**
  * @brief This function sets the audio ducking level to be used on the specified audio port based on the audio output mode.
@@ -811,7 +811,7 @@ dsError_t  dsSetAudioLevel(int handle, float level);
  * @return    Error Code.
  * @retval    ::dsError_t
  */
-dsError_t  dsSetAudioDucking(int handle, dsAudioDuckingAction_t action, dsAudioDuckingType_t, const unsigned char level);
+dsError_t  dsSetAudioDucking(intptr_t handle, dsAudioDuckingAction_t action, dsAudioDuckingType_t, const unsigned char level);
 
 /**
  * @brief Set loop-through mode of an audio port.
@@ -824,7 +824,7 @@ dsError_t  dsSetAudioDucking(int handle, dsAudioDuckingAction_t action, dsAudioD
  * @return Device Settings error code
  * @retval dsERR_NONE Indicates the call was successful.
  */
-dsError_t  dsEnableLoopThru(int handle, bool loopThru);
+dsError_t  dsEnableLoopThru(intptr_t handle, bool loopThru);
 
 /**
  * @brief Mute or un-mute an audio port.
@@ -838,7 +838,7 @@ dsError_t  dsEnableLoopThru(int handle, bool loopThru);
  * @retval dsERR_NONE Indicates dsAudioPortInit API was successfully called using iarmbus call.
  * @retval dsERR_GENERAL Indicates error due to general failure.
  */
-dsError_t  dsSetAudioMute(int handle, bool mute);
+dsError_t  dsSetAudioMute(intptr_t handle, bool mute);
 
 /**
  * @brief This function is used to check whether the audio port supports Dolby MS11 Multistream Decode
@@ -849,7 +849,7 @@ dsError_t  dsSetAudioMute(int handle, bool mute);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates dsIsAudioMSDecode call is not implemented.
  */
-dsError_t  dsIsAudioMSDecode(int handle, bool *HasMS11Decode);
+dsError_t  dsIsAudioMSDecode(intptr_t handle, bool *HasMS11Decode);
 
 /**
  * @brief This function is used to check whether the audio port supports Dolby MS12 Multistream Decode
@@ -859,7 +859,7 @@ dsError_t  dsIsAudioMSDecode(int handle, bool *HasMS11Decode);
  * @return Device Settings error code
  * @retval dsERR_OPERATION_NOT_SUPPORTED Indicates dsIsAudioMS12Decode call is not implemented.
  */
-dsError_t  dsIsAudioMS12Decode(int handle, bool *HasMS12Decode);
+dsError_t  dsIsAudioMS12Decode(intptr_t handle, bool *HasMS12Decode);
 
 /**
  * @brief Set the audio delay in milliseconds
@@ -870,7 +870,7 @@ dsError_t  dsIsAudioMS12Decode(int handle, bool *HasMS12Decode);
  * @param [in] audioDelayMs  Amount of milliseconds of delay
  * @return dsError_t Error code.
  */
-dsError_t dsSetAudioDelay(int handle, const uint32_t audioDelayMs);
+dsError_t dsSetAudioDelay(intptr_t handle, const uint32_t audioDelayMs);
 
 /**
  * @brief Set the audio delay offset in milliseconds
@@ -881,7 +881,7 @@ dsError_t dsSetAudioDelay(int handle, const uint32_t audioDelayMs);
  * @param [in] audioDelayOffsetMs  Amount of milliseconds of delay offset
  * @return dsError_t Error code.
  */
-dsError_t dsSetAudioDelayOffset(int handle, const uint32_t audioDelayOffsetMs);
+dsError_t dsSetAudioDelayOffset(intptr_t handle, const uint32_t audioDelayOffsetMs);
 
 /**
  * @brief Terminate the Audio Port sub-system.
@@ -896,7 +896,7 @@ dsError_t dsSetAudioDelayOffset(int handle, const uint32_t audioDelayOffsetMs);
 dsError_t  dsAudioPortTerm();
 
 
-dsError_t dsAudioOutIsConnected(int handle, bool* pisCon);
+dsError_t dsAudioOutIsConnected(intptr_t handle, bool* pisCon);
 
 dsError_t dsAudioOutRegisterConnectCB(dsAudioOutPortConnectCB_t CBFunc);
 
@@ -920,7 +920,7 @@ dsError_t dsAudioFormatUpdateRegisterCB (dsAudioFormatUpdateCB_t cbFun);
  * @param [out] *capabilities OR-ed value of supported HDR standards.
  * @return dsError_t Error code.
  */
-dsError_t dsGetAudioCapabilities(int handle, int *capabilities);
+dsError_t dsGetAudioCapabilities(intptr_t handle, int *capabilities);
 
 /**
  * @brief To find the HDR capabilities of SoC
@@ -931,7 +931,7 @@ dsError_t dsGetAudioCapabilities(int handle, int *capabilities);
  * @param [out] *capabilities OR-ed value of supported HDR standards.
  * @return dsError_t Error code.
  */
-dsError_t dsGetMS12Capabilities(int handle, int *capabilities);
+dsError_t dsGetMS12Capabilities(intptr_t handle, int *capabilities);
 
 /**
  * @brief to reset the Dialog Enhancement 
@@ -941,7 +941,7 @@ dsError_t dsGetMS12Capabilities(int handle, int *capabilities);
  * @param [in] handle   Handle for the audio device (audio decoder)
  * @return dsError_t Error code.
  */
-dsError_t dsResetDialogEnhancement(int handle);
+dsError_t dsResetDialogEnhancement(intptr_t handle);
 
 /**
  * @brief to reset the reset the audio Bass
@@ -951,7 +951,7 @@ dsError_t dsResetDialogEnhancement(int handle);
  * @param [in] handle   Handle for the audio device (audio decoder)
  * @return dsError_t Error code.
  */
-dsError_t dsResetBassEnhancer(int handle);
+dsError_t dsResetBassEnhancer(intptr_t handle);
 
 /**
  * @brief to reset the audio Surround Virtualizer level
@@ -961,7 +961,7 @@ dsError_t dsResetBassEnhancer(int handle);
  * @param [in] handle   Handle for the audio device (audio decoder)
  * @return dsError_t Error code.
  */
-dsError_t dsResetSurroundVirtualizer(int handle);
+dsError_t dsResetSurroundVirtualizer(intptr_t handle);
 
 /**
  * @brief to reset the Dolby volume leveller
@@ -971,7 +971,7 @@ dsError_t dsResetSurroundVirtualizer(int handle);
  * @param [in] handle   Handle for the audio device (audio decoder)
  * @return dsError_t Error code.
  */
-dsError_t dsResetVolumeLeveller(int handle);
+dsError_t dsResetVolumeLeveller(intptr_t handle);
 
 /**
  * @brief To Set/override a specific audio setting in 
@@ -988,7 +988,7 @@ dsError_t dsResetVolumeLeveller(int handle);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsSetMS12AudioProfileSetttingsOverride(int handle,const char* profileState,const char* profileName,
+dsError_t  dsSetMS12AudioProfileSetttingsOverride(intptr_t handle,const char* profileState,const char* profileName,
                                                    const char* profileSettingsName,const char* profileSettingValue);
 
 
@@ -1001,7 +1001,7 @@ dsError_t  dsSetMS12AudioProfileSetttingsOverride(int handle,const char* profile
  * @param [in] mixing      mixing enable/disable
  * @return dsError_t Error code.
  */
-dsError_t dsSetAssociatedAudioMixing(int handle, bool mixing);
+dsError_t dsSetAssociatedAudioMixing(intptr_t handle, bool mixing);
 
 
 /**
@@ -1014,7 +1014,7 @@ dsError_t dsSetAssociatedAudioMixing(int handle, bool mixing);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsGetAssociatedAudioMixing(int handle, bool *mixing);
+dsError_t  dsGetAssociatedAudioMixing(intptr_t handle, bool *mixing);
 
 
 /**
@@ -1027,7 +1027,7 @@ dsError_t  dsGetAssociatedAudioMixing(int handle, bool *mixing);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsSetFaderControl(int handle, int mixerbalance);
+dsError_t  dsSetFaderControl(intptr_t handle, int mixerbalance);
 
 
 /**
@@ -1040,7 +1040,7 @@ dsError_t  dsSetFaderControl(int handle, int mixerbalance);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsGetFaderControl(int handle, int* mixerbalance);
+dsError_t  dsGetFaderControl(intptr_t handle, int* mixerbalance);
 
 
 
@@ -1054,7 +1054,7 @@ dsError_t  dsGetFaderControl(int handle, int* mixerbalance);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsSetPrimaryLanguage(int handle, const char* pLang);
+dsError_t  dsSetPrimaryLanguage(intptr_t handle, const char* pLang);
 
 
 /**
@@ -1067,7 +1067,7 @@ dsError_t  dsSetPrimaryLanguage(int handle, const char* pLang);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsGetPrimaryLanguage(int handle, char* pLang);
+dsError_t  dsGetPrimaryLanguage(intptr_t handle, char* pLang);
 
 
 /**
@@ -1080,7 +1080,7 @@ dsError_t  dsGetPrimaryLanguage(int handle, char* pLang);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsSetSecondaryLanguage(int handle, const char* sLang);
+dsError_t  dsSetSecondaryLanguage(intptr_t handle, const char* sLang);
 
 
 /**
@@ -1093,7 +1093,7 @@ dsError_t  dsSetSecondaryLanguage(int handle, const char* sLang);
  * @return dsError_t Error code.
  */
 
-dsError_t  dsGetSecondaryLanguage(int handle, char* sLang);
+dsError_t  dsGetSecondaryLanguage(intptr_t handle, char* sLang);
 
 /**
  * @brief Get the audio HDMI ARC port ID for each platform

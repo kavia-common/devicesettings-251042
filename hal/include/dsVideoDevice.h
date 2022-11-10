@@ -73,7 +73,7 @@ dsError_t  dsVideoDeviceInit();
  * @retval dsERR_NONE If sucessfully dsGetVideoDevice api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t  dsGetVideoDevice(int index, int *handle);
+dsError_t  dsGetVideoDevice(int index, intptr_t *handle);
 
 /**
  * @brief This function is used to set the screen zoom mode (decoder format conversion).
@@ -85,7 +85,7 @@ dsError_t  dsGetVideoDevice(int index, int *handle);
  * @retval dsERR_NONE If sucessfully dsSetDFC api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t  dsSetDFC(int handle, dsVideoZoom_t dfc);
+dsError_t  dsSetDFC(intptr_t handle, dsVideoZoom_t dfc);
 
 /**
  * @brief This function is used to get the screen zoom mode (decoder format conversion).
@@ -97,7 +97,7 @@ dsError_t  dsSetDFC(int handle, dsVideoZoom_t dfc);
  * @retval dsERR_NONE If sucessfully dsGetDFC api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t  dsGetDFC(int handle, dsVideoZoom_t *dfc);
+dsError_t  dsGetDFC(intptr_t handle, dsVideoZoom_t *dfc);
 
 /**
  * @brief This function deinitialize all the video devices in the system.
@@ -117,7 +117,7 @@ dsError_t  dsVideoDeviceTerm();
  * @param [out] *capabilities OR-ed value of supported HDR standards.
  * @return dsError_t Error code.
  */
-dsError_t dsGetHDRCapabilities(int handle, int *capabilities);
+dsError_t dsGetHDRCapabilities(intptr_t handle, int *capabilities);
 
 /**
  * @brief To find the Video formats supported by the SoC.
@@ -129,7 +129,7 @@ dsError_t dsGetHDRCapabilities(int handle, int *capabilities);
  *
  * @return dsError_t Error code.
  */
-dsError_t dsGetSupportedVideoCodingFormats(int handle, unsigned int * supported_formats);
+dsError_t dsGetSupportedVideoCodingFormats(intptr_t handle, unsigned int * supported_formats);
 
 /**
  * @brief This API is used to get the video codec information.
@@ -140,18 +140,18 @@ dsError_t dsGetSupportedVideoCodingFormats(int handle, unsigned int * supported_
  *
  * @return dsError_t Error code.
  */
-dsError_t dsGetVideoCodecInfo(int handle, dsVideoCodingFormat_t codec, dsVideoCodecInfo_t * info); 
+dsError_t dsGetVideoCodecInfo(intptr_t handle, dsVideoCodingFormat_t codec, dsVideoCodecInfo_t * info);
 
-dsError_t dsForceDisableHDRSupport(int handle, bool disable);
+dsError_t dsForceDisableHDRSupport(intptr_t handle, bool disable);
 
 /* End of DSHAL_VIDEODEVICE_API doxygen group */
 /**
  * @}
  */
-dsError_t dsSetFRFMode(int handle, int frfmode);
-dsError_t dsGetFRFMode(int handle, int *frfmode);
-dsError_t dsGetCurrentDisplayframerate(int handle, char *framerate);
-dsError_t dsSetDisplayframerate(int handle, char *framerate);
+dsError_t dsSetFRFMode(intptr_t handle, int frfmode);
+dsError_t dsGetFRFMode(intptr_t handle, int *frfmode);
+dsError_t dsGetCurrentDisplayframerate(intptr_t handle, char *framerate);
+dsError_t dsSetDisplayframerate(intptr_t handle, char *framerate);
 
 typedef void (*dsRegisterFrameratePreChangeCB_t)(unsigned int tSecond);
 dsError_t dsRegisterFrameratePreChangeCB(dsRegisterFrameratePreChangeCB_t CBFunc);

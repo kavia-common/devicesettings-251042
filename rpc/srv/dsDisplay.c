@@ -65,11 +65,11 @@ IARM_Result_t _dsGetDisplayAspectRatio(void *arg);
 IARM_Result_t _dsGetEDID(void *arg);
 IARM_Result_t _dsGetEDIDBytes(void *arg);
 IARM_Result_t _dsDisplayTerm(void *arg);
-void _dsDisplayEventCallback(int handle, dsDisplayEvent_t event, void *eventData);
-static void  filterEDIDResolution(int handle, dsDisplayEDID_t *edid);
-static dsVideoPortType_t _GetDisplayPortType(int handle);
-extern void resetColorDepthOnHdmiReset(int handle);
-static int _hdmiVideoPortHandle = 0;
+void _dsDisplayEventCallback(intptr_t handle, dsDisplayEvent_t event, void *eventData);
+static void  filterEDIDResolution(intptr_t Shandle, dsDisplayEDID_t *edid);
+static dsVideoPortType_t _GetDisplayPortType(intptr_t handle);
+extern void resetColorDepthOnHdmiReset(intptr_t handle);
+static intptr_t _hdmiVideoPortHandle = 0;
 
 IARM_Result_t dsDisplayMgr_init()
 {
@@ -180,7 +180,7 @@ IARM_Result_t _dsGetEDIDBytes(void *arg)
 
     printf("dsSRV::getEDIDBytes \r\n");
 
-    typedef dsError_t (*dsGetEDIDBytes_t)(int handle, unsigned char **edid, int *length);
+    typedef dsError_t (*dsGetEDIDBytes_t)(intptr_t handle, unsigned char **edid, int *length);
     static dsGetEDIDBytes_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -245,7 +245,7 @@ IARM_Result_t _dsDisplayTerm(void *arg)
 
 
 /*HDMI Call back */
-void _dsDisplayEventCallback(int handle, dsDisplayEvent_t event, void *eventData)
+void _dsDisplayEventCallback(intptr_t handle, dsDisplayEvent_t event, void *eventData)
 {
 	IARM_Bus_DSMgr_EventData_t _eventData;
     IARM_Bus_DSMgr_EventId_t _eventId;
@@ -308,7 +308,7 @@ void _dsDisplayEventCallback(int handle, dsDisplayEvent_t event, void *eventData
     }
 }
 
-static void filterEDIDResolution(int handle, dsDisplayEDID_t *edid)
+static void filterEDIDResolution(intptr_t handle, dsDisplayEDID_t *edid)
 {
     errno_t rc = -1;
     dsVideoPortResolution_t *edidResn = NULL;
@@ -355,10 +355,10 @@ static void filterEDIDResolution(int handle, dsDisplayEDID_t *edid)
     }
 }
 
-static dsVideoPortType_t _GetDisplayPortType(int handle)
+static dsVideoPortType_t _GetDisplayPortType(intptr_t handle)
 {
     int numPorts,i;
-    int halhandle = 0;
+    intptr_t halhandle = 0;
     
     numPorts = dsUTL_DIM(kSupportedPortTypes);
     for(i=0; i< numPorts; i++)

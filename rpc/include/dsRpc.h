@@ -302,193 +302,193 @@ typedef struct _dsMgrLEDStatusParam_t{
 typedef struct _dsAudioGetHandleParam_t {
 	dsAudioPortType_t type;
 	int index;
-	int handle;
+	intptr_t handle;
 } dsAudioGetHandleParam_t;
 
 typedef struct _dsGetSupportedARCTypesParam_t {
-        int handle;
+        intptr_t handle;
         int types;
 } dsGetSupportedARCTypesParam_t;
 
 typedef struct _dsAudioSetSADParam_t {
-	int handle;
+	intptr_t handle;
 	dsAudioSADList_t list;
 } dsAudioSetSADParam_t;
 
 typedef struct _dsAudioEnableARCParam_t {
-        int handle;
+        intptr_t handle;
         dsAudioARCStatus_t arcStatus;
 } dsAudioEnableARCParam_t;
 
 typedef struct _dsAudioSetStereoModeParam_t {
-	int handle;
+	intptr_t handle;
 	dsAudioStereoMode_t mode;
     dsError_t rpcResult;
     bool toPersist;
 } dsAudioSetStereoModeParam_t;
 
 typedef struct _dsAudioSetStereoAutoParam_t {
-	int handle;
+	intptr_t handle;
     int autoMode;
     bool toPersist;
 } dsAudioSetStereoAutoParam_t;
 
 typedef struct _dsAudioSetMutedParam_t {
-	int handle;
+	intptr_t handle;
 	bool mute;
 } dsAudioSetMutedParam_t;
 
 typedef struct _dsEdidIgnoreParam_t {
-	int handle;
+	intptr_t handle;
 	bool ignoreEDID;
 } dsEdidIgnoreParam_t;
 
 typedef struct _dsAudioSetLevelParam_t {
-        int handle;
+        intptr_t handle;
         float level;
 } dsAudioSetLevelParam_t;
 
 typedef struct _dsAudioSetDuckingParam_t {
-        int handle;
+        intptr_t handle;
         dsAudioDuckingAction_t action;
         dsAudioDuckingType_t type;
         unsigned char level;
 } dsAudioSetDuckingParam_t;
 
 typedef struct _dsAudioGainParam_t {
-        int handle;
+        intptr_t handle;
         float gain;
 } dsAudioGainParam_t;
 
 typedef struct _dsAudioFormatParam_t {
-	int handle;
+        intptr_t handle;
 	dsAudioFormat_t audioFormat;
 } dsAudioFormatParam_t;
 
 typedef struct _dsAudioGetEncodingModeParam_t {
-	int handle;
+	intptr_t handle;
 	dsAudioEncoding_t encoding;
 } dsAudioGetEncodingModeParam_t;
 
 typedef struct _dsAudioGetMS11Param_t {
-    int handle;
+    intptr_t handle;
     bool ms11Enabled;
 } dsAudioGetMS11Param_t;
 
 typedef struct _dsAudioGetMS12Param_t {
-    int handle;
+    intptr_t handle;
     bool ms12Enabled;
 } dsAudioGetMS12Param_t;
 
 typedef struct _dsGetAudioDelayParam_t {
-       int handle;
+       intptr_t handle;
        uint32_t audioDelayMs;
 } dsGetAudioDelayParam_t;
 
 typedef struct _dsAudioSetAtmosOutputModeParam_t {
-    int handle;
+    intptr_t handle;
     bool enable;
 } dsAudioSetAtmosOutputModeParam_t;
   
 typedef struct _dsGetAudioAtmosCapabilityParam_t {
-       int handle;
+       intptr_t handle;
        dsATMOSCapability_t capability;
 } dsGetAudioAtmosCapabilityParam_t;
 
 typedef struct _dsSetAudioDelayParam_t {
-       int handle;
+       intptr_t handle;
        uint32_t audioDelayMs;
 } dsSetAudioDelayParam_t;
 
 typedef struct _dsAudioDelayOffsetParam_t {
-       int handle;
+       intptr_t handle;
        uint32_t audioDelayOffsetMs;
 } dsAudioDelayOffsetParam_t;
 
 typedef struct _dsAudioCompressionParam_t {
-       int handle;
+       intptr_t handle;
        int compression;
 } dsAudioCompressionParam_t;
 
 typedef struct _dsDialogEnhancementParam_t {
-       int handle;
+       intptr_t handle;
        int enhancerLevel;
 } dsDialogEnhancementParam_t;
 
 typedef struct _dsSetDolbyVolumeParam_t {
-       int handle;
+       intptr_t handle;
        bool enable;
 } dsSetDolbyVolumeParam_t;
 
 typedef struct _dsIntelligentEqualizerModeParam_t {
-       int handle;
+       intptr_t handle;
        int mode;
 } dsIntelligentEqualizerModeParam_t;
 
 typedef struct _dsVolumeLevellerParam_t {
-       int handle;
+       intptr_t handle;
        dsVolumeLeveller_t volLeveller;
 } dsVolumeLevellerParam_t;
 
 typedef struct _dsBassEnhancerParam_t {
-       int handle;
+       intptr_t handle;
        int boost;
 } dsBassEnhancerParam_t;
 
 typedef struct _dsSurroundDecoderParam_t {
-       int handle;
+       intptr_t handle;
        bool enable;
 } dsSurroundDecoderParam_t;
 
 typedef struct _dsDRCModeParam_t {
-       int handle;
+       intptr_t handle;
        int mode;
 } dsDRCModeParam_t;
 
 typedef struct _dsSurroundVirtualizerParam_t {
-       int handle;
+       intptr_t handle;
        dsSurroundVirtualizer_t virtualizer;
 } dsSurroundVirtualizerParam_t;
 
 typedef struct _dsMISteeringParam_t {
-       int handle;
+       intptr_t handle;
        bool enable;
 } dsMISteeringParam_t;
 
 typedef struct _dsGrpahicEqualizerModeParam_t {
-       int handle;
+       intptr_t handle;
        int mode;
 } dsGraphicEqualizerModeParam_t;
 
 typedef struct _dsAssociatedAudioMixingParam_t {
-       int handle;
+       intptr_t handle;
        bool mixing;
 } dsAssociatedAudioMixingParam_t;
 
 typedef struct _dsFaderControlParam_t {
-       int handle;
+       intptr_t handle;
        int mixerbalance;
 } dsFaderControlParam_t;
 
 typedef struct _dsPrimaryLanguageParam_t {
-        int handle;
+        intptr_t handle;
         char primaryLanguage[MAX_LANGUAGE_LEN];
 } dsPrimaryLanguageParam_t;
 
 typedef struct _dsSecondaryLanguageParam_t {
-        int handle;
+        intptr_t handle;
         char secondaryLanguage[MAX_LANGUAGE_LEN];
 } dsSecondaryLanguageParam_t;
 
 
 #define MAX_PROFILE_STRING_LEN 32
 typedef struct _dsMS12AudioProfileParam_t {
-	int handle;
+	intptr_t handle;
 	char profile [MAX_PROFILE_STRING_LEN];
 } dsMS12AudioProfileParam_t;
 
 typedef struct _dsMS12SetttingsOverrideParam_t {
-        int handle;
+        intptr_t handle;
         char profileState[MAX_PROFILE_STRING_LEN];
         char profileName[MAX_PROFILE_STRING_LEN];
         char profileSettingsName[MAX_PROFILE_STRING_LEN];
@@ -496,62 +496,62 @@ typedef struct _dsMS12SetttingsOverrideParam_t {
 } dsMS12SetttingsOverrideParam_t;
 
 typedef struct _dsMS12AudioProfileListParam_t {
-	int handle;
+	intptr_t handle;
 	dsMS12AudioProfileList_t profileList;
 } dsMS12AudioProfileListParam_t;
 
 typedef struct _dsVideoPortGetHandleParam_t {
 	dsVideoPortType_t type;
 	int index;
-	int handle;
+	intptr_t handle;
 } dsVideoPortGetHandleParam_t;
 
 typedef struct _dsVideoPortEnabledParam_t {
-	int handle;
+	intptr_t handle;
 	bool enabled;
 	char portName [32];
 } dsVideoPortIsEnabledParam_t, dsVideoPortSetEnabledParam_t, dsVideoPortIsHDCPEnabledParam_t,dsAudioPortEnabledParam_t;
 
 
 typedef struct _dsVideoPortIsActiveParam_t {
-	int handle;
+	intptr_t handle;
 	bool active;
     dsError_t   result;
 } dsVideoPortIsActiveParam_t;
 
 typedef struct _dsVideoPortGetHDCPStatus_t {
-	int handle;
+	intptr_t handle;
 	dsHdcpStatus_t hdcpStatus;
 } dsVideoPortGetHDCPStatus_t;
 
 typedef struct _dsVideoPortGetHDCPProtocolVersion_t {
-	int handle;
+	intptr_t handle;
 	dsHdcpProtocolVersion_t protocolVersion;
 } dsVideoPortGetHDCPProtocolVersion_t;
 
 typedef struct _dsSetBackgroundColorParam_t{
-        int handle;
+        intptr_t handle;
         dsVideoBackgroundColor_t color;
 } dsSetBackgroundColorParam_t;
 
 typedef struct _dsVideoPortIsDisplayConnectedParam_t {
-	int handle;
+	intptr_t handle;
 	bool connected;
 } dsVideoPortIsDisplayConnectedParam_t;
 
 typedef struct _dsVideoPortIsDisplaySurroundParam_t {
-	int handle;
+	intptr_t handle;
 	bool surround;
 } dsVideoPortIsDisplaySurroundParam_t;
 
 typedef struct _dsVideoPortGetSurroundModeParam_t {
-	int handle;
+	intptr_t handle;
 	int surround;
 } dsVideoPortGetSurroundModeParam_t;
 
 
 typedef struct _dsVideoPortGetResolutionParam_t {
-	int handle;
+	intptr_t handle;
     bool toPersist;
 	dsVideoPortResolution_t resolution;
 } dsVideoPortGetResolutionParam_t;
@@ -559,7 +559,7 @@ typedef struct _dsVideoPortGetResolutionParam_t {
 
 typedef struct _dsVideoPortSetResolutionParam_t {
 	dsError_t result;
-	int handle;
+	intptr_t handle;
 	bool toPersist;
     bool forceCompatible;
 	dsVideoPortResolution_t resolution;
@@ -567,52 +567,52 @@ typedef struct _dsVideoPortSetResolutionParam_t {
 
 typedef struct {
 	dsError_t result;
-	int handle;
+	intptr_t handle;
 	unsigned int colorDepthCapability;
 } dsColorDepthCapabilitiesParam_t;
 
 typedef struct {
 	dsError_t result;
-	int handle;
+	intptr_t handle;
 	dsDisplayColorDepth_t colorDepth;
 	bool toPersist;
 } dsPreferredColorDepthParam_t;
 
 typedef struct _dsVideoDeviceGetHandleParam_t {
 	int index;
-	int handle;
+	intptr_t handle;
 } dsVideoDeviceGetHandleParam_t;
 
 typedef struct _dsVideoDeviceSetDFCParam_t {
-	int handle;
+	intptr_t handle;
 	dsVideoZoom_t dfc;
 } dsVideoDeviceSetDFCParam_t;
 
 typedef struct _dsDisplayGetHandleParam_t {
 	dsVideoPortType_t type;
 	int index;
-	int handle;
+	intptr_t handle;
 } dsDisplayGetHandleParam_t;
 
 typedef struct _dsDisplayGetAspectRatioParam_t {
-	int handle;
+	intptr_t handle;
     dsVideoAspectRatio_t aspectRatio;
 } dsDisplayGetAspectRatioParam_t;
 
 typedef struct _dsDisplayGetEDIDParam_t {
-	int handle;
+	intptr_t handle;
     dsDisplayEDID_t edid;
 } dsDisplayGetEDIDParam_t;
 
 typedef struct _dsSupportedResolutionParam_t {
     dsError_t result;
-    int       handle;
+    intptr_t  handle;
     int       resolutions;
 }dsSupportedResolutionParam_t;
 
 typedef struct _dsDisplayGetEDIDBytesParam_t {
     int result;
-	int handle;
+	intptr_t handle;
     int length;
     unsigned char bytes[1024];
 } dsDisplayGetEDIDBytesParam_t;
@@ -679,7 +679,7 @@ typedef struct _dsFPDModeParam
 
 typedef struct _dsEnableHDCPParam 
 {
-    int handle;
+    intptr_t handle;
     bool contentProtect;
     char hdcpKey[HDCP_KEY_MAX_SIZE];
     size_t keySize;
@@ -774,55 +774,55 @@ typedef struct _dsCompositeInScaleVideoParam_t
 typedef struct _dsGetHDRCapabilitiesParam_t
 {
     dsError_t               result;
-    int                     handle;
+    intptr_t                handle;
     int                     capabilities;
 } dsGetHDRCapabilitiesParam_t;
 
 typedef struct _dsGetVideoFormatsParam_t
 {
     dsError_t               result;
-    int                     handle;
+    intptr_t                handle;
     int                     videoFormats;
 } dsGetVideoFormatsParam_t;
 
 typedef struct _dsGetAudioCapabilitiesParam_t
 {
     dsError_t               result;
-    int                     handle;
+    intptr_t                handle;
     int                     capabilities;
 } dsGetAudioCapabilitiesParam_t;
 
 typedef struct _dsGetMS12CapabilitiesParam_t
 {
     dsError_t               result;
-    int                     handle;
+    intptr_t                handle;
     int                     capabilities;
 } dsGetMS12CapabilitiesParam_t;
 
 typedef struct _dsMS12ConfigParam_t
 {
-    int                handle;
+    intptr_t           handle;
     dsMS12FEATURE_t    feature;
     bool               enable;
 } dsMS12ConfigParam_t;
 
 typedef struct _dsLEConfigParam_t
 {
-    int                handle;
+    intptr_t           handle;
     bool               enable;
 } dsLEConfigParam_t;
 
 typedef struct
 {
     dsError_t result;
-    int handle;
+    intptr_t handle;
     unsigned int supported_formats;
 } dsGetSupportedVideoCodingFormatsParam_t;
 
 typedef struct
 {
     dsError_t result;
-	int handle;
+    intptr_t handle;
     dsVideoCodingFormat_t format;
     dsVideoCodecInfo_t info;
 } dsGetVideoCodecInfoParam_t;
@@ -830,45 +830,45 @@ typedef struct
 typedef struct
 {
 	dsError_t result;
-	int handle;
+	intptr_t handle;
 	bool disable;
 } dsForceDisableHDRParam_t;
 
 typedef struct
 {
         dsError_t result;
-        int handle;
+        intptr_t handle;
         dsHDRStandard_t  hdrMode;
 } dsForceHDRModeParam_t;
 
 typedef struct
 {
 	dsError_t result;
-	int handle;
+	intptr_t handle;
 	bool disable;
 } dsForceDisable4KParam_t;
   
 typedef struct _dsIsOutputHDRParam_t {
     dsError_t result;
-    int handle;
+    intptr_t handle;
     bool hdr;
 } dsIsOutputHDRParam_t;
 
 typedef struct _dsSetHdmiPreferenceParam_t {
     dsError_t result;
-    int handle;
+    intptr_t handle;
     dsHdcpProtocolVersion_t hdcpCurrentProtocol;
 }dsSetHdmiPreferenceParam_t;
 
 typedef struct _dsGetHdmiPreferenceParam_t {
     dsError_t result;
-    int handle;
+    intptr_t handle;
     dsHdcpProtocolVersion_t hdcpCurrentProtocol;
 }dsGetHdmiPreferenceParam_t;
 
 typedef struct _dsGetLEConfigParam_t {
     dsError_t result;
-    int handle;
+    intptr_t handle;
     bool enable;
 }dsGetLEConfigParam_t;
 
@@ -884,44 +884,44 @@ typedef struct _dsGetSocIDFromSDKParam_t {
 
 typedef struct _dsScartParamParam_t {
     int result;
-    int handle;
+    intptr_t handle;
     char param_bytes[DSSCART_PARAM_LEN_MAX];
     char value_bytes[DSSCART_VALUE_LEN_MAX];
 } dsScartParamParam_t;
 
 typedef struct _dsEot_t {
     dsError_t result;
-    int handle;
+    intptr_t handle;
     dsHDRStandard_t video_eotf;
 } dsEot_t;
 
 typedef struct _dsMatrixCoefficients_t {
     dsError_t result;
-    int handle;
+    intptr_t handle;
     dsDisplayMatrixCoefficients_t matrix_coefficients;
 } dsMatrixCoefficients_t;
 
 typedef struct _dsColorDepth_t {
     dsError_t result;
-    int handle;
+    intptr_t handle;
     uint32_t color_depth;
 } dsColorDepth_t;
 
 typedef struct _dsColorSpace_t {
     dsError_t result;
-    int handle;
+    intptr_t handle;
     dsDisplayColorSpace_t color_space;
 } dsColorSpace_t;
 
 typedef struct _dsQuantizationRange_t {
     dsError_t result;
-    int handle;
+    intptr_t handle;
     dsDisplayQuantizationRange_t quantization_range;
 } dsQuantizationRange_t;
 
 typedef struct _dsCurrentOutputSettings_t {
     dsError_t result;
-    int handle;
+    intptr_t handle;
     dsHDRStandard_t video_eotf;
     dsDisplayMatrixCoefficients_t matrix_coefficients;
     uint32_t color_depth;
@@ -932,7 +932,7 @@ typedef struct _dsCurrentOutputSettings_t {
 typedef struct _dsAudioOutIsConnectedParam_t
 {
     dsError_t               result;
-    int                     handle;
+    intptr_t                handle;
     bool                    isCon;
 } dsAudioOutIsConnectedParam_t;
 
@@ -953,13 +953,13 @@ typedef struct _dsGetHDMISPDInfoParam_t
 
 typedef struct
 {
-    int handle;
+    intptr_t handle;
     int frfmode;
 } dsFRFParam_t;
 
 typedef struct
 {
-    int handle;
+    intptr_t handle;
     char framerate[20];
 }dsFramerateParam_t;
 

@@ -53,7 +53,7 @@ BOOST_AUTO_TEST_CASE(test_AudioOutputPortConfig_load)
 {
     BOOST_CHECK(rpVDISP_init() == dsERR_NONE);
     {
-		int handle = 0;
+		intptr_t handle = 0;
     	BOOST_CHECK(rpVDISP_getHandle(rpVOP_TYPE_HDMI, 0, &handle) == dsERR_NONE);
     	BOOST_CHECK(rpVDISP_getHandle(rpVOP_TYPE_HDMI, 1, &handle) != dsERR_NONE);
     	BOOST_CHECK(rpVDISP_getHandle(rpVOP_TYPE_COMPONENT, 0, &handle) != dsERR_NONE);

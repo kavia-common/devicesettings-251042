@@ -61,7 +61,7 @@ dsError_t dsVideoPortInit()
 	return dsERR_GENERAL;
 }
 
-dsError_t dsGetVideoPort(dsVideoPortType_t type, int index, int *handle)
+dsError_t dsGetVideoPort(dsVideoPortType_t type, int index, intptr_t *handle)
 {
     _DEBUG_ENTER();
     _RETURN_IF_ERROR(dsVideoPortType_isValid(type), dsERR_INVALID_PARAM);
@@ -93,7 +93,7 @@ dsError_t dsGetVideoPort(dsVideoPortType_t type, int index, int *handle)
 }
 
 
-dsError_t dsIsHDCPEnabled(int handle, bool *enabled)
+dsError_t dsIsHDCPEnabled(intptr_t handle, bool *enabled)
 {
     _DEBUG_ENTER();
     
@@ -122,7 +122,7 @@ dsError_t dsIsHDCPEnabled(int handle, bool *enabled)
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsIsVideoPortEnabled(int handle, bool *enabled)
+dsError_t dsIsVideoPortEnabled(intptr_t handle, bool *enabled)
 {
     _DEBUG_ENTER();
     
@@ -151,7 +151,7 @@ dsError_t dsIsVideoPortEnabled(int handle, bool *enabled)
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsGetHDCPStatus (int handle, dsHdcpStatus_t *status)
+dsError_t dsGetHDCPStatus (intptr_t handle, dsHdcpStatus_t *status)
 {
     _DEBUG_ENTER();
     _RETURN_IF_ERROR(status != NULL, dsERR_INVALID_PARAM);
@@ -174,7 +174,7 @@ dsError_t dsGetHDCPStatus (int handle, dsHdcpStatus_t *status)
     return dsERR_GENERAL ;
 }
 
-dsError_t dsGetHDCPProtocol (int handle, dsHdcpProtocolVersion_t *version)
+dsError_t dsGetHDCPProtocol (intptr_t handle, dsHdcpProtocolVersion_t *version)
 {
     _DEBUG_ENTER();
     _RETURN_IF_ERROR(version != NULL, dsERR_INVALID_PARAM);
@@ -197,7 +197,7 @@ dsError_t dsGetHDCPProtocol (int handle, dsHdcpProtocolVersion_t *version)
     return dsERR_GENERAL ;
 }
 
-dsError_t dsGetHDCPReceiverProtocol (int handle, dsHdcpProtocolVersion_t *version)
+dsError_t dsGetHDCPReceiverProtocol (intptr_t handle, dsHdcpProtocolVersion_t *version)
 {
     _DEBUG_ENTER();
     _RETURN_IF_ERROR(version != NULL, dsERR_INVALID_PARAM);
@@ -220,7 +220,7 @@ dsError_t dsGetHDCPReceiverProtocol (int handle, dsHdcpProtocolVersion_t *versio
     return dsERR_GENERAL ;
 }
 
-dsError_t dsGetHDCPCurrentProtocol (int handle, dsHdcpProtocolVersion_t *version)
+dsError_t dsGetHDCPCurrentProtocol (intptr_t handle, dsHdcpProtocolVersion_t *version)
 {
     _DEBUG_ENTER();
     _RETURN_IF_ERROR(version != NULL, dsERR_INVALID_PARAM);
@@ -242,7 +242,7 @@ dsError_t dsGetHDCPCurrentProtocol (int handle, dsHdcpProtocolVersion_t *version
 
     return dsERR_GENERAL ;
 }
-dsError_t  dsIsDisplayConnected(int handle, bool *connected)
+dsError_t  dsIsDisplayConnected(intptr_t handle, bool *connected)
 {
     _DEBUG_ENTER();
     _RETURN_IF_ERROR(connected != NULL, dsERR_INVALID_PARAM);
@@ -270,7 +270,7 @@ dsError_t  dsIsDisplayConnected(int handle, bool *connected)
 	return dsERR_GENERAL ;
 }
 
-dsError_t  dsIsDisplaySurround(int handle, bool *surround)
+dsError_t  dsIsDisplaySurround(intptr_t handle, bool *surround)
 {
     _DEBUG_ENTER();
     _RETURN_IF_ERROR(surround != NULL, dsERR_INVALID_PARAM);
@@ -298,7 +298,7 @@ dsError_t  dsIsDisplaySurround(int handle, bool *surround)
 	return dsERR_GENERAL ;
 }
 
-dsError_t  dsGetSurroundMode(int handle, int *surround)
+dsError_t  dsGetSurroundMode(intptr_t handle, int *surround)
 {
     _DEBUG_ENTER();
     _RETURN_IF_ERROR(surround != NULL, dsERR_INVALID_PARAM);
@@ -325,7 +325,7 @@ dsError_t  dsGetSurroundMode(int handle, int *surround)
 
 	return dsERR_GENERAL ;
 }
-dsError_t  dsEnableVideoPort(int handle, bool enabled)
+dsError_t  dsEnableVideoPort(intptr_t handle, bool enabled)
 {
     _DEBUG_ENTER();
 
@@ -350,7 +350,7 @@ dsError_t  dsEnableVideoPort(int handle, bool enabled)
 }
 
 
-dsError_t  dsGetResolution(int handle, dsVideoPortResolution_t *resolution)
+dsError_t  dsGetResolution(intptr_t handle, dsVideoPortResolution_t *resolution)
 {
     _DEBUG_ENTER();
     _RETURN_IF_ERROR(resolution != NULL, dsERR_INVALID_PARAM);
@@ -377,7 +377,7 @@ dsError_t  dsGetResolution(int handle, dsVideoPortResolution_t *resolution)
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsSetScartParameter(int handle, const char* parameter_str, const char* value_str)
+dsError_t dsSetScartParameter(intptr_t handle, const char* parameter_str, const char* value_str)
 {
 	_DEBUG_ENTER();
 	if ((value_str == NULL) || (parameter_str == NULL))
@@ -406,7 +406,7 @@ dsError_t dsSetScartParameter(int handle, const char* parameter_str, const char*
 	return dsERR_GENERAL;
 }
 
-dsError_t  dsSetResolution(int handle, dsVideoPortResolution_t *resolution, bool persist)
+dsError_t  dsSetResolution(intptr_t handle, dsVideoPortResolution_t *resolution, bool persist)
 {
     _DEBUG_ENTER();
     _RETURN_IF_ERROR(resolution != NULL, dsERR_INVALID_PARAM);
@@ -433,7 +433,7 @@ dsError_t  dsSetResolution(int handle, dsVideoPortResolution_t *resolution, bool
 	return dsERR_GENERAL ;
 }
 
-dsError_t  dsGetPreferredColorDepth (int handle, dsDisplayColorDepth_t *colorDepth, bool persist)
+dsError_t  dsGetPreferredColorDepth (intptr_t handle, dsDisplayColorDepth_t *colorDepth, bool persist)
 {
     _DEBUG_ENTER();
     _RETURN_IF_ERROR(colorDepth != NULL, dsERR_INVALID_PARAM);
@@ -460,7 +460,7 @@ dsError_t  dsGetPreferredColorDepth (int handle, dsDisplayColorDepth_t *colorDep
     return dsERR_GENERAL ;
 }
 
-dsError_t  dsSetPreferredColorDepth (int handle, dsDisplayColorDepth_t colorDepth, bool persist)
+dsError_t  dsSetPreferredColorDepth (intptr_t handle, dsDisplayColorDepth_t colorDepth, bool persist)
 {
     _DEBUG_ENTER();
 
@@ -485,7 +485,7 @@ dsError_t  dsSetPreferredColorDepth (int handle, dsDisplayColorDepth_t colorDept
     return dsERR_GENERAL ;
 }
 
-dsError_t dsColorDepthCapabilities(int handle, unsigned int *capabilities)
+dsError_t dsColorDepthCapabilities(intptr_t handle, unsigned int *capabilities)
 {
     _DEBUG_ENTER();
 
@@ -527,7 +527,7 @@ dsError_t dsVideoPortTerm(void)
 	return dsERR_GENERAL ;
 }
 
-dsError_t  dsEnableHDCP(int handle, bool contentProtect, char *hdcpKey, size_t keySize)
+dsError_t  dsEnableHDCP(intptr_t handle, bool contentProtect, char *hdcpKey, size_t keySize)
 {
     errno_t rc = -1;
     _DEBUG_ENTER();
@@ -574,7 +574,7 @@ dsError_t  dsEnableHDCP(int handle, bool contentProtect, char *hdcpKey, size_t k
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsIsVideoPortActive(int handle, bool *active)
+dsError_t dsIsVideoPortActive(intptr_t handle, bool *active)
 {
     _DEBUG_ENTER();
     
@@ -602,7 +602,7 @@ dsError_t dsIsVideoPortActive(int handle, bool *active)
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsGetTVHDRCapabilities(int handle, int *capabilities)
+dsError_t dsGetTVHDRCapabilities(intptr_t handle, int *capabilities)
 {
 	_DEBUG_ENTER();
 
@@ -624,7 +624,7 @@ dsError_t dsGetTVHDRCapabilities(int handle, int *capabilities)
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsSupportedTvResolutions(int handle, int *resolutions)
+dsError_t dsSupportedTvResolutions(intptr_t handle, int *resolutions)
 {
 	_DEBUG_ENTER();
 
@@ -646,7 +646,7 @@ dsError_t dsSupportedTvResolutions(int handle, int *resolutions)
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsSetForceDisable4KSupport(int handle, bool disable)
+dsError_t dsSetForceDisable4KSupport(intptr_t handle, bool disable)
 {
 	_DEBUG_ENTER();
 
@@ -668,7 +668,7 @@ dsError_t dsSetForceDisable4KSupport(int handle, bool disable)
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsGetForceDisable4KSupport(int handle, bool *disable)
+dsError_t dsGetForceDisable4KSupport(intptr_t handle, bool *disable)
 {
 	_DEBUG_ENTER();
 
@@ -690,7 +690,7 @@ dsError_t dsGetForceDisable4KSupport(int handle, bool *disable)
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsIsOutputHDR(int handle, bool *hdr)
+dsError_t dsIsOutputHDR(intptr_t handle, bool *hdr)
 {
     _DEBUG_ENTER();
 
@@ -738,7 +738,7 @@ dsError_t dsResetOutputToSDR()
         return dsERR_NONE ;
 }
 
-dsError_t dsSetHdmiPreference(int handle, dsHdcpProtocolVersion_t *hdcpProtocol)
+dsError_t dsSetHdmiPreference(intptr_t handle, dsHdcpProtocolVersion_t *hdcpProtocol)
 {
     _DEBUG_ENTER();
 
@@ -765,7 +765,7 @@ dsError_t dsSetHdmiPreference(int handle, dsHdcpProtocolVersion_t *hdcpProtocol)
         return dsERR_GENERAL ;
 }
 
-dsError_t dsGetHdmiPreference(int handle, dsHdcpProtocolVersion_t *hdcpProtocol)
+dsError_t dsGetHdmiPreference(intptr_t handle, dsHdcpProtocolVersion_t *hdcpProtocol)
 {
     _DEBUG_ENTER();
 
@@ -793,7 +793,7 @@ dsError_t dsGetHdmiPreference(int handle, dsHdcpProtocolVersion_t *hdcpProtocol)
         return dsERR_GENERAL ;
 }
 
-dsError_t dsGetVideoEOTF(int handle, dsHDRStandard_t* video_eotf)
+dsError_t dsGetVideoEOTF(intptr_t handle, dsHDRStandard_t* video_eotf)
 {
   _DEBUG_ENTER();
 
@@ -822,7 +822,7 @@ dsError_t dsGetVideoEOTF(int handle, dsHDRStandard_t* video_eotf)
   return dsERR_GENERAL ;
 }
 
-dsError_t dsGetMatrixCoefficients(int handle, dsDisplayMatrixCoefficients_t *matrix_coefficients)
+dsError_t dsGetMatrixCoefficients(intptr_t handle, dsDisplayMatrixCoefficients_t *matrix_coefficients)
 {
   _DEBUG_ENTER();
 
@@ -851,7 +851,7 @@ dsError_t dsGetMatrixCoefficients(int handle, dsDisplayMatrixCoefficients_t *mat
   return dsERR_GENERAL ;
 }
 
-dsError_t dsGetColorDepth(int handle, unsigned int* color_depth)
+dsError_t dsGetColorDepth(intptr_t handle, unsigned int* color_depth)
 {
   _DEBUG_ENTER();
 
@@ -880,7 +880,7 @@ dsError_t dsGetColorDepth(int handle, unsigned int* color_depth)
   return dsERR_GENERAL ;
 }
 
-dsError_t dsGetColorSpace(int handle, dsDisplayColorSpace_t* color_space)
+dsError_t dsGetColorSpace(intptr_t handle, dsDisplayColorSpace_t* color_space)
 {
   _DEBUG_ENTER();
 
@@ -909,7 +909,7 @@ dsError_t dsGetColorSpace(int handle, dsDisplayColorSpace_t* color_space)
   return dsERR_GENERAL ;
 }
 
-dsError_t dsGetQuantizationRange(int handle, dsDisplayQuantizationRange_t* quantization_range)
+dsError_t dsGetQuantizationRange(intptr_t handle, dsDisplayQuantizationRange_t* quantization_range)
 {
   _DEBUG_ENTER();
 
@@ -938,7 +938,7 @@ dsError_t dsGetQuantizationRange(int handle, dsDisplayQuantizationRange_t* quant
   return dsERR_GENERAL ;
 }
 
-dsError_t dsGetCurrentOutputSettings(int handle, dsHDRStandard_t* video_eotf, dsDisplayMatrixCoefficients_t* matrix_coefficients, dsDisplayColorSpace_t* color_space, unsigned int* color_depth, dsDisplayQuantizationRange_t* quantization_range)
+dsError_t dsGetCurrentOutputSettings(intptr_t handle, dsHDRStandard_t* video_eotf, dsDisplayMatrixCoefficients_t* matrix_coefficients, dsDisplayColorSpace_t* color_space, unsigned int* color_depth, dsDisplayQuantizationRange_t* quantization_range)
 {
   _DEBUG_ENTER();
 
@@ -971,7 +971,7 @@ dsError_t dsGetCurrentOutputSettings(int handle, dsHDRStandard_t* video_eotf, ds
   return dsERR_GENERAL ;
 }
 
-dsError_t dsSetForceHDRMode(int handle, dsHDRStandard_t mode)
+dsError_t dsSetForceHDRMode(intptr_t handle, dsHDRStandard_t mode)
 {
         _DEBUG_ENTER();
 

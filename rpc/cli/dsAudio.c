@@ -63,7 +63,7 @@ dsError_t dsAudioPortInit()
 	return dsERR_GENERAL;
 }
 
-dsError_t dsGetAudioPort(dsAudioPortType_t type, int index, int *handle)
+dsError_t dsGetAudioPort(dsAudioPortType_t type, int index, intptr_t *handle)
 {
      dsAudioGetHandleParam_t param;
 	  IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
@@ -92,7 +92,7 @@ dsError_t dsGetAudioPort(dsAudioPortType_t type, int index, int *handle)
 }
 
 
-dsError_t dsGetAudioEncoding(int handle, dsAudioEncoding_t *encoding)
+dsError_t dsGetAudioEncoding(intptr_t handle, dsAudioEncoding_t *encoding)
 {
 	dsError_t ret = dsERR_NONE;
         dsAudioGetEncodingModeParam_t param;
@@ -118,7 +118,7 @@ dsError_t dsGetAudioEncoding(int handle, dsAudioEncoding_t *encoding)
 }
 
 
-dsError_t dsGetAudioFormat(int handle, dsAudioFormat_t *audioFormat)
+dsError_t dsGetAudioFormat(intptr_t handle, dsAudioFormat_t *audioFormat)
 {
     dsError_t ret = dsERR_GENERAL;
     _DEBUG_ENTER();
@@ -144,8 +144,8 @@ dsError_t dsGetAudioFormat(int handle, dsAudioFormat_t *audioFormat)
 }
 
 
-dsError_t dsGetStereoMode(int handle, dsAudioStereoMode_t *stereoMode, bool isPersist);
-dsError_t dsGetStereoMode(int handle, dsAudioStereoMode_t *stereoMode, bool isPersist)
+dsError_t dsGetStereoMode(intptr_t handle, dsAudioStereoMode_t *stereoMode, bool isPersist);
+dsError_t dsGetStereoMode(intptr_t handle, dsAudioStereoMode_t *stereoMode, bool isPersist)
 {
 	dsError_t ret = dsERR_NONE;
 	dsAudioSetStereoModeParam_t param;
@@ -170,7 +170,7 @@ dsError_t dsGetStereoMode(int handle, dsAudioStereoMode_t *stereoMode, bool isPe
 	return dsERR_NONE;
 }
 
-dsError_t dsGetStereoAuto(int handle, int *autoMode)
+dsError_t dsGetStereoAuto(intptr_t handle, int *autoMode)
 {
 	dsError_t ret = dsERR_NONE;
 	dsAudioSetStereoAutoParam_t param;
@@ -194,7 +194,7 @@ dsError_t dsGetStereoAuto(int handle, int *autoMode)
 	return dsERR_NONE;
 }
 
-dsError_t dsGetAudioGain(int handle, float *gain)
+dsError_t dsGetAudioGain(intptr_t handle, float *gain)
 {
     dsError_t ret = dsERR_GENERAL;
     _DEBUG_ENTER();
@@ -219,14 +219,14 @@ dsError_t dsGetAudioGain(int handle, float *gain)
     return ret;
 }
 
-dsError_t dsGetAudioDB(int handle, float *db)
+dsError_t dsGetAudioDB(intptr_t handle, float *db)
 {
 	dsError_t ret = dsERR_NONE;
     ret = dsERR_OPERATION_NOT_SUPPORTED;
 	return ret;
 }
 
-dsError_t dsGetAudioLevel(int handle, float *level)
+dsError_t dsGetAudioLevel(intptr_t handle, float *level)
 {
     dsError_t ret = dsERR_GENERAL;
     _DEBUG_ENTER();
@@ -252,28 +252,28 @@ dsError_t dsGetAudioLevel(int handle, float *level)
 
 }
 
-dsError_t dsGetAudioMaxDB(int handle, float *maxDb)
+dsError_t dsGetAudioMaxDB(intptr_t handle, float *maxDb)
 {
 	dsError_t ret = dsERR_NONE;
 	*maxDb = 180.0;
 	return ret;
 }
 
-dsError_t dsGetAudioMinDB(int handle, float *minDb)
+dsError_t dsGetAudioMinDB(intptr_t handle, float *minDb)
 {
 	dsError_t ret = dsERR_NONE;
 	*minDb = -1450;
 	return ret;
 }
 
-dsError_t dsGetAudioOptimalLevel(int handle, float *optimalLevel)
+dsError_t dsGetAudioOptimalLevel(intptr_t handle, float *optimalLevel)
 {
 	dsError_t ret = dsERR_NONE;
     ret = dsERR_OPERATION_NOT_SUPPORTED;
 	return ret;
 }
 
-dsError_t  dsIsAudioLoopThru(int handle, bool *loopThru)
+dsError_t  dsIsAudioLoopThru(intptr_t handle, bool *loopThru)
 {
 	dsError_t ret = dsERR_NONE;
     ret = dsERR_OPERATION_NOT_SUPPORTED;
@@ -281,7 +281,7 @@ dsError_t  dsIsAudioLoopThru(int handle, bool *loopThru)
 
 }
 
-dsError_t dsIsAudioMute(int handle, bool *muted)
+dsError_t dsIsAudioMute(intptr_t handle, bool *muted)
 {
         dsAudioSetMutedParam_t param;
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
@@ -300,7 +300,7 @@ dsError_t dsIsAudioMute(int handle, bool *muted)
         return dsERR_GENERAL ;
 }
 
-dsError_t dsIsAudioPortEnabled(int handle, bool *enabled)
+dsError_t dsIsAudioPortEnabled(intptr_t handle, bool *enabled)
 {
 	dsAudioPortEnabledParam_t param;
 	IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
@@ -322,7 +322,7 @@ dsError_t dsIsAudioPortEnabled(int handle, bool *enabled)
 	return dsERR_NONE;
 }
 
-dsError_t  dsEnableAudioPort(int handle, bool enabled, const char* portName)
+dsError_t  dsEnableAudioPort(intptr_t handle, bool enabled, const char* portName)
 {
     _DEBUG_ENTER();
 
@@ -351,7 +351,7 @@ dsError_t  dsEnableAudioPort(int handle, bool enabled, const char* portName)
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsGetEnablePersist(int handle, const char* portName, bool *enabled)
+dsError_t dsGetEnablePersist(intptr_t handle, const char* portName, bool *enabled)
 {
 	dsAudioPortEnabledParam_t param;
 	IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
@@ -381,7 +381,7 @@ dsError_t dsGetEnablePersist(int handle, const char* portName, bool *enabled)
 	return dsERR_NONE;
 }
 
-dsError_t dsSetEnablePersist(int handle, const char* portName, bool enabled)
+dsError_t dsSetEnablePersist(intptr_t handle, const char* portName, bool enabled)
 {
     _DEBUG_ENTER();
 
@@ -410,7 +410,7 @@ dsError_t dsSetEnablePersist(int handle, const char* portName, bool enabled)
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsSetAudioEncoding(int handle, dsAudioEncoding_t encoding)
+dsError_t dsSetAudioEncoding(intptr_t handle, dsAudioEncoding_t encoding)
 {
 	dsError_t ret = dsERR_NONE;
 	/* This is a empty operation in RNG150 */
@@ -418,8 +418,8 @@ dsError_t dsSetAudioEncoding(int handle, dsAudioEncoding_t encoding)
 }
 
 
-dsError_t dsSetStereoMode(int handle, dsAudioStereoMode_t mode,bool isPersist);
-dsError_t dsSetStereoMode(int handle, dsAudioStereoMode_t mode,bool isPersist)
+dsError_t dsSetStereoMode(intptr_t handle, dsAudioStereoMode_t mode,bool isPersist);
+dsError_t dsSetStereoMode(intptr_t handle, dsAudioStereoMode_t mode,bool isPersist)
 {
     _DEBUG_ENTER();
     _RETURN_IF_ERROR(dsAudioStereoMode_isValid(mode), dsERR_INVALID_PARAM);
@@ -444,8 +444,8 @@ dsError_t dsSetStereoMode(int handle, dsAudioStereoMode_t mode,bool isPersist)
    return dsERR_GENERAL ;
 }
 
-dsError_t dsSetStereoAuto(int handle, int autoMode, bool isPersist);
-dsError_t dsSetStereoAuto(int handle, int autoMode, bool isPersist)
+dsError_t dsSetStereoAuto(intptr_t handle, int autoMode, bool isPersist);
+dsError_t dsSetStereoAuto(intptr_t handle, int autoMode, bool isPersist)
 {
     _DEBUG_ENTER();
 
@@ -471,7 +471,7 @@ dsError_t dsSetStereoAuto(int handle, int autoMode, bool isPersist)
    return dsERR_GENERAL ;
 }
 
-dsError_t dsSetAudioGain(int handle, float gain)
+dsError_t dsSetAudioGain(intptr_t handle, float gain)
 {
     dsError_t ret = dsERR_GENERAL;
     _DEBUG_ENTER();
@@ -496,7 +496,7 @@ dsError_t dsSetAudioGain(int handle, float gain)
 }
 
 
-dsError_t dsSetAudioDB(int handle, float db)
+dsError_t dsSetAudioDB(intptr_t handle, float db)
 {
 	dsError_t ret = dsERR_NONE;
 	/* This is a empty operation in RNG150 */
@@ -504,7 +504,7 @@ dsError_t dsSetAudioDB(int handle, float db)
 }
 
 
-dsError_t dsSetAudioLevel(int handle, float level)
+dsError_t dsSetAudioLevel(intptr_t handle, float level)
 {
     dsError_t ret = dsERR_GENERAL;
     _DEBUG_ENTER();
@@ -528,7 +528,7 @@ dsError_t dsSetAudioLevel(int handle, float level)
     return ret;
 }
 
-dsError_t dsSetAudioDucking(int handle,dsAudioDuckingAction_t action, dsAudioDuckingType_t type, const unsigned char  level)
+dsError_t dsSetAudioDucking(intptr_t handle,dsAudioDuckingAction_t action, dsAudioDuckingType_t type, const unsigned char  level)
 {
     dsError_t ret = dsERR_GENERAL;
     _DEBUG_ENTER();
@@ -555,14 +555,14 @@ dsError_t dsSetAudioDucking(int handle,dsAudioDuckingAction_t action, dsAudioDuc
     return ret;
 }
 
-dsError_t dsEnableLoopThru(int handle, bool loopThru)
+dsError_t dsEnableLoopThru(intptr_t handle, bool loopThru)
 {
 	dsError_t ret = dsERR_NONE;
 	/* This is a empty operation in RNG150 */
 	return ret;
 }
 
-dsError_t dsSetAudioMute(int handle, bool mute)
+dsError_t dsSetAudioMute(intptr_t handle, bool mute)
 {
    
 	_DEBUG_ENTER();
@@ -605,7 +605,7 @@ dsError_t dsAudioPortTerm(void)
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsIsAudioMSDecode(int handle, bool *HasMS11Decode)
+dsError_t dsIsAudioMSDecode(intptr_t handle, bool *HasMS11Decode)
 {
 	dsAudioGetMS11Param_t param;
 	IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
@@ -627,7 +627,7 @@ dsError_t dsIsAudioMSDecode(int handle, bool *HasMS11Decode)
 	return dsERR_NONE;
 }
 
-dsError_t dsIsAudioMS12Decode(int handle, bool *HasMS12Decode)
+dsError_t dsIsAudioMS12Decode(intptr_t handle, bool *HasMS12Decode)
 {
 	dsAudioGetMS12Param_t param;
 	IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
@@ -650,7 +650,7 @@ dsError_t dsIsAudioMS12Decode(int handle, bool *HasMS12Decode)
 
 
 
-dsError_t dsEnableMS12Config(int handle, dsMS12FEATURE_t feature,const bool enable)
+dsError_t dsEnableMS12Config(intptr_t handle, dsMS12FEATURE_t feature,const bool enable)
 {
 	_dsMS12ConfigParam_t param;
 	IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
@@ -673,7 +673,7 @@ dsError_t dsEnableMS12Config(int handle, dsMS12FEATURE_t feature,const bool enab
 	return dsERR_NONE;
 }
 
-dsError_t dsSetAudioDelay(int handle, const uint32_t audioDelayMs)
+dsError_t dsSetAudioDelay(intptr_t handle, const uint32_t audioDelayMs)
 {
 	IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
 	dsSetAudioDelayParam_t param;
@@ -694,7 +694,7 @@ dsError_t dsSetAudioDelay(int handle, const uint32_t audioDelayMs)
 
 }
 
-dsError_t dsSetAudioDelayOffset(int handle, const uint32_t audioDelayOffsetMs)
+dsError_t dsSetAudioDelayOffset(intptr_t handle, const uint32_t audioDelayOffsetMs)
 {
 	IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
 	dsAudioDelayOffsetParam_t param;
@@ -716,7 +716,7 @@ dsError_t dsSetAudioDelayOffset(int handle, const uint32_t audioDelayOffsetMs)
 }
 
 
-dsError_t  dsSetDialogEnhancement(int handle, int level)
+dsError_t  dsSetDialogEnhancement(intptr_t handle, int level)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsDialogEnhancementParam_t param;
@@ -734,7 +734,7 @@ dsError_t  dsSetDialogEnhancement(int handle, int level)
         return dsERR_NONE;
 }
 
-dsError_t dsSetAudioCompression(int handle, int compression)
+dsError_t dsSetAudioCompression(intptr_t handle, int compression)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsAudioCompressionParam_t param;
@@ -752,7 +752,7 @@ dsError_t dsSetAudioCompression(int handle, int compression)
         return dsERR_NONE;
 }
 
-dsError_t dsSetDolbyVolumeMode(int handle, bool mode)
+dsError_t dsSetDolbyVolumeMode(intptr_t handle, bool mode)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsSetDolbyVolumeParam_t param;
@@ -770,7 +770,7 @@ dsError_t dsSetDolbyVolumeMode(int handle, bool mode)
         return dsERR_NONE;
 }
 
-dsError_t dsSetIntelligentEqualizerMode(int handle, int mode)
+dsError_t dsSetIntelligentEqualizerMode(intptr_t handle, int mode)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsIntelligentEqualizerModeParam_t param;
@@ -789,7 +789,7 @@ dsError_t dsSetIntelligentEqualizerMode(int handle, int mode)
         return dsERR_NONE;
 }
 
-dsError_t dsGetAudioCompression(int handle, int *compression)
+dsError_t dsGetAudioCompression(intptr_t handle, int *compression)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsAudioCompressionParam_t param;
@@ -812,7 +812,7 @@ dsError_t dsGetAudioCompression(int handle, int *compression)
         return dsERR_NONE;
 }
 
-dsError_t dsGetDialogEnhancement(int handle, int *level)
+dsError_t dsGetDialogEnhancement(intptr_t handle, int *level)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsDialogEnhancementParam_t param;
@@ -835,7 +835,7 @@ dsError_t dsGetDialogEnhancement(int handle, int *level)
         return dsERR_NONE;
 }
 
-dsError_t dsGetDolbyVolumeMode(int handle, bool *mode)
+dsError_t dsGetDolbyVolumeMode(intptr_t handle, bool *mode)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsSetDolbyVolumeParam_t param;
@@ -858,7 +858,7 @@ dsError_t dsGetDolbyVolumeMode(int handle, bool *mode)
         return dsERR_NONE;
 }
 
-dsError_t dsGetIntelligentEqualizerMode(int handle, int *mode)
+dsError_t dsGetIntelligentEqualizerMode(intptr_t handle, int *mode)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsIntelligentEqualizerModeParam_t param;
@@ -881,7 +881,7 @@ dsError_t dsGetIntelligentEqualizerMode(int handle, int *mode)
         return dsERR_NONE;
 }
 
-dsError_t dsGetVolumeLeveller(int handle, dsVolumeLeveller_t *volLeveller)
+dsError_t dsGetVolumeLeveller(intptr_t handle, dsVolumeLeveller_t *volLeveller)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsVolumeLevellerParam_t param;
@@ -906,7 +906,7 @@ dsError_t dsGetVolumeLeveller(int handle, dsVolumeLeveller_t *volLeveller)
         return dsERR_NONE;
 }
 
-dsError_t  dsSetVolumeLeveller(int handle, dsVolumeLeveller_t volLeveller)
+dsError_t  dsSetVolumeLeveller(intptr_t handle, dsVolumeLeveller_t volLeveller)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsVolumeLevellerParam_t param;
@@ -925,7 +925,7 @@ dsError_t  dsSetVolumeLeveller(int handle, dsVolumeLeveller_t volLeveller)
         return dsERR_NONE;
 }
 
-dsError_t dsGetBassEnhancer(int handle, int *boost)
+dsError_t dsGetBassEnhancer(intptr_t handle, int *boost)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsBassEnhancerParam_t param;
@@ -948,7 +948,7 @@ dsError_t dsGetBassEnhancer(int handle, int *boost)
         return dsERR_NONE;
 }
 
-dsError_t  dsSetBassEnhancer(int handle, int boost)
+dsError_t  dsSetBassEnhancer(intptr_t handle, int boost)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsBassEnhancerParam_t param;
@@ -966,7 +966,7 @@ dsError_t  dsSetBassEnhancer(int handle, int boost)
         return dsERR_NONE;
 }
 
-dsError_t dsIsSurroundDecoderEnabled(int handle, bool *enabled)
+dsError_t dsIsSurroundDecoderEnabled(intptr_t handle, bool *enabled)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsSurroundDecoderParam_t param;
@@ -989,7 +989,7 @@ dsError_t dsIsSurroundDecoderEnabled(int handle, bool *enabled)
         return dsERR_NONE;
 }
 
-dsError_t  dsEnableSurroundDecoder(int handle, bool enabled)
+dsError_t  dsEnableSurroundDecoder(intptr_t handle, bool enabled)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsSurroundDecoderParam_t param;
@@ -1007,7 +1007,7 @@ dsError_t  dsEnableSurroundDecoder(int handle, bool enabled)
         return dsERR_NONE;
 }
 
-dsError_t dsGetDRCMode(int handle, int *mode)
+dsError_t dsGetDRCMode(intptr_t handle, int *mode)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsDRCModeParam_t param;
@@ -1030,7 +1030,7 @@ dsError_t dsGetDRCMode(int handle, int *mode)
         return dsERR_NONE;
 }
 
-dsError_t  dsSetDRCMode(int handle, int mode)
+dsError_t  dsSetDRCMode(intptr_t handle, int mode)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsDRCModeParam_t param;
@@ -1048,7 +1048,7 @@ dsError_t  dsSetDRCMode(int handle, int mode)
         return dsERR_NONE;
 }
 
-dsError_t dsGetSurroundVirtualizer(int handle, dsSurroundVirtualizer_t* virtualizer)
+dsError_t dsGetSurroundVirtualizer(intptr_t handle, dsSurroundVirtualizer_t* virtualizer)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsSurroundVirtualizerParam_t param;
@@ -1073,7 +1073,7 @@ dsError_t dsGetSurroundVirtualizer(int handle, dsSurroundVirtualizer_t* virtuali
         return dsERR_NONE;
 }
 
-dsError_t  dsSetSurroundVirtualizer(int handle, dsSurroundVirtualizer_t virtualizer)
+dsError_t  dsSetSurroundVirtualizer(intptr_t handle, dsSurroundVirtualizer_t virtualizer)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsSurroundVirtualizerParam_t param;
@@ -1092,7 +1092,7 @@ dsError_t  dsSetSurroundVirtualizer(int handle, dsSurroundVirtualizer_t virtuali
         return dsERR_NONE;
 }
 
-dsError_t dsGetMISteering(int handle, bool *enabled)
+dsError_t dsGetMISteering(intptr_t handle, bool *enabled)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsMISteeringParam_t param;
@@ -1115,7 +1115,7 @@ dsError_t dsGetMISteering(int handle, bool *enabled)
         return dsERR_NONE;
 }
 
-dsError_t  dsSetMISteering(int handle, bool enabled)
+dsError_t  dsSetMISteering(intptr_t handle, bool enabled)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsMISteeringParam_t param;
@@ -1133,7 +1133,7 @@ dsError_t  dsSetMISteering(int handle, bool enabled)
         return dsERR_NONE;
 }
 
-dsError_t dsGetGraphicEqualizerMode(int handle, int *mode)
+dsError_t dsGetGraphicEqualizerMode(intptr_t handle, int *mode)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsGraphicEqualizerModeParam_t param;
@@ -1156,7 +1156,7 @@ dsError_t dsGetGraphicEqualizerMode(int handle, int *mode)
         return dsERR_NONE;
 }
 
-dsError_t dsSetGraphicEqualizerMode(int handle, int mode)
+dsError_t dsSetGraphicEqualizerMode(intptr_t handle, int mode)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsGraphicEqualizerModeParam_t param;
@@ -1175,7 +1175,7 @@ dsError_t dsSetGraphicEqualizerMode(int handle, int mode)
         return dsERR_NONE;
 }
 
-dsError_t dsGetMS12AudioProfileList(int handle, dsMS12AudioProfileList_t* profiles)
+dsError_t dsGetMS12AudioProfileList(intptr_t handle, dsMS12AudioProfileList_t* profiles)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsMS12AudioProfileListParam_t param;
@@ -1198,7 +1198,7 @@ dsError_t dsGetMS12AudioProfileList(int handle, dsMS12AudioProfileList_t* profil
         return dsERR_NONE;
 }
 
-dsError_t dsGetMS12AudioProfile(int handle, char *profile)
+dsError_t dsGetMS12AudioProfile(intptr_t handle, char *profile)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsMS12AudioProfileParam_t param;
@@ -1221,7 +1221,7 @@ dsError_t dsGetMS12AudioProfile(int handle, char *profile)
         return dsERR_NONE;
 }
 
-dsError_t  dsSetMS12AudioProfile(int handle, const char* profile)
+dsError_t  dsSetMS12AudioProfile(intptr_t handle, const char* profile)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsMS12AudioProfileParam_t param;
@@ -1245,7 +1245,7 @@ dsError_t  dsSetMS12AudioProfile(int handle, const char* profile)
         return dsERR_NONE;
 }
 
-dsError_t  dsSetAssociatedAudioMixing(int handle, bool mixing)
+dsError_t  dsSetAssociatedAudioMixing(intptr_t handle, bool mixing)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsAssociatedAudioMixingParam_t param;
@@ -1264,7 +1264,7 @@ dsError_t  dsSetAssociatedAudioMixing(int handle, bool mixing)
 }
 
 
-dsError_t dsGetAssociatedAudioMixing(int handle, bool *mixing)
+dsError_t dsGetAssociatedAudioMixing(intptr_t handle, bool *mixing)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsAssociatedAudioMixingParam_t param;
@@ -1291,7 +1291,7 @@ dsError_t dsGetAssociatedAudioMixing(int handle, bool *mixing)
         return dsERR_NONE;
 }
 
-dsError_t dsSetFaderControl(int handle, int mixerbalance)
+dsError_t dsSetFaderControl(intptr_t handle, int mixerbalance)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsFaderControlParam_t param;
@@ -1311,7 +1311,7 @@ dsError_t dsSetFaderControl(int handle, int mixerbalance)
 }
 
 
-dsError_t dsGetFaderControl(int handle, int *mixerbalance)
+dsError_t dsGetFaderControl(intptr_t handle, int *mixerbalance)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsFaderControlParam_t param;
@@ -1339,7 +1339,7 @@ dsError_t dsGetFaderControl(int handle, int *mixerbalance)
         return dsERR_NONE;
 }
 
-dsError_t  dsSetPrimaryLanguage(int handle, const char* pLang)
+dsError_t  dsSetPrimaryLanguage(intptr_t handle, const char* pLang)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsPrimaryLanguageParam_t param;
@@ -1368,7 +1368,7 @@ dsError_t  dsSetPrimaryLanguage(int handle, const char* pLang)
         return dsERR_NONE;
 }
 
-dsError_t dsGetPrimaryLanguage(int handle, char *pLang)
+dsError_t dsGetPrimaryLanguage(intptr_t handle, char *pLang)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsPrimaryLanguageParam_t param;
@@ -1396,7 +1396,7 @@ dsError_t dsGetPrimaryLanguage(int handle, char *pLang)
         return dsERR_NONE;
 }
 
-dsError_t  dsSetSecondaryLanguage(int handle, const char* sLang)
+dsError_t  dsSetSecondaryLanguage(intptr_t handle, const char* sLang)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsSecondaryLanguageParam_t param;
@@ -1425,7 +1425,7 @@ dsError_t  dsSetSecondaryLanguage(int handle, const char* sLang)
         return dsERR_NONE;
 }
 
-dsError_t dsGetSecondaryLanguage(int handle, char *sLang)
+dsError_t dsGetSecondaryLanguage(intptr_t handle, char *sLang)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsSecondaryLanguageParam_t param;
@@ -1453,7 +1453,7 @@ dsError_t dsGetSecondaryLanguage(int handle, char *sLang)
         return dsERR_NONE;
 }
 
-dsError_t  dsSetMS12AudioProfileSetttingsOverride(int handle,const char* profileState,const char* profileName,
+dsError_t  dsSetMS12AudioProfileSetttingsOverride(intptr_t handle,const char* profileState,const char* profileName,
                                                    const char* profileSettingsName,const char* profileSettingValue)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
@@ -1501,7 +1501,7 @@ dsError_t  dsSetMS12AudioProfileSetttingsOverride(int handle,const char* profile
 
 }
 
-dsError_t dsGetSupportedARCTypes(int handle, int *types)
+dsError_t dsGetSupportedARCTypes(intptr_t handle, int *types)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsGetSupportedARCTypesParam_t param;
@@ -1524,7 +1524,7 @@ dsError_t dsGetSupportedARCTypes(int handle, int *types)
         return dsERR_NONE;
 }
 
-dsError_t dsAudioSetSAD(int handle, dsAudioSADList_t sad_list)
+dsError_t dsAudioSetSAD(intptr_t handle, dsAudioSADList_t sad_list)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsAudioSetSADParam_t param;
@@ -1549,7 +1549,7 @@ dsError_t dsAudioSetSAD(int handle, dsAudioSADList_t sad_list)
         return dsERR_NONE;
 }
 
-dsError_t  dsAudioEnableARC(int handle, dsAudioARCStatus_t arcStatus)
+dsError_t  dsAudioEnableARC(intptr_t handle, dsAudioARCStatus_t arcStatus)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsAudioEnableARCParam_t param;
@@ -1569,7 +1569,7 @@ dsError_t  dsAudioEnableARC(int handle, dsAudioARCStatus_t arcStatus)
         return dsERR_NONE;
 }
 
-dsError_t dsGetAudioDelay(int handle, uint32_t *audioDelayMs)
+dsError_t dsGetAudioDelay(intptr_t handle, uint32_t *audioDelayMs)
 {
 	IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
 	dsGetAudioDelayParam_t param;
@@ -1592,7 +1592,7 @@ dsError_t dsGetAudioDelay(int handle, uint32_t *audioDelayMs)
 	return dsERR_NONE;
 }
 
-dsError_t dsGetAudioDelayOffset(int handle, uint32_t *audioDelayOffsetMs)
+dsError_t dsGetAudioDelayOffset(intptr_t handle, uint32_t *audioDelayOffsetMs)
 {
 	IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
 	dsAudioDelayOffsetParam_t param;
@@ -1616,7 +1616,7 @@ dsError_t dsGetAudioDelayOffset(int handle, uint32_t *audioDelayOffsetMs)
 }
 
 
-dsError_t dsSetAudioAtmosOutputMode(int handle, bool enable)
+dsError_t dsSetAudioAtmosOutputMode(intptr_t handle, bool enable)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsAudioSetAtmosOutputModeParam_t param;
@@ -1637,7 +1637,7 @@ dsError_t dsSetAudioAtmosOutputMode(int handle, bool enable)
 
         return dsERR_NONE;
 }
-dsError_t dsGetSinkDeviceAtmosCapability(int handle, dsATMOSCapability_t *capability)
+dsError_t dsGetSinkDeviceAtmosCapability(intptr_t handle, dsATMOSCapability_t *capability)
 {
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
         dsGetAudioAtmosCapabilityParam_t param;
@@ -1660,7 +1660,7 @@ dsError_t dsGetSinkDeviceAtmosCapability(int handle, dsATMOSCapability_t *capabi
         return dsERR_NONE;
 }
 
-dsError_t dsEnableLEConfig(int handle, const bool enable)
+dsError_t dsEnableLEConfig(intptr_t handle, const bool enable)
 {
 	_dsLEConfigParam_t param;
 	IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
@@ -1682,7 +1682,7 @@ dsError_t dsEnableLEConfig(int handle, const bool enable)
 	return dsERR_NONE;
 }
 
-dsError_t dsGetLEConfig(int handle, bool *enable)
+dsError_t dsGetLEConfig(intptr_t handle, bool *enable)
 {
         dsGetLEConfigParam_t param;
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
@@ -1705,7 +1705,7 @@ dsError_t dsGetLEConfig(int handle, bool *enable)
         return dsERR_NONE;
 }
 
-dsError_t dsGetAudioCapabilities(int handle, int *capabilities)
+dsError_t dsGetAudioCapabilities(intptr_t handle, int *capabilities)
 {
 	_DEBUG_ENTER();
 
@@ -1726,7 +1726,7 @@ dsError_t dsGetAudioCapabilities(int handle, int *capabilities)
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsGetMS12Capabilities(int handle, int *capabilities)
+dsError_t dsGetMS12Capabilities(intptr_t handle, int *capabilities)
 {
 	_DEBUG_ENTER();
 
@@ -1747,7 +1747,7 @@ dsError_t dsGetMS12Capabilities(int handle, int *capabilities)
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsAudioOutIsConnected(int handle, bool* pisCon)
+dsError_t dsAudioOutIsConnected(intptr_t handle, bool* pisCon)
 {
         dsAudioOutIsConnectedParam_t param;
         IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
@@ -1766,13 +1766,13 @@ dsError_t dsAudioOutIsConnected(int handle, bool* pisCon)
         return dsERR_GENERAL ;
 }
 
-dsError_t dsResetDialogEnhancement(int handle)
+dsError_t dsResetDialogEnhancement(intptr_t handle)
 {
        IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
        rpcRet = IARM_Bus_Call(IARM_BUS_DSMGR_NAME,
                             (char *) IARM_BUS_DSMGR_API_dsResetDialogEnhancement,
                             (void *)&handle,
-                            sizeof(int*));
+                            sizeof(intptr_t));
         if (IARM_RESULT_SUCCESS == rpcRet)
         {
                 return dsERR_NONE;
@@ -1782,13 +1782,13 @@ dsError_t dsResetDialogEnhancement(int handle)
 }
 
 
-dsError_t dsResetBassEnhancer(int handle)
+dsError_t dsResetBassEnhancer(intptr_t handle)
 {
        IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
        rpcRet = IARM_Bus_Call(IARM_BUS_DSMGR_NAME,
                             (char *) IARM_BUS_DSMGR_API_dsResetBassEnhancer,
                             (void *)&handle,
-                            sizeof(int*));
+                            sizeof(intptr_t));
         if (IARM_RESULT_SUCCESS == rpcRet)
         {
                 return dsERR_NONE;
@@ -1797,13 +1797,13 @@ dsError_t dsResetBassEnhancer(int handle)
 
 }
 
-dsError_t dsResetSurroundVirtualizer(int handle)
+dsError_t dsResetSurroundVirtualizer(intptr_t handle)
 {
        IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
        rpcRet = IARM_Bus_Call(IARM_BUS_DSMGR_NAME,
                             (char *) IARM_BUS_DSMGR_API_dsResetSurroundVirtualizer,
                             (void *)&handle,
-                            sizeof(int*));
+                            sizeof(intptr_t));
         if (IARM_RESULT_SUCCESS == rpcRet)
         {
                 return dsERR_NONE;
@@ -1812,13 +1812,13 @@ dsError_t dsResetSurroundVirtualizer(int handle)
 
 }
 
-dsError_t dsResetVolumeLeveller(int handle)
+dsError_t dsResetVolumeLeveller(intptr_t handle)
 {
        IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
        rpcRet = IARM_Bus_Call(IARM_BUS_DSMGR_NAME,
                             (char *) IARM_BUS_DSMGR_API_dsResetVolumeLeveller,
                             (void *)&handle,
-                            sizeof(int*));
+                            sizeof(intptr_t));
         if (IARM_RESULT_SUCCESS == rpcRet)
         {
                 return dsERR_NONE;

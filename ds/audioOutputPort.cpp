@@ -55,13 +55,13 @@
  * connected to the AudioOutputPort: VideoOutputPort::getAudioOutputPort()
  */
 
-extern dsError_t dsSetStereoMode(int handle, dsAudioStereoMode_t mode, bool isPersist);
-extern dsError_t dsSetStereoAuto(int handle, int autoMode, bool isPersist);
-extern dsError_t dsGetStereoMode(int handle, dsAudioStereoMode_t *stereoMode, bool isPersist);
-extern dsError_t dsEnableAudioPort(int handle, bool enabled, const char* portName);
+extern dsError_t dsSetStereoMode(intptr_t handle, dsAudioStereoMode_t mode, bool isPersist);
+extern dsError_t dsSetStereoAuto(intptr_t handle, int autoMode, bool isPersist);
+extern dsError_t dsGetStereoMode(intptr_t handle, dsAudioStereoMode_t *stereoMode, bool isPersist);
+extern dsError_t dsEnableAudioPort(intptr_t handle, bool enabled, const char* portName);
 
-extern dsError_t dsGetEnablePersist(int handle, const char* portName, bool* enabled);
-extern dsError_t dsSetEnablePersist(int handle, const char* portName, bool enabled);
+extern dsError_t dsGetEnablePersist(intptr_t handle, const char* portName, bool* enabled);
+extern dsError_t dsSetEnablePersist(intptr_t handle, const char* portName, bool enabled);
 
 namespace device {
 

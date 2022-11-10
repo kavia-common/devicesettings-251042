@@ -62,7 +62,7 @@ class AudioOutputPort  : public Enumerable {
 	int _index; //!< Index of the audio output port.
 	int _id; //!< Port id.
 
-	int _handle;
+	intptr_t _handle;
 	std::string _name;
 
 	int _encoding; //!< Audio Encoding Types.

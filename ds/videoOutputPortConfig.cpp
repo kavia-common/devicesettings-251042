@@ -161,7 +161,7 @@ List<VideoResolution>  VideoOutputPortConfig::getSupportedResolutions(bool isIgn
 	std::vector<VideoResolution> tmpsupportedResolutions;
 	int isDynamicList = 0;
 	dsError_t dsError = dsERR_NONE;
-	int _handle = 0;  //CID:98922 - Uninit
+	intptr_t _handle = 0;  //CID:98922 - Uninit
 	bool force_disable_4K = true;
 	
 	printf ("\nResOverride VideoOutputPortConfig::getSupportedResolutions isIgnoreEdid:%d\n", isIgnoreEdid);

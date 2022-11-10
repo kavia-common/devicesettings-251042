@@ -63,7 +63,7 @@ BOOST_AUTO_TEST_CASE(test_AudioOutputPortConfig_load)
     UIDev_Init("DSCli");
     BOOST_CHECK(rpAOP_init() == dsERR_NONE);
     {
-		int handle = 0;
+		intptr_t handle = 0;
     	BOOST_CHECK(rpAOP_getPortHandle(rpAOP_TYPE_HDMI, 0, &handle) == dsERR_NONE);
     	BOOST_CHECK(rpAOP_setStereoMode(handle, rpAOP_STMODE_STEREO) == dsERR_NONE);
     	BOOST_CHECK(rpAOP_setMuted(handle, true) == dsERR_NONE);

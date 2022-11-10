@@ -62,7 +62,7 @@ dsError_t dsDisplayInit()
 	return dsERR_GENERAL;
 }
 
-dsError_t dsGetDisplay(dsVideoPortType_t vType, int index, int *handle)
+dsError_t dsGetDisplay(dsVideoPortType_t vType, int index, intptr_t *handle)
 {
   
 	 IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
@@ -90,7 +90,7 @@ dsError_t dsGetDisplay(dsVideoPortType_t vType, int index, int *handle)
   
 }
 
-dsError_t dsGetDisplayAspectRatio(int handle, dsVideoAspectRatio_t *aspect)
+dsError_t dsGetDisplayAspectRatio(intptr_t handle, dsVideoAspectRatio_t *aspect)
 {
 	IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
 	
@@ -116,7 +116,7 @@ dsError_t dsGetDisplayAspectRatio(int handle, dsVideoAspectRatio_t *aspect)
 
 }
 
-dsError_t dsGetEDID(int handle, dsDisplayEDID_t *edid)
+dsError_t dsGetEDID(intptr_t handle, dsDisplayEDID_t *edid)
 {
     IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
 
@@ -146,7 +146,7 @@ dsError_t dsGetEDID(int handle, dsDisplayEDID_t *edid)
 	return dsERR_GENERAL ;
 }
 
-dsError_t dsGetEDIDBytes(int handle, unsigned char **edid, int *length)
+dsError_t dsGetEDIDBytes(intptr_t handle, unsigned char **edid, int *length)
 {
     errno_t rc = -1;
     IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;

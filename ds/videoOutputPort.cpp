@@ -608,7 +608,7 @@ bool VideoOutputPort::Display::hasSurround(void) const
 
     dsError_t ret = dsERR_NONE;
     bool surround = false;
-    int vopHandle = 0;
+    intptr_t vopHandle = 0;
     ret = dsGetVideoPort(dsVIDEOPORT_TYPE_HDMI, 0, &vopHandle);
     if (ret == dsERR_NONE) {
 	ret = dsIsDisplaySurround(vopHandle, &surround);
@@ -636,7 +636,7 @@ int VideoOutputPort::Display::getSurroundMode(void) const
 
     dsError_t ret = dsERR_NONE;
     int surroundMode = dsSURROUNDMODE_NONE;
-    int vopHandle = 0;
+    intptr_t vopHandle = 0;
     ret = dsGetVideoPort(dsVIDEOPORT_TYPE_HDMI, 0, &vopHandle);
     if (ret == dsERR_NONE) {
 	ret = dsGetSurroundMode(vopHandle, &surroundMode);

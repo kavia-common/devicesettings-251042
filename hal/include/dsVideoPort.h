@@ -87,7 +87,7 @@ dsError_t  dsVideoPortInit();
  * @retval dsERR_NONE If sucessfully dsgetvideoport api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t  dsGetVideoPort(dsVideoPortType_t type, int index, int *handle);
+dsError_t  dsGetVideoPort(dsVideoPortType_t type, int index, intptr_t *handle);
 
 /**
  * @brief Indicate whether a video port is enabled.
@@ -101,7 +101,7 @@ dsError_t  dsGetVideoPort(dsVideoPortType_t type, int index, int *handle);
  * @retval dsERR_NONE If sucessfully dsIsVideoPortEnabled api has been called using IARM support.
  * @retval dsERR_GENERAL General failure .
  */
-dsError_t  dsIsVideoPortEnabled(int handle, bool *enabled);
+dsError_t  dsIsVideoPortEnabled(intptr_t handle, bool *enabled);
 
 /**
  * @brief Indicate whether a video port is connected to a display.
@@ -115,7 +115,7 @@ dsError_t  dsIsVideoPortEnabled(int handle, bool *enabled);
  * @retval dsERR_NONE If sucessfully dsIsDisplayConnected api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t  dsIsDisplayConnected(int handle, bool *connected);
+dsError_t  dsIsDisplayConnected(intptr_t handle, bool *connected);
 
 /**
  * @brief This function is used to indicate if the display connected supports surround audio.
@@ -127,7 +127,7 @@ dsError_t  dsIsDisplayConnected(int handle, bool *connected);
  * @retval dsERR_NONE Indicates dsIsDisplaySurround api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t  dsIsDisplaySurround(int handle, bool *surround);
+dsError_t  dsIsDisplaySurround(intptr_t handle, bool *surround);
   
 /**
  * @brief This function is used to get supported surround mode.
@@ -139,7 +139,7 @@ dsError_t  dsIsDisplaySurround(int handle, bool *surround);
  * @retval dsERR_NONE Indicates dsGetSurroundMode api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t  dsGetSurroundMode(int handle, int *surround);
+dsError_t  dsGetSurroundMode(intptr_t handle, int *surround);
 
 
 /**
@@ -152,7 +152,7 @@ dsError_t  dsGetSurroundMode(int handle, int *surround);
  * @retval dsERR_NONE If sucessfully dsIsDisplayConnected api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t  dsIsVideoPortActive(int handle, bool *active);
+dsError_t  dsIsVideoPortActive(intptr_t handle, bool *active);
 
 
 /**
@@ -168,7 +168,7 @@ dsError_t  dsIsVideoPortActive(int handle, bool *active);
  * @return Device Settings error code
  * @retval    ::dsError_t
  */
-dsError_t  dsEnableDTCP(int handle, bool contentProtect);
+dsError_t  dsEnableDTCP(intptr_t handle, bool contentProtect);
 
 /**
  * @brief Toggle HDCP protection of a video port.
@@ -187,7 +187,7 @@ dsError_t  dsEnableDTCP(int handle, bool contentProtect);
  * @retval dsERR_GENERAL General failure.
  * @retval dsERR_INVALID_PARAM If invalid HCDP key is used.
  */
-dsError_t  dsEnableHDCP(int handle, bool contentProtect, char *hdcpKey, size_t keySize);
+dsError_t  dsEnableHDCP(intptr_t handle, bool contentProtect, char *hdcpKey, size_t keySize);
 
 /**
  * @brief Indicate whether a video port is DTCP protected.
@@ -203,7 +203,7 @@ dsError_t  dsEnableHDCP(int handle, bool contentProtect, char *hdcpKey, size_t k
  * @return Device Settings error code
  * @retval    ::dsError_t
  */
-dsError_t  dsIsDTCPEnabled (int handle, bool* pContentProtected);
+dsError_t  dsIsDTCPEnabled (intptr_t handle, bool* pContentProtected);
 
  /**
  * @brief Indicate whether a video port is HDCP protected.
@@ -216,7 +216,7 @@ dsError_t  dsIsDTCPEnabled (int handle, bool* pContentProtected);
  * @retval dsERR_NONE If sucessfully dsIsHDCPEnabled api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t  dsIsHDCPEnabled (int handle, bool* pContentProtected);
+dsError_t  dsIsHDCPEnabled (intptr_t handle, bool* pContentProtected);
 
  /**
  * @brief Enable/disable a video port.
@@ -230,7 +230,7 @@ dsError_t  dsIsHDCPEnabled (int handle, bool* pContentProtected);
  * @retval dsERR_NONE If sucessfully dsEnableVideoPort api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t  dsEnableVideoPort(int handle, bool enabled);
+dsError_t  dsEnableVideoPort(intptr_t handle, bool enabled);
 
 /**
  * @brief Set video port's display resolution.
@@ -245,7 +245,7 @@ dsError_t  dsEnableVideoPort(int handle, bool enabled);
  * @retval dsERR_NONE If sucessfully dsSetResolution api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t  dsSetResolution(int handle, dsVideoPortResolution_t *resolution, bool persist);
+dsError_t  dsSetResolution(intptr_t handle, dsVideoPortResolution_t *resolution, bool persist);
 
 /**
  * @brief Get the video display resolution.
@@ -259,7 +259,7 @@ dsError_t  dsSetResolution(int handle, dsVideoPortResolution_t *resolution, bool
  * @retval dsERR_NONE If sucessfully dsGetResolution api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t  dsGetResolution(int handle, dsVideoPortResolution_t *resolution);
+dsError_t  dsGetResolution(intptr_t handle, dsVideoPortResolution_t *resolution);
 
 /**
  * @brief Set the port to the the active source.
@@ -269,7 +269,7 @@ dsError_t  dsGetResolution(int handle, dsVideoPortResolution_t *resolution);
  * @return Device Settings error code
  * @retval    ::dsError_t
  */
-dsError_t dsSetActiveSource(int handle);
+dsError_t dsSetActiveSource(intptr_t handle);
 
  /**
  * @brief Terminate the Video Port sub-system.
@@ -309,7 +309,7 @@ dsError_t  dsInitResolution(dsVideoPortResolution_t *);
  *
  * @return None.
  */
-typedef void (*dsHDCPStatusCallback_t)(int handle, dsHdcpStatus_t status);
+typedef void (*dsHDCPStatusCallback_t)(intptr_t handle, dsHdcpStatus_t status);
 
 
 /**
@@ -326,7 +326,7 @@ typedef void (*dsHDCPStatusCallback_t)(int handle, dsHdcpStatus_t status);
  * @return       Error code.
  * @retval       ::dsError_t 
  */
- dsError_t dsRegisterHdcpStatusCallback (int handle, dsHDCPStatusCallback_t cb);
+ dsError_t dsRegisterHdcpStatusCallback (intptr_t handle, dsHDCPStatusCallback_t cb);
 
  /**
  * @brief Get current HDCP status
@@ -336,7 +336,7 @@ typedef void (*dsHDCPStatusCallback_t)(int handle, dsHdcpStatus_t status);
  * @retval dsERR_NONE If sucessfully dsGetHDCPStatus api has been called using IARM support.
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t dsGetHDCPStatus (int handle, dsHdcpStatus_t *status);
+dsError_t dsGetHDCPStatus (intptr_t handle, dsHdcpStatus_t *status);
 
 /**
 * @brief Get STB HDCP protocol version
@@ -347,7 +347,7 @@ dsError_t dsGetHDCPStatus (int handle, dsHdcpStatus_t *status);
 * @retval dsERR_NONE If sucessfully dsGetHDCPProtocol api has been called.
 * @retval dsERR_GENERAL General failure.
 */
-dsError_t dsGetHDCPProtocol (int handle,dsHdcpProtocolVersion_t *protocolVersion);
+dsError_t dsGetHDCPProtocol (intptr_t handle,dsHdcpProtocolVersion_t *protocolVersion);
 
 /**
 * @brief Get Receiver/TV HDCP protocol version
@@ -358,7 +358,7 @@ dsError_t dsGetHDCPProtocol (int handle,dsHdcpProtocolVersion_t *protocolVersion
 * @retval dsERR_NONE If sucessfully dsGetHDCPProtocol api has been called.
 * @retval dsERR_GENERAL General failure.
 */
-dsError_t dsGetHDCPReceiverProtocol (int handle,dsHdcpProtocolVersion_t *protocolVersion);
+dsError_t dsGetHDCPReceiverProtocol (intptr_t handle,dsHdcpProtocolVersion_t *protocolVersion);
 
 /**
 * @brief Get current used HDCP protocol version
@@ -369,7 +369,7 @@ dsError_t dsGetHDCPReceiverProtocol (int handle,dsHdcpProtocolVersion_t *protoco
 * @retval dsERR_NONE If sucessfully dsGetHDCPProtocol api has been called.
 * @retval dsERR_GENERAL General failure.
 */
-dsError_t dsGetHDCPCurrentProtocol (int handle,dsHdcpProtocolVersion_t *protocolVersion);
+dsError_t dsGetHDCPCurrentProtocol (intptr_t handle,dsHdcpProtocolVersion_t *protocolVersion);
 
 /**
  * @brief To find the HDR capabilities of TV
@@ -380,7 +380,7 @@ dsError_t dsGetHDCPCurrentProtocol (int handle,dsHdcpProtocolVersion_t *protocol
  * @param [out] *capabilities OR-ed value of supported HDR standards.
  * @return dsError_t Error code.
  */
-dsError_t dsGetTVHDRCapabilities(int handle, int *capabilities);
+dsError_t dsGetTVHDRCapabilities(intptr_t handle, int *capabilities);
 
 /**
  * @brief To find the TV supported resolutions.
@@ -391,9 +391,9 @@ dsError_t dsGetTVHDRCapabilities(int handle, int *capabilities);
  * @param [out] *resolution OR-ed value supported by TV.
  * @return dsError_t Error code.
  */
-dsError_t dsSupportedTvResolutions(int handle, int *resolutions);
-dsError_t dsSetForceDisable4KSupport(int handle, bool disable);
-dsError_t dsGetForceDisable4KSupport(int handle, bool *disable);
+dsError_t dsSupportedTvResolutions(intptr_t handle, int *resolutions);
+dsError_t dsSetForceDisable4KSupport(intptr_t handle, bool disable);
+dsError_t dsGetForceDisable4KSupport(intptr_t handle, bool *disable);
 
  /**
  * @brief Sets various SCART parameters
@@ -418,7 +418,7 @@ dsError_t dsGetForceDisable4KSupport(int handle, bool *disable);
  * @retval dsERR_NONE on success
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t dsSetScartParameter(int handle, const char* parameter_str, const char* value_str);
+dsError_t dsSetScartParameter(intptr_t handle, const char* parameter_str, const char* value_str);
 
 /**
  * @brief Get current video Electro-Optical Transfer Function (EOT) value;
@@ -430,7 +430,7 @@ dsError_t dsSetScartParameter(int handle, const char* parameter_str, const char*
  * @retval dsERR_NONE on success
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t dsGetVideoEOTF(int handle, dsHDRStandard_t *video_eotf);
+dsError_t dsGetVideoEOTF(intptr_t handle, dsHDRStandard_t *video_eotf);
 
 /**
  * @brief Get current matrix coefficients value.
@@ -442,7 +442,7 @@ dsError_t dsGetVideoEOTF(int handle, dsHDRStandard_t *video_eotf);
  * @retval dsERR_NONE on success
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t dsGetMatrixCoefficients(int handle, dsDisplayMatrixCoefficients_t *matrix_coefficients);
+dsError_t dsGetMatrixCoefficients(intptr_t handle, dsDisplayMatrixCoefficients_t *matrix_coefficients);
 
 /**
  * @brief Get current color depth value.
@@ -454,7 +454,7 @@ dsError_t dsGetMatrixCoefficients(int handle, dsDisplayMatrixCoefficients_t *mat
  * @retval dsERR_NONE on success
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t dsGetColorDepth(int handle, unsigned int* color_depth);
+dsError_t dsGetColorDepth(intptr_t handle, unsigned int* color_depth);
 
 /**
  * @brief Get current color space setting.
@@ -466,7 +466,7 @@ dsError_t dsGetColorDepth(int handle, unsigned int* color_depth);
  * @retval dsERR_NONE on success
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t dsGetColorSpace(int handle, dsDisplayColorSpace_t* color_space);
+dsError_t dsGetColorSpace(intptr_t handle, dsDisplayColorSpace_t* color_space);
 
 /**
  * @brief Get quatization range.
@@ -478,7 +478,7 @@ dsError_t dsGetColorSpace(int handle, dsDisplayColorSpace_t* color_space);
  * @retval dsERR_NONE on success
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t dsGetQuantizationRange(int handle, dsDisplayQuantizationRange_t* quantization_range);
+dsError_t dsGetQuantizationRange(intptr_t handle, dsDisplayQuantizationRange_t* quantization_range);
 
 /**
  * @brief Get current color space setting, color depth, matrix coefficients, video Electro-Optical Transfer Function (EOT)
@@ -495,7 +495,7 @@ dsError_t dsGetQuantizationRange(int handle, dsDisplayQuantizationRange_t* quant
  * @retval dsERR_NONE on success
  * @retval dsERR_GENERAL General failure.
  */
-dsError_t dsGetCurrentOutputSettings(int handle, dsHDRStandard_t* video_eotf, dsDisplayMatrixCoefficients_t* matrix_coefficients, dsDisplayColorSpace_t* color_space, unsigned int* color_depth, dsDisplayQuantizationRange_t* quantization_range);
+dsError_t dsGetCurrentOutputSettings(intptr_t handle, dsHDRStandard_t* video_eotf, dsDisplayMatrixCoefficients_t* matrix_coefficients, dsDisplayColorSpace_t* color_space, unsigned int* color_depth, dsDisplayQuantizationRange_t* quantization_range);
 
 /**
  * @brief Check Video Output is HDR or not.
@@ -508,7 +508,7 @@ dsError_t dsGetCurrentOutputSettings(int handle, dsHDRStandard_t* video_eotf, ds
  * @return    Error Code.
  * @retval    ::dsError_t
  */
-dsError_t dsIsOutputHDR(int handle, bool *hdr);
+dsError_t dsIsOutputHDR(intptr_t handle, bool *hdr);
 
 /**
  * @brief Reset Video Output to SDR
@@ -535,7 +535,7 @@ dsError_t dsResetOutputToSDR();
  * @return    Error Code.
  * @retval    ::dsError_t
  */
-dsError_t dsSetHdmiPreference(int handle, dsHdcpProtocolVersion_t *hdcpCurrentProtocol);
+dsError_t dsSetHdmiPreference(intptr_t handle, dsHdcpProtocolVersion_t *hdcpCurrentProtocol);
 
 /**
  * @brief This API is used to get the Preferred HDMI Protocol
@@ -553,9 +553,9 @@ dsError_t dsSetHdmiPreference(int handle, dsHdcpProtocolVersion_t *hdcpCurrentPr
  * @return    Error Code.
  * @retval    ::dsError_t
  */
-dsError_t dsGetHdmiPreference(int handle, dsHdcpProtocolVersion_t *hdcpCurrentProtocol);
+dsError_t dsGetHdmiPreference(intptr_t handle, dsHdcpProtocolVersion_t *hdcpCurrentProtocol);
 
-dsError_t dsGetIgnoreEDIDStatus(int handle, bool* status);
+dsError_t dsGetIgnoreEDIDStatus(intptr_t handle, bool* status);
 
 /**
  * @brief This API is used to set the background color for video port
@@ -568,7 +568,7 @@ dsError_t dsGetIgnoreEDIDStatus(int handle, bool* status);
  * @return    Error Code.
  * @retval    ::dsError_t
  */
-dsError_t dsSetBackgroundColor(int handle, dsVideoBackgroundColor_t color);
+dsError_t dsSetBackgroundColor(intptr_t handle, dsVideoBackgroundColor_t color);
 
 /**
  * @brief This API is used to set/reset force HDR mode
@@ -581,7 +581,7 @@ dsError_t dsSetBackgroundColor(int handle, dsVideoBackgroundColor_t color);
  * @return    Error Code.
  * @retval    ::dsError_t
  */
-dsError_t dsSetForceHDRMode(int handle, dsHDRStandard_t mode);
+dsError_t dsSetForceHDRMode(intptr_t handle, dsHDRStandard_t mode);
 
 /**
  * @brief To find the color depth capabilities.
@@ -592,7 +592,7 @@ dsError_t dsSetForceHDRMode(int handle, dsHDRStandard_t mode);
  * @param [out] *capabilities OR-ed value of supported color depth  standards.
  * @return dsError_t Error code.
  */
-dsError_t dsColorDepthCapabilities(int handle, unsigned int *colorDepthCapability );
+dsError_t dsColorDepthCapabilities(intptr_t handle, unsigned int *colorDepthCapability );
 
 /**
  * @brief To get the preffered color depth mode.
@@ -603,7 +603,7 @@ dsError_t dsColorDepthCapabilities(int handle, unsigned int *colorDepthCapabilit
  * @param [out] colorDepth color depth value.
  * @return dsError_t Error code.
  */
-dsError_t dsGetPreferredColorDepth(int handle, dsDisplayColorDepth_t *colorDepth, bool persist );
+dsError_t dsGetPreferredColorDepth(intptr_t handle, dsDisplayColorDepth_t *colorDepth, bool persist );
 
 /**
  * @brief To set the preffered color depth mode.
@@ -615,7 +615,7 @@ dsError_t dsGetPreferredColorDepth(int handle, dsDisplayColorDepth_t *colorDepth
  * @param [in] persist  to persist value
  * @return dsError_t Error code.
  */
-dsError_t dsSetPreferredColorDepth(int handle,dsDisplayColorDepth_t colorDepth, bool persist );
+dsError_t dsSetPreferredColorDepth(intptr_t handle,dsDisplayColorDepth_t colorDepth, bool persist );
 
 /**
  * @}

@@ -61,7 +61,7 @@ class  VideoOutputPort : public Enumerable {
 	int _index; //!< Index of the video
 	int  _id; //!< Port id.
 
-	int _handle;
+	intptr_t _handle;
 	std::string _name;
 
 	bool _enabled; //!< Method variable to check whether VideoPort is enabled or not.
@@ -79,7 +79,7 @@ public:
 
     class Display {
     	friend class VideoOutputPort;
-    	 int _handle;
+	 intptr_t _handle;
     	 int _productCode; //!< Product code of the EDID video display device.
     	 int _serialNumber; //!< Serial number of the EDID video display device.
     	 int _manufacturerYear; //!< Year of manufacture of the EDID video display device.

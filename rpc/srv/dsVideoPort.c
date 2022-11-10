@@ -119,21 +119,21 @@ IARM_Result_t _dsGetIgnoreEDIDStatus(void *arg);
 
 
 void _dsVideoFormatUpdateCB(dsHDRStandard_t videoFormat);
-static dsVideoPortType_t _GetVideoPortType(int handle);
+static dsVideoPortType_t _GetVideoPortType(intptr_t handle);
 static int  _dsVideoPortPreResolutionCall(dsVideoPortResolution_t *resolution);
 static int  _dsSendVideoPortPostResolutionCall(dsVideoPortResolution_t *resolution);
 static dsError_t _dsVideoFormatUpdateRegisterCB (dsVideoFormatUpdateCB_t cbFun);
-void _dsHdcpCallback(int handle, dsHdcpStatus_t event);
+void _dsHdcpCallback(intptr_t handle, dsHdcpStatus_t event);
 static void persistResolution(dsVideoPortSetResolutionParam_t *param);
-void resetColorDepthOnHdmiReset(int handle);
+void resetColorDepthOnHdmiReset(intptr_t handle);
 static dsDisplayColorDepth_t getPersistentColorDepth ();
-static dsDisplayColorDepth_t getBestSupportedColorDepth (int handle, dsDisplayColorDepth_t inColorDepth);
+static dsDisplayColorDepth_t getBestSupportedColorDepth (intptr_t handle, dsDisplayColorDepth_t inColorDepth);
 
 //Call this functions from locked function calls in srv
 static IARM_Result_t setPreferredColorDepth(void *arg);
-static dsError_t handleDsColorDepthCapabilities(int handle, unsigned int *colorDepthCapability );
-static dsError_t handleDsGetPreferredColorDepth(int handle, dsDisplayColorDepth_t *colorDepth, bool persist);
-static dsError_t handleDsSetPreferredColorDepth(int handle,dsDisplayColorDepth_t colorDepth, bool persist);
+static dsError_t handleDsColorDepthCapabilities(intptr_t handle, unsigned int *colorDepthCapability );
+static dsError_t handleDsGetPreferredColorDepth(intptr_t handle, dsDisplayColorDepth_t *colorDepth, bool persist);
+static dsError_t handleDsSetPreferredColorDepth(intptr_t handle,dsDisplayColorDepth_t colorDepth, bool persist);
 
 #define IsHDCompatible(p)  (((p) >= dsVIDEO_PIXELRES_1280x720 ) && ((p) < dsVIDEO_PIXELRES_MAX))
 static  std::string getCompatibleResolution(dsVideoPortResolution_t *SrcResn);
@@ -142,7 +142,7 @@ static dsVideoResolution_t getPixelResolution(std::string &resolution);
 
 void VideoConfigInit()
 {
-	int handle = 0;
+	intptr_t handle = 0;
 	dsError_t eRet = dsGetVideoPort(dsVIDEOPORT_TYPE_HDMI,0,&handle);
 	if (dsERR_NONE == eRet) {
 		resetColorDepthOnHdmiReset(handle);
@@ -353,7 +353,7 @@ IARM_Result_t _dsGetVideoEOTF(void* arg)
     _DEBUG_ENTER();
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetVideoEOTF_t)(int handle, dsHDRStandard_t* video_eotf);
+    typedef dsError_t (*dsGetVideoEOTF_t)(intptr_t handle, dsHDRStandard_t* video_eotf);
     static dsGetVideoEOTF_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -395,7 +395,7 @@ IARM_Result_t _dsGetMatrixCoefficients(void* arg)
     _DEBUG_ENTER();
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetMatrixCoefficients_t)(int handle, dsDisplayMatrixCoefficients_t* matrix_coefficients);
+    typedef dsError_t (*dsGetMatrixCoefficients_t)(intptr_t handle, dsDisplayMatrixCoefficients_t* matrix_coefficients);
     static dsGetMatrixCoefficients_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -437,7 +437,7 @@ IARM_Result_t _dsGetColorDepth(void* arg)
     _DEBUG_ENTER();
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetColorDepth_t)(int handle, unsigned int* color_depth);
+    typedef dsError_t (*dsGetColorDepth_t)(intptr_t handle, unsigned int* color_depth);
     static dsGetColorDepth_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -479,7 +479,7 @@ IARM_Result_t _dsGetColorSpace(void* arg)
     _DEBUG_ENTER();
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetColorSpace_t)(int handle, dsDisplayColorSpace_t* color_space);
+    typedef dsError_t (*dsGetColorSpace_t)(intptr_t handle, dsDisplayColorSpace_t* color_space);
     static dsGetColorSpace_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -521,7 +521,7 @@ IARM_Result_t _dsGetQuantizationRange(void* arg)
     _DEBUG_ENTER();
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetQuantizationRange_t)(int handle, dsDisplayQuantizationRange_t* quantization_range);
+    typedef dsError_t (*dsGetQuantizationRange_t)(intptr_t handle, dsDisplayQuantizationRange_t* quantization_range);
     static dsGetQuantizationRange_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -563,7 +563,7 @@ IARM_Result_t _dsGetCurrentOutputSettings(void* arg)
     _DEBUG_ENTER();
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetCurrentOutputSettings_t)(int handle, dsHDRStandard_t* video_eotf, dsDisplayMatrixCoefficients_t* matrix_coefficients, dsDisplayColorSpace_t* color_space, unsigned int* color_depth, dsDisplayQuantizationRange_t* quantization_range);
+    typedef dsError_t (*dsGetCurrentOutputSettings_t)(intptr_t handle, dsHDRStandard_t* video_eotf, dsDisplayMatrixCoefficients_t* matrix_coefficients, dsDisplayColorSpace_t* color_space, unsigned int* color_depth, dsDisplayQuantizationRange_t* quantization_range);
     static dsGetCurrentOutputSettings_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -648,7 +648,7 @@ IARM_Result_t _dsIsDisplaySurround(void *arg)
 
     printf("dsSRV::_dsIsDisplaySurround \r\n");
 
-    typedef dsError_t (*dsIsDisplaySurround_t)(int handle, bool *surround);
+    typedef dsError_t (*dsIsDisplaySurround_t)(intptr_t handle, bool *surround);
     static dsIsDisplaySurround_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -695,7 +695,7 @@ IARM_Result_t _dsGetSurroundMode(void *arg)
 
     printf("dsSRV::_dsGetSurroundMode \r\n");
 
-    typedef dsError_t (*dsGetSurroundMode_t)(int handle, int *surround);
+    typedef dsError_t (*dsGetSurroundMode_t)(intptr_t handle, int *surround);
     static dsGetSurroundMode_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -926,7 +926,7 @@ dsDisplayColorDepth_t getPersistentColorDepth ()
     return _colorDepth;
 }
 
-dsError_t handleDsGetPreferredColorDepth(int handle, dsDisplayColorDepth_t *colorDepth, bool persist)
+dsError_t handleDsGetPreferredColorDepth(intptr_t handle, dsDisplayColorDepth_t *colorDepth, bool persist)
 {
 #ifndef RDK_DSHAL_NAME
 #warning   "RDK_DSHAL_NAME is not defined"
@@ -934,17 +934,17 @@ dsError_t handleDsGetPreferredColorDepth(int handle, dsDisplayColorDepth_t *colo
 #endif
 
     dsError_t ret = dsERR_GENERAL;
-    typedef dsError_t (*dsGetPreferredColorDepth_t)(int handle, dsDisplayColorDepth_t *colorDepth, bool persist);
+    typedef dsError_t (*dsGetPreferredColorDepth_t)(intptr_t handle, dsDisplayColorDepth_t *colorDepth, bool persist);
     static dsGetPreferredColorDepth_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
         if (dllib) {
             func = (dsGetPreferredColorDepth_t) dlsym(dllib, "dsGetPreferredColorDepth");
             if (func) {
-                printf("dsGetPreferredColorDepth(int handle, dsDisplayColorDepth_t *colorDepth, bool persist ) is defined and loaded\r\n");
+                printf("dsGetPreferredColorDepth(intptr_t handle, dsDisplayColorDepth_t *colorDepth, bool persist ) is defined and loaded\r\n");
             }
             else {
-                printf("dsGetPreferredColorDepth(int handle, dsDisplayColorDepth_t *colorDepth, bool persist ) is not defined\r\n");
+                printf("dsGetPreferredColorDepth(intptr_t handle, dsDisplayColorDepth_t *colorDepth, bool persist ) is not defined\r\n");
             }
             dlclose(dllib);
         }
@@ -1005,7 +1005,7 @@ IARM_Result_t _dsGetPreferredColorDepth(void *arg)
 
 }
 
-dsDisplayColorDepth_t getBestSupportedColorDepth (int handle, dsDisplayColorDepth_t inColorDepth)
+dsDisplayColorDepth_t getBestSupportedColorDepth (intptr_t handle, dsDisplayColorDepth_t inColorDepth)
 {
     unsigned int colorDepthCapability = 0;
     //Get sink color depth capabilities.
@@ -1035,7 +1035,7 @@ dsDisplayColorDepth_t getBestSupportedColorDepth (int handle, dsDisplayColorDept
     }
 }
 
-dsError_t handleDsSetPreferredColorDepth(int handle,dsDisplayColorDepth_t colorDepth, bool persist)
+dsError_t handleDsSetPreferredColorDepth(intptr_t handle,dsDisplayColorDepth_t colorDepth, bool persist)
 {
 #ifndef RDK_DSHAL_NAME
 #warning   "RDK_DSHAL_NAME is not defined"
@@ -1043,17 +1043,17 @@ dsError_t handleDsSetPreferredColorDepth(int handle,dsDisplayColorDepth_t colorD
 #endif
 
     dsError_t ret = dsERR_GENERAL;
-    typedef dsError_t (*dsSetPreferredColorDepth_t)(int handle,dsDisplayColorDepth_t colorDepth, bool persist);
+    typedef dsError_t (*dsSetPreferredColorDepth_t)(intptr_t handle,dsDisplayColorDepth_t colorDepth, bool persist);
     static dsSetPreferredColorDepth_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
         if (dllib) {
             func = (dsSetPreferredColorDepth_t) dlsym(dllib, "dsSetPreferredColorDepth");
             if (func) {
-                printf("dsSetPreferredColorDepth(int handle,dsDisplayColorDepth_t colorDepth, bool persist) is defined and loaded\r\n");
+                printf("dsSetPreferredColorDepth(intptr_t handle,dsDisplayColorDepth_t colorDepth, bool persist) is defined and loaded\r\n");
             }
             else {
-                printf("dsSetPreferredColorDepth(int handle,dsDisplayColorDepth_t colorDepth, bool persist) is not defined\r\n");
+                printf("dsSetPreferredColorDepth(intptr_t handle,dsDisplayColorDepth_t colorDepth, bool persist) is not defined\r\n");
             }
             dlclose(dllib);
         }
@@ -1145,7 +1145,7 @@ IARM_Result_t _dsSetPreferredColorDepth(void *arg)
 
 }
 
-dsError_t handleDsColorDepthCapabilities(int handle, unsigned int *colorDepthCapability )
+dsError_t handleDsColorDepthCapabilities(intptr_t handle, unsigned int *colorDepthCapability )
 {
 #ifndef RDK_DSHAL_NAME
 #warning   "RDK_DSHAL_NAME is not defined"
@@ -1153,17 +1153,17 @@ dsError_t handleDsColorDepthCapabilities(int handle, unsigned int *colorDepthCap
 #endif
 
     dsError_t ret = dsERR_GENERAL;
-    typedef dsError_t (*dsColorDepthCapabilities_t)(int handle, unsigned int *colorDepthCapability);
+    typedef dsError_t (*dsColorDepthCapabilities_t)(intptr_t handle, unsigned int *colorDepthCapability);
     static dsColorDepthCapabilities_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
         if (dllib) {
             func = (dsColorDepthCapabilities_t) dlsym(dllib, "dsColorDepthCapabilities");
             if (func) {
-                printf("dsColorDepthCapabilities(int handle, unsigned int *colorDepthCapability ) is defined and loaded\r\n");
+                printf("dsColorDepthCapabilities(intptr_t handle, unsigned int *colorDepthCapability ) is defined and loaded\r\n");
             }
             else {
-                printf("dsColorDepthCapabilities(int handle, unsigned int *colorDepthCapability ) is not defined\r\n");
+                printf("dsColorDepthCapabilities(intptr_t handle, unsigned int *colorDepthCapability ) is not defined\r\n");
             }
             dlclose(dllib);
         }
@@ -1202,7 +1202,7 @@ IARM_Result_t _dsColorDepthCapabilities(void *arg)
 
 //Call this function on hotplug scenario in dsmgr
 //and resume from standby
-void resetColorDepthOnHdmiReset(int handle)
+void resetColorDepthOnHdmiReset(intptr_t handle)
 {
     //get color from persist location. then set the value
     dsDisplayColorDepth_t colorDepth = getPersistentColorDepth ();
@@ -1361,7 +1361,7 @@ static int  _dsVideoPortPreResolutionCall(dsVideoPortResolution_t *resolution)
 }
 
 /*HDCP Status  Call back */
-void _dsHdcpCallback (int handle, dsHdcpStatus_t status)
+void _dsHdcpCallback (intptr_t handle, dsHdcpStatus_t status)
 {
 	IARM_Bus_DSMgr_EventData_t hdcp_eventData;
 	
@@ -1422,7 +1422,7 @@ IARM_Result_t _dsGetHDCPProtocol (void *arg)
 
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetHDCPProtocol_t)(int handle, dsHdcpProtocolVersion_t *protocolVersion);
+    typedef dsError_t (*dsGetHDCPProtocol_t)(intptr_t handle, dsHdcpProtocolVersion_t *protocolVersion);
     static dsGetHDCPProtocol_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1465,7 +1465,7 @@ IARM_Result_t _dsGetHDCPReceiverProtocol (void *arg)
 
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetHDCPReceiverProtocol_t)(int handle, dsHdcpProtocolVersion_t *protocolVersion);
+    typedef dsError_t (*dsGetHDCPReceiverProtocol_t)(intptr_t handle, dsHdcpProtocolVersion_t *protocolVersion);
     static dsGetHDCPReceiverProtocol_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1508,7 +1508,7 @@ IARM_Result_t _dsGetHDCPCurrentProtocol (void *arg)
 
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetHDCPCurrentProtocol_t)(int handle, dsHdcpProtocolVersion_t *protocolVersion);
+    typedef dsError_t (*dsGetHDCPCurrentProtocol_t)(intptr_t handle, dsHdcpProtocolVersion_t *protocolVersion);
     static dsGetHDCPCurrentProtocol_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1547,7 +1547,7 @@ IARM_Result_t _dsGetTVHDRCapabilities(void *arg)
 
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetTVHDRCapabilitiesFunc_t)(int handle, int *capabilities);
+    typedef dsError_t (*dsGetTVHDRCapabilitiesFunc_t)(intptr_t handle, int *capabilities);
     static dsGetTVHDRCapabilitiesFunc_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1588,7 +1588,7 @@ IARM_Result_t _dsSupportedTvResolutions(void *arg)
 
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSupportedTvResolutionsFunc_t)(int handle,int *resolutions);
+    typedef dsError_t (*dsSupportedTvResolutionsFunc_t)(intptr_t handle,int *resolutions);
     static dsSupportedTvResolutionsFunc_t func = 0;
     if (func == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1619,10 +1619,10 @@ IARM_Result_t _dsSupportedTvResolutions(void *arg)
 }
 
 
-static dsVideoPortType_t _GetVideoPortType(int handle)
+static dsVideoPortType_t _GetVideoPortType(intptr_t handle)
 {
     int numPorts,i;
-    int halhandle = 0;
+    intptr_t halhandle = 0;
     
     numPorts = dsUTL_DIM(kSupportedPortTypes);
     for(i=0; i< numPorts; i++)
@@ -1879,17 +1879,17 @@ IARM_Result_t _dsSetForceHDRMode(void *arg)
     IARM_BUS_Lock(lock);
     dsForceHDRModeParam_t *param = (dsForceHDRModeParam_t *) arg;
 
-    typedef dsError_t (*dsSetForceHDRMode_t)(int handle, dsHDRStandard_t mode);
+    typedef dsError_t (*dsSetForceHDRMode_t)(intptr_t handle, dsHDRStandard_t mode);
     static dsSetForceHDRMode_t func = NULL;
     if (func == NULL) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
         if (dllib != NULL) {
             func = (dsSetForceHDRMode_t) dlsym(dllib, "dsSetForceHDRMode");
             if (func != NULL) {
-                printf("dsSRV: dsSetForceHDRMode(int handle, dsHDRStandard_t mode ) is defined and loaded\r\n");
+                printf("dsSRV: dsSetForceHDRMode(intptr_t handle, dsHDRStandard_t mode ) is defined and loaded\r\n");
             }
             else {
-                printf("dsSRV: dsSetForceHDRMode(int handle, dsHDRStandard_t mode) is not defined\r\n");
+                printf("dsSRV: dsSetForceHDRMode(intptr_t handle, dsHDRStandard_t mode) is not defined\r\n");
             }
             dlclose(dllib);  //CID:83238 - Resource leak
         }
@@ -1932,7 +1932,7 @@ IARM_Result_t _dsSetScartParameter(void *arg)
 
     printf("dsSRV::_dsSetScartParameter\r\n");
 
-    typedef dsError_t (*dsScartParamFunc_t)(int handle, const char* parameter_str, const char* value_str);
+    typedef dsError_t (*dsScartParamFunc_t)(intptr_t handle, const char* parameter_str, const char* value_str);
     static dsScartParamFunc_t func = NULL;
     if (func == NULL) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
@@ -1973,17 +1973,17 @@ IARM_Result_t _dsIsOutputHDR(void *arg)
 
     printf("dsSRV::_dsIsOutputHDR\r\n");
 
-    typedef dsError_t (*dsIsOutputHDR_t)(int handle, bool *hdr);
+    typedef dsError_t (*dsIsOutputHDR_t)(intptr_t handle, bool *hdr);
     static dsIsOutputHDR_t func = NULL;
     if (func == NULL) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
         if (dllib != NULL) {
             func = (dsIsOutputHDR_t) dlsym(dllib, "dsIsOutputHDR");
             if (func != NULL) {
-                printf("dsSRV: dsIsOutputHDR(int handle, bool *hdr) is defined and loaded\r\n");
+                printf("dsSRV: dsIsOutputHDR(intptr_t handle, bool *hdr) is defined and loaded\r\n");
             }
             else {
-                printf("dsSRV: dsIsOutputHDR(int handle, bool *hdr) is not defined\r\n");
+                printf("dsSRV: dsIsOutputHDR(intptr_t handle, bool *hdr) is not defined\r\n");
             }
 	    dlclose(dllib);   //CID:83623 - Resource leak
         }
@@ -2052,17 +2052,17 @@ IARM_Result_t _dsSetHdmiPreference(void *arg)
 
     printf("dsSRV::_dsSetHdmiPreference\r\n");
 
-    typedef dsError_t (*dsSetHdmiPreference_t)(int handle, dsHdcpProtocolVersion_t *hdcpCurrentProtocol);
+    typedef dsError_t (*dsSetHdmiPreference_t)(intptr_t handle, dsHdcpProtocolVersion_t *hdcpCurrentProtocol);
     static dsSetHdmiPreference_t func = NULL;
     if (func == NULL) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
         if (dllib != NULL) {
             func = (dsSetHdmiPreference_t) dlsym(dllib, "dsSetHdmiPreference");
             if (func != NULL) {
-                printf("dsSRV: dsSetHdmiPreference(int handle, dsHdcpProtocolVersion_t *hdcpCurrentProtocol) is defined and loaded\r\n");
+                printf("dsSRV: dsSetHdmiPreference(intptr_t handle, dsHdcpProtocolVersion_t *hdcpCurrentProtocol) is defined and loaded\r\n");
             }
             else {
-                printf("dsSRV: dsSetHdmiPreference(int handle, dsHdcpProtocolVersion_t *hdcpCurrentProtocol) is not defined\r\n");
+                printf("dsSRV: dsSetHdmiPreference(intptr_t handle, dsHdcpProtocolVersion_t *hdcpCurrentProtocol) is not defined\r\n");
             }
 	    dlclose(dllib);  //CID:83238 - Resource leak
         }
@@ -2094,17 +2094,17 @@ IARM_Result_t _dsGetHdmiPreference(void *arg)
 
     printf("dsSRV::_dsGetHdmiPreference\r\n");
 
-    typedef dsError_t (*dsGetHdmiPreference_t)(int handle, dsHdcpProtocolVersion_t *hdcpCurrentProtocol);
+    typedef dsError_t (*dsGetHdmiPreference_t)(intptr_t handle, dsHdcpProtocolVersion_t *hdcpCurrentProtocol);
     static dsGetHdmiPreference_t func = NULL;
     if (func == NULL) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
         if (dllib != NULL) {
             func = (dsGetHdmiPreference_t) dlsym(dllib, "dsGetHdmiPreference");
             if (func != NULL) {
-                printf("dsSRV: dsGetHdmiPreference(int handle, dsHdcpProtocolVersion_t *hdcpCurrentProtocol) is defined and loaded\r\n");
+                printf("dsSRV: dsGetHdmiPreference(intptr_t handle, dsHdcpProtocolVersion_t *hdcpCurrentProtocol) is defined and loaded\r\n");
             }
             else {
-                printf("dsSRV: dsGetHdmiPreference(int handle, dsHdcpProtocolVersion_t *hdcpCurrentProtocol) is not defined\r\n");
+                printf("dsSRV: dsGetHdmiPreference(intptr_t handle, dsHdcpProtocolVersion_t *hdcpCurrentProtocol) is not defined\r\n");
             }
 	    dlclose(dllib);   //CID:82165 - Resource leak
         }
@@ -2134,17 +2134,17 @@ IARM_Result_t _dsSetBackgroundColor(void *arg)
     _DEBUG_ENTER();
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSetBackgroundColor_t)(int handle, dsVideoBackgroundColor_t color);
+    typedef dsError_t (*dsSetBackgroundColor_t)(intptr_t handle, dsVideoBackgroundColor_t color);
     static dsSetBackgroundColor_t func = NULL;
     if (func == NULL) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
         if (dllib != NULL) {
             func = (dsSetBackgroundColor_t) dlsym(dllib, "dsSetBackgroundColor");
             if (func != NULL) {
-                printf("dsSRV: dsError_t dsSetBackgroundColor(int handle, dsVideoBackgroundColor_t color)  is defined and loaded\r\n");
+                printf("dsSRV: dsError_t dsSetBackgroundColor(intptr_t handle, dsVideoBackgroundColor_t color)  is defined and loaded\r\n");
             }
             else {
-                printf("dsSRV: dsError_t dsSetBackgroundColor(int handle, dsVideoBackgroundColor_t color) is not defined\r\n");
+                printf("dsSRV: dsError_t dsSetBackgroundColor(intptr_t handle, dsVideoBackgroundColor_t color) is not defined\r\n");
             }
 	    dlclose(dllib);  //CID:86640 - Resource leak
         }
@@ -2234,17 +2234,17 @@ IARM_Result_t _dsGetIgnoreEDIDStatus(void* arg)
     _DEBUG_ENTER();
     IARM_BUS_Lock(lock);
     //Default status is false
-    typedef dsError_t (*dsGetIgnoreEDIDStatus_t)(int handleArg, bool* statusArg);
+    typedef dsError_t (*dsGetIgnoreEDIDStatus_t)(intptr_t handleArg, bool* statusArg);
     static dsGetIgnoreEDIDStatus_t func = NULL;
     if (func == NULL) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
         if (dllib != NULL) {
             func = (dsGetIgnoreEDIDStatus_t) dlsym(dllib, "dsGetIgnoreEDIDStatus");
             if (func != NULL) {
-                printf("dsSRV: dsError_t dsGetIgnoreEDIDStatus(int handle, bool* status)  is defined and loaded\r\n");
+                printf("dsSRV: dsError_t dsGetIgnoreEDIDStatus(intptr_t handle, bool* status)  is defined and loaded\r\n");
             }
             else {
-                printf("dsSRV: dsError_t dsGetIgnoreEDIDStatus(int handle, bool* status) is not defined\r\n");
+                printf("dsSRV: dsError_t dsGetIgnoreEDIDStatus(intptr_t handle, bool* status) is not defined\r\n");
             }
 	    dlclose(dllib);
         }

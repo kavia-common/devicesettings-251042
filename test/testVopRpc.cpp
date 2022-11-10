@@ -61,7 +61,7 @@ BOOST_AUTO_TEST_CASE(test_VideoOutputPortConfig_load)
     UIDev_Init("DSCli");
     BOOST_CHECK(rpVOP_init() == dsERR_NONE);
     {
-		int handle = 0;
+		intptr_t handle = 0;
         bool enabled = false;
     	BOOST_CHECK(rpVOP_getPortHandle(rpVOP_TYPE_HDMI, 0, &handle) == dsERR_NONE);
         BOOST_CHECK(rpVOP_isEnabled(handle, &enabled) != dsERR_NONE);
