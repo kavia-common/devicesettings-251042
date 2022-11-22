@@ -822,6 +822,24 @@ typedef enum __dsFPDState_t
 }dsFPDState_t;
 
 /**
+ * This enumeration defines the front panel display state.
+ */
+typedef enum __dsFPDLedState_t
+{
+    dsFPD_LED_DEVICE_NONE = 0,
+    dsFPD_LED_DEVICE_ACTIVE = 1,
+    dsFPD_LED_DEVICE_STANDBY = 2,
+    dsFPD_LED_DEVICE_WPS_CONNECTING = 3,
+    dsFPD_LED_DEVICE_WPS_CONNECTED = 4,
+    dsFPD_LED_DEVICE_WPS_ERROR = 5,
+    dsFPD_LED_DEVICE_FACTORY_RESET = 6,
+    dsFPD_LED_DEVICE_USB_UPGRADE = 7,
+    dsFPD_LED_DEVICE_SOFTWARE_DOWNLOAD_ERROR = 8,
+    dsFPD_LED_DEVICE_MAX
+}dsFPDLedState_t;
+
+
+/**
  * This enumeration defines the time formats to be used in the Front panel text display
  */
 typedef enum __dsFPDTimeFormat_t
