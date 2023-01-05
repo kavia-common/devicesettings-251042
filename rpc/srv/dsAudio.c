@@ -154,6 +154,7 @@ IARM_Result_t _dsResetDialogEnhancement(void *arg);
 IARM_Result_t _dsSetMS12SetttingsOverride(void *arg);
 IARM_Result_t _dsGetHDMIARCPortId(void *arg);
 
+
 static void _GetAudioModeFromPersistent(void *arg);
 static dsAudioPortType_t _GetAudioPortType(intptr_t handle);
 void _dsAudioOutPortConnectCB(dsAudioPortType_t portType, unsigned int uiPortNo, bool isPortConnected);
@@ -172,6 +173,13 @@ static IARM_Result_t _setDialogEnhancement(intptr_t handle, int enhancerLevel);
 static IARM_Result_t _setBassEnhancer(intptr_t handle ,int boost);
 static IARM_Result_t _setVolumeLeveller(intptr_t handle, int volLevellerMode, int volLevellerLevel);
 static IARM_Result_t _setSurroundVirtualizer(intptr_t handle , int virtualizerMode , int virtualizerBoost);
+static IARM_Result_t setAudioDuckingAudioLevel(intptr_t handle);
+
+typedef dsError_t (*dsSetAudioLevel_t)(intptr_t handle, float level);
+static dsSetAudioLevel_t dsSetAudioLevelFunc = 0;
+
+typedef dsError_t (*dsGetAudioLevel_t)(intptr_t handle, float *level);
+static dsGetAudioLevel_t dsGetAudioLevelfunc = 0;
 
 void AudioConfigInit()
 {
@@ -287,9 +295,6 @@ void AudioConfigInit()
         }
     }
 
-
-    typedef dsError_t (*dsSetAudioLevel_t)(intptr_t handle, float level);
-    static dsSetAudioLevel_t dsSetAudioLevelFunc = 0;
     if (dsSetAudioLevelFunc == 0) {
         dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
         if (dllib) {
@@ -2655,15 +2660,8 @@ IARM_Result_t _dsSetAudioDucking(void *arg)
     printf("%s action : %d type :%d val :%d m_volumeLevel:%f \n",__FUNCTION__,param->action,param->type,param->level,m_volumeLevel );
 
     dsError_t ret = dsIsAudioPortEnabled(param->handle, &portEnabled);
-    if (ret == dsERR_NONE) {
+    if (ret != dsERR_NONE) {
         printf("%s failed dsIsAudioPortEnabled\n",__FUNCTION__);
-    }
-
-    if(m_MuteStatus || !portEnabled)
-    {
-        printf("%s mute on/port disabled so ignore the duckig request\n",__FUNCTION__);
-        IARM_BUS_Unlock(lock);
-        return IARM_RESULT_SUCCESS;
     }
 
     if(param->action == dsAUDIO_DUCKINGACTION_START)
@@ -2690,19 +2688,25 @@ IARM_Result_t _dsSetAudioDucking(void *arg)
 	m_isDuckingInProgress = false;
 	volume = m_volumeLevel;
     }
+
+    if(m_MuteStatus || !portEnabled)
+    {
+        printf("%s mute on/port disabled so ignore the duckig request\n",__FUNCTION__);
+        m_volumeDuckingLevel = volume;
+        IARM_BUS_Unlock(lock);
+        return IARM_RESULT_SUCCESS;
+    }
+
     printf(":%s adjusted volume volume :%d m_volumeDuckingLevel :%d\n",__FUNCTION__,volume,m_volumeDuckingLevel );
 
     // apply volume to hal layer
     dsAudioPortType_t _APortType = _GetAudioPortType(param->handle);
-
-    typedef dsError_t (*dsSetAudioLevel_t)(intptr_t handle, float level);
-    static dsSetAudioLevel_t func = 0;
-    if (func == 0)
+    if (dsSetAudioLevelFunc == 0)
     {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
         if (dllib) {
-            func = (dsSetAudioLevel_t) dlsym(dllib, "dsSetAudioLevel");
-            if (func) {
+            dsSetAudioLevelFunc = (dsSetAudioLevel_t) dlsym(dllib, "dsSetAudioLevel");
+            if (dsSetAudioLevelFunc) {
                 printf("dsSetAudioLevel_t(int, float ) is defined and loaded \r\n");
 	    }
             else {
@@ -2714,9 +2718,9 @@ IARM_Result_t _dsSetAudioDucking(void *arg)
             printf("Opening RDK_DSHAL_NAME [%s] failed \r\n", RDK_DSHAL_NAME);
 	}
     }
-    if (func != 0 )
+    if (dsSetAudioLevelFunc != 0 )
     {
-        func(param->handle, volume);
+        dsSetAudioLevelFunc(param->handle, volume);
     }
 
     if(volume != m_volumeDuckingLevel)
@@ -2806,13 +2810,11 @@ IARM_Result_t _dsGetAudioLevel(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsGetAudioLevel_t)(intptr_t handle, float *level);
-    static dsGetAudioLevel_t func = 0;
-    if (func == 0) {
+    if (dsGetAudioLevelfunc == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
         if (dllib) {
-            func = (dsGetAudioLevel_t) dlsym(dllib, "dsGetAudioLevel");
-            if (func) {
+            dsGetAudioLevelfunc = (dsGetAudioLevel_t) dlsym(dllib, "dsGetAudioLevel");
+            if (dsGetAudioLevelfunc) {
                 printf("dsGetAudioLevel_t(int, float *) is defined and loaded\r\n");
             }
             else {
@@ -2827,11 +2829,11 @@ IARM_Result_t _dsGetAudioLevel(void *arg)
 
     dsAudioSetLevelParam_t *param = (dsAudioSetLevelParam_t *)arg;
 
-    if (func != 0 && param != NULL)
+    if (dsGetAudioLevelfunc != 0 && param != NULL)
     {
         float level = 0;
         param->level = 0;
-        if (func(param->handle, &level) == dsERR_NONE)
+        if (dsGetAudioLevelfunc(param->handle, &level) == dsERR_NONE)
         {
            param->level = level;
            result = IARM_RESULT_SUCCESS;
@@ -2917,17 +2919,16 @@ IARM_Result_t _dsSetAudioLevel(void *arg)
     IARM_Result_t result = IARM_RESULT_INVALID_STATE;
     IARM_BUS_Lock(lock);
 
-    typedef dsError_t (*dsSetAudioLevel_t)(intptr_t handle, float level);
-    static dsSetAudioLevel_t func = 0;
-    if (func == 0) {
+    if (dsSetAudioLevelFunc == 0) {
         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
         if (dllib) {
-            func = (dsSetAudioLevel_t) dlsym(dllib, "dsSetAudioLevel");
-            if (func) {
+            dsSetAudioLevelFunc = (dsSetAudioLevel_t) dlsym(dllib, "dsSetAudioLevel");
+            if (dsSetAudioLevelFunc) {
                 printf("dsSetAudioLevel_t(int, float ) is defined and loaded\r\n");
             }
             else {
                 printf("dsSetAudioLevel_t(int, float ) is not defined\r\n");
+                return IARM_RESULT_INVALID_STATE;
             }
             dlclose(dllib);
         }
@@ -2937,17 +2938,54 @@ IARM_Result_t _dsSetAudioLevel(void *arg)
     }
 
     dsAudioSetLevelParam_t *param = (dsAudioSetLevelParam_t *)arg;
-
-    if (func != 0 && param != NULL)
+    if (dsSetAudioLevelFunc != 0 && param != NULL)
     {
-	printf("_dsSetAudioLevel param->level :%f m_isDuckingInProgress :%d  \n",param->level,m_isDuckingInProgress);
-        if (m_isDuckingInProgress || func(param->handle, param->level) == dsERR_NONE)
+        dsAudioPortType_t _APortType = _GetAudioPortType(param->handle);
+        if(_APortType == dsAUDIOPORT_TYPE_SPEAKER)
         {
-		m_volumeLevel = (int) param->level;
+            printf("_dsSetAudioLevel param->level :%f m_isDuckingInProgress :%d  \n",param->level,m_isDuckingInProgress);
+            float currlevel = 0;
+            if (dsGetAudioLevelfunc == 0) {
+                void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
+                if (dllib) {
+                    dsGetAudioLevelfunc = (dsGetAudioLevel_t) dlsym(dllib, "dsGetAudioLevel");
+                    if (dsGetAudioLevelfunc) {
+                        printf("dsGetAudioLevel_t(int, float *) is defined and loaded\r\n");
+                    }
+                    else {
+                        printf("dsGetAudioLevel_t(int, float *) is not defined\r\n");
+                        return IARM_RESULT_INVALID_STATE;
+                    }
+                    dlclose(dllib);
+                } 
+                else {
+                    printf("Opening RDK_DSHAL_NAME [%s] failed\r\n", RDK_DSHAL_NAME);
+                }
+            }
+
+            if (dsGetAudioLevelfunc != 0 && param != NULL)
+            {
+               if( dsGetAudioLevelfunc(param->handle, &currlevel) == dsERR_NONE)
+               {
+                 result = IARM_RESULT_SUCCESS;
+               }
+            }
+            if(m_isDuckingInProgress && currlevel != m_volumeDuckingLevel )
+            {
+               dsSetAudioLevelFunc(param->handle, m_volumeDuckingLevel);
+               m_volumeLevel = (int) param->level;
+            }
+            else if (m_isDuckingInProgress || dsSetAudioLevelFunc(param->handle, param->level) == dsERR_NONE)
+            {
+              m_volumeLevel = (int) param->level;
+              result = IARM_RESULT_SUCCESS;
+            }
+        } else if( dsSetAudioLevelFunc(param->handle, param->level) == dsERR_NONE) {
+            result = IARM_RESULT_SUCCESS;
+        }
 #ifdef DS_AUDIO_SETTINGS_PERSISTENCE
-            std::string _AudioLevel = std::to_string(param->level);
-            dsAudioPortType_t _APortType = _GetAudioPortType(param->handle);
-            switch(_APortType) {
+        std::string _AudioLevel = std::to_string(param->level);
+        switch(_APortType) {
                 case dsAUDIOPORT_TYPE_SPDIF:
                     printf("%s: port: %s , persist audio level: %f\n",__func__,"SPDIF0", param->level);
                     device::HostPersistence::getInstance().persistHostProperty("SPDIF0.audio.Level",_AudioLevel);
@@ -2966,16 +3004,48 @@ IARM_Result_t _dsSetAudioLevel(void *arg)
                     break;
                 default:
                     break;
-            }
-#endif
-            result = IARM_RESULT_SUCCESS;
         }
+#endif
     }
 
     IARM_BUS_Unlock(lock);
 
     return result;
 
+}
+
+static IARM_Result_t setAudioDuckingAudioLevel(intptr_t handle)
+{
+    float volume = 0;
+    if(m_isDuckingInProgress)
+    {
+         volume = m_volumeDuckingLevel;
+    }
+    else
+    {
+         volume = m_volumeLevel;
+    }
+    if (dsSetAudioLevelFunc == 0)
+    {
+         void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
+         if (dllib) {
+             dsSetAudioLevelFunc = (dsSetAudioLevel_t) dlsym(dllib, "dsSetAudioLevel");
+             if (dsSetAudioLevelFunc) {
+                printf("dsSetAudioLevel_t(int, float ) is defined and loaded \r\n");
+             }
+             else {
+                printf("dsSetAudioLevel_t(int, float ) is not defined \r\n");
+                return IARM_RESULT_INVALID_STATE;
+             }
+             dlclose(dllib);
+         }
+         else {
+             printf("Opening RDK_DSHAL_NAME [%s] failed \r\n", RDK_DSHAL_NAME);
+         }
+    } else {
+         dsSetAudioLevelFunc(handle, volume);
+    }
+    return IARM_RESULT_SUCCESS;
 }
 
 IARM_Result_t _dsSetAudioMute(void *arg)
@@ -2988,12 +3058,20 @@ IARM_Result_t _dsSetAudioMute(void *arg)
     dsError_t ret = dsERR_NONE;
 
     dsAudioSetMutedParam_t *param = (dsAudioSetMutedParam_t *)arg;
+    dsAudioPortType_t _APortType = _GetAudioPortType(param->handle);
+    if(param->mute == false && _APortType == dsAUDIOPORT_TYPE_SPEAKER )
+    {
+       if(IARM_RESULT_SUCCESS != setAudioDuckingAudioLevel(param->handle)){
+           IARM_BUS_Unlock(lock);
+           return IARM_RESULT_INVALID_STATE;
+       }
+    }
+   
     ret = dsSetAudioMute(param->handle, param->mute);
     if (ret == dsERR_NONE) {
 	    m_MuteStatus = param->mute;
 #ifdef DS_AUDIO_SETTINGS_PERSISTENCE
             std::string _mute = param->mute ? "TRUE" : "FALSE";
-            dsAudioPortType_t _APortType = _GetAudioPortType(param->handle);
             switch(_APortType) {
                 case dsAUDIOPORT_TYPE_SPDIF:
                     printf("%s: port: %s , persist audio mute: %s\n",__func__,"SPDIF0", param->mute ? "TRUE" : "FALSE");
@@ -3013,11 +3091,10 @@ IARM_Result_t _dsSetAudioMute(void *arg)
                     break;
                 default:
                     break;
-            }
+    }
 #endif
         result = IARM_RESULT_SUCCESS;
     }
-
     IARM_BUS_Unlock(lock);
 
     return result;
@@ -3114,9 +3191,18 @@ IARM_Result_t _dsEnableAudioPort(void *arg)
     dsError_t ret = dsERR_NONE;
 
     dsAudioPortEnabledParam_t *param = (dsAudioPortEnabledParam_t *)arg;
+
+    dsAudioPortType_t _APortType = _GetAudioPortType(param->handle);
+    if(param->enabled == 1 && _APortType == dsAUDIOPORT_TYPE_SPEAKER )
+    {
+       if(IARM_RESULT_SUCCESS != setAudioDuckingAudioLevel(param->handle)){
+           IARM_BUS_Unlock(lock);
+           return IARM_RESULT_INVALID_STATE;
+       }
+    }
     ret = dsEnableAudioPort(param->handle, param->enabled);
     if(ret == dsERR_NONE) {
-        result = IARM_RESULT_SUCCESS;
+          result = IARM_RESULT_SUCCESS;
     }
 
     std::string isEnabledAudioPortKey("audio.");
