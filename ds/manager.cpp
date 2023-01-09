@@ -96,6 +96,7 @@ Manager::~Manager() {
  */
 void Manager::Initialize()
 {
+	{std::lock_guard<std::mutex> lock(gManagerInitMutex);
 	printf("Entering %s count %d with thread id %lu\n",__FUNCTION__,IsInitialized,pthread_self());
 	
 	if (0 == IsInitialized) {	
@@ -105,13 +106,12 @@ void Manager::Initialize()
 		dsVideoPortInit();
 		dsVideoDeviceInit();
 		
-	{std::lock_guard<std::mutex> lock(gManagerInitMutex);
 		AudioOutputPortConfig::getInstance().load();
 		VideoOutputPortConfig::getInstance().load();
 		VideoDeviceConfig::getInstance().load();
 	}
-	}
 	IsInitialized++;
+	}
 	printf("Exiting %s with thread %lu\n",__FUNCTION__,pthread_self());
 }
 
@@ -137,6 +137,7 @@ void Manager::Initialize()
  */
 void Manager::DeInitialize()
 {
+	{std::lock_guard<std::mutex> lock(gManagerInitMutex);
 	printf("Entering %s count %d with thread id: %lu\n",__FUNCTION__,IsInitialized,pthread_self());
 	if(IsInitialized>0)IsInitialized--;
 	if (0 == IsInitialized) {	
@@ -145,7 +146,6 @@ void Manager::DeInitialize()
 		VideoOutputPortConfig::getInstance().release();
 		AudioOutputPortConfig::getInstance().release();
 
-	{std::lock_guard<std::mutex> lock(gManagerInitMutex);
 		dsVideoDeviceTerm();
 		dsVideoPortTerm();
 		dsAudioPortTerm();
