@@ -536,7 +536,8 @@ dsError_t  dsStoreResolution(dsVideoResolution_t resolution )
 
 	default:
 		printf("Invalid Resolution\n");
-    }   
+    } 
+    return ret;  
     
 }
 /*******************************************************************************************
@@ -568,7 +569,7 @@ dsError_t  dsGetResolution(int handle, dsVideoPortResolution_t *resolution)
         {
 	ret = readResolution(fp,strResolution, SIZE);
         sscanf(strResolution, "%s" "%s",displayType, Resolution);
-	if(strstr(displayType, "HDMI0"))
+	if(strstr(displayType, "HDMI0.resolution"))
 		strcpy (resolution->name, Resolution);
 		 if(strcmp(resolution->name,"480i")==0)
                    {
@@ -604,7 +605,7 @@ dsError_t  dsGetResolution(int handle, dsVideoPortResolution_t *resolution)
 		resolution->frameRate=dsVideoPortHandler[index].resolutionValue.frameRate;
 		strncpy(resolution->name, dsVideoPortHandler[index].resolutionValue.name,strlen(dsVideoPortHandler[index].resolutionValue.name));
 	}
-	return dsERR_GENERAL;
+	return dsERR_NONE;
 }
 /*******************************************************************************************
 FunctionName : dsSetResolution, This function is used to set the resolution
