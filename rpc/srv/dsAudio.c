@@ -5023,9 +5023,13 @@ IARM_Result_t _dsSetMS12AudioProfile(void *arg)
             result = IARM_RESULT_SUCCESS;
         }
     }
-    
-    _dsMS12ProfileSettingOverride(param->handle);
-   
+
+    if(strcmp(param->profile,"Off")) {
+       /* override the user changed MS12 Audio Profile settings if its not OFF profile */
+       printf("%s: override user changed MS12 Audio Profile settings : %s\n", __func__, param->profile);
+       _dsMS12ProfileSettingOverride(param->handle);
+    }
+
     IARM_BUS_Unlock(lock);
     return result;
 }
