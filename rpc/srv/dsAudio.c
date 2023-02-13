@@ -299,7 +299,7 @@ void AudioConfigInit()
         dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
         if (dllib) {
             dsSetAudioLevelFunc = (dsSetAudioLevel_t) dlsym(dllib, "dsSetAudioLevel");
-            if (dsSetAudioGainFunc) {
+            if (dsSetAudioLevelFunc) {
                 printf("dsSetAudioLevel_t(int, float ) is defined and loaded\r\n");
                 std::string _AudioLevel("0");
                 float m_audioLevel = 0;
@@ -3049,7 +3049,7 @@ IARM_Result_t _dsSetAudioLevel(void *arg)
                     device::HostPersistence::getInstance().persistHostProperty("HDMI0.audio.Level",_AudioLevel);
                     break;
                 case dsAUDIOPORT_TYPE_SPEAKER:
-                    printf("%s: port: %s , persist audio level: %f\n",__func__,"SPEAKER0", param->level);
+                   // printf("%s: port: %s , persist audio level: %f\n",__func__,"SPEAKER0", param->level);
                     device::HostPersistence::getInstance().persistHostProperty("SPEAKER0.audio.Level",_AudioLevel);
                     break;
                 case dsAUDIOPORT_TYPE_HEADPHONE:
