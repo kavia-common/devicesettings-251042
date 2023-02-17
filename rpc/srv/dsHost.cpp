@@ -84,6 +84,10 @@ IARM_Result_t dsHostMgr_init()
         mode = device::HostPersistence::getInstance().getProperty("Power.Mode",mode);
         printf("Sleep mode Persistent value is -> %s\n",mode.c_str());
         _SleepMode = stringToEnum(mode);        
+        IARM_Bus_DSMgr_EventData_t eventData = {0};
+        eventData.data.sleepModeInfo.sleepMode = _SleepMode;
+        IARM_Bus_BroadcastEvent(IARM_BUS_DSMGR_NAME,(IARM_EventId_t)IARM_BUS_DSMGR_EVENT_SLEEP_MODE_CHANGED,(void *)&eventData, sizeof(eventData));
+        printf("Broadcast Event IARM_BUS_DSMGR_EVENT_SLEEP_MODE_CHANGED :%d. \n",_SleepMode);
     }
     catch(...)
     {
