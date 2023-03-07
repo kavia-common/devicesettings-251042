@@ -1990,6 +1990,60 @@ void AudioConfigInit()
                }
            }
     }
+
+    /* HDMI digital audio mode settings */
+    handle = 0;
+    if(dsGetAudioPort(dsAUDIOPORT_TYPE_HDMI,0,&handle) == dsERR_NONE) {
+       std::string _AudioModeAuto("FALSE");
+       try {
+          _AudioModeAuto = device::HostPersistence::getInstance().getProperty("HDMI0.AudioMode.AUTO");
+       }
+       catch(...) {
+          try {
+                printf("HDMI0.AudioMode.AUTO not found in persistence store. Try system default\n");
+                _AudioModeAuto = device::HostPersistence::getInstance().getDefaultProperty("HDMI0.AudioMode.AUTO");
+          }
+          catch(...) {
+                   _AudioModeAuto = "FALSE";
+         }
+      }
+      if (_AudioModeAuto.compare("TRUE") == 0)
+      {
+         typedef dsError_t (*dsSetStereoAuto_t)(intptr_t handle, int autoMode);
+         static dsSetStereoAuto_t func = 0;
+         if (func == 0) {
+            void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
+            if (dllib) {
+                func = (dsSetStereoAuto_t) dlsym(dllib, "dsSetStereoAuto");
+                if (func) {
+                    printf("dsSetStereoAuto_t(int, int *) is defined and loaded\r\n");
+                }
+                else {
+                    printf("dsSetStereoAuto_t(int, int *) is not defined\r\n");
+                }
+                dlclose(dllib);
+            }
+            else {
+                    printf("Opening RDK_DSHAL_NAME [%s] failed\r\n", RDK_DSHAL_NAME);
+            }
+        }
+
+        if (func != 0 && handle != NULL)
+        {
+            if (func(handle, 1) == dsERR_NONE)
+            {
+                 printf("dsSetStereoAuto Port HDMI_0 Audio Mode is set to Auto \n");
+            }
+        }
+    }
+    if (NULL != handle) {
+       if (dsSetStereoMode(handle, _srv_HDMI_Audiomode) == dsERR_NONE)
+       {
+          printf("dsSetStereoMode The HDMI Port Audio Settings Mode is %d \r\n",_srv_HDMI_Audiomode);
+       }
+    }
+  }
+
     /* HDMI ARC digital audio mode settings */
     handle = 0;
     if(dsGetAudioPort(dsAUDIOPORT_TYPE_HDMI_ARC,0,&handle) == dsERR_NONE) {
