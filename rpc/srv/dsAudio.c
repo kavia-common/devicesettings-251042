@@ -32,9 +32,11 @@
 #include <sys/types.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <unistd.h>
 #include <iostream>
 #include <string.h>
 #include <pthread.h>
+#include <atomic>
 #include <dlfcn.h>
 #include "dsError.h"
 #include "dsUtl.h"
@@ -63,10 +65,23 @@ static int m_MuteStatus = false;
 static int m_isDuckingInProgress = false;
 
 static pthread_mutex_t dsLock = PTHREAD_MUTEX_INITIALIZER;
+static pthread_mutex_t audioLevelMutex = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t      audioLevelTimerCV = PTHREAD_COND_INITIALIZER;
 int _srv_AudioAuto  = 0;
 dsAudioStereoMode_t _srv_HDMI_Audiomode = dsAUDIO_STEREO_STEREO;
 dsAudioStereoMode_t _srv_SPDIF_Audiomode = dsAUDIO_STEREO_STEREO;
 dsAudioStereoMode_t _srv_HDMI_ARC_Audiomode = dsAUDIO_STEREO_STEREO;
+
+#ifdef DS_AUDIO_SETTINGS_PERSISTENCE
+static std::atomic<bool> persist_audioLevel_timer_threadIsAlive = ATOMIC_VAR_INIT(false);
+static pthread_t persist_audioLevel_timer_threadId;
+static std::atomic<float> audioLevel_cache_spdif = ATOMIC_VAR_INIT(0.0);
+static std::atomic<float> audioLevel_cache_speaker = ATOMIC_VAR_INIT(0.0);
+static std::atomic<float> audioLevel_cache_hdmi = ATOMIC_VAR_INIT(0.0);
+static std::atomic<float> audioLevel_cache_headphone = ATOMIC_VAR_INIT(0.0);
+static std::atomic<bool>  audioLevel_timer_set = ATOMIC_VAR_INIT(false);
+static void* persist_audioLevel_timer_threadFunc(void*arg);
+#endif
 
 #define IARM_BUS_Lock(lock) pthread_mutex_lock(&dsLock)
 #define IARM_BUS_Unlock(lock) pthread_mutex_unlock(&dsLock)
@@ -2253,6 +2268,15 @@ IARM_Result_t dsAudioMgr_init()
 
        }
 
+       #ifdef DS_AUDIO_SETTINGS_PERSISTENCE
+       persist_audioLevel_timer_threadIsAlive=true;
+       int err = pthread_create(&persist_audioLevel_timer_threadId, NULL,persist_audioLevel_timer_threadFunc,NULL);
+       if(err) {
+	   printf("%s Failed to create audio level persistence update timer thread\n",__func__);
+           persist_audioLevel_timer_threadIsAlive=false;
+       }
+       #endif
+
         IARM_BUS_Unlock(lock);  //CID:136568 - Data race condition
     return IARM_RESULT_SUCCESS;
 }
@@ -2261,6 +2285,13 @@ IARM_Result_t dsAudioMgr_init()
 
 IARM_Result_t dsAudioMgr_term()
 {
+    #ifdef DS_AUDIO_SETTINGS_PERSISTENCE
+	if(persist_audioLevel_timer_threadIsAlive){
+		persist_audioLevel_timer_threadIsAlive=false;
+          	pthread_cond_signal(&audioLevelTimerCV);
+		pthread_join(persist_audioLevel_timer_threadId,NULL);
+	}
+    #endif
     return IARM_RESULT_SUCCESS;
 }
 
@@ -3041,24 +3072,51 @@ IARM_Result_t _dsSetAudioLevel(void *arg)
         std::string _AudioLevel = std::to_string(param->level);
         switch(_APortType) {
                 case dsAUDIOPORT_TYPE_SPDIF:
-                    printf("%s: port: %s , persist audio level: %f\n",__func__,"SPDIF0", param->level);
-                    device::HostPersistence::getInstance().persistHostProperty("SPDIF0.audio.Level",_AudioLevel);
+                    if(persist_audioLevel_timer_threadIsAlive) {
+                      audioLevel_cache_spdif = {param->level};
+                    }
+                    else {
+                      device::HostPersistence::getInstance().persistHostProperty("SPDIF0.audio.Level",_AudioLevel);
+                    }
                     break;
                 case dsAUDIOPORT_TYPE_HDMI:
-                    printf("%s: port: %s , persist audio level: %f\n",__func__,"HDMI0", param->level);
-                    device::HostPersistence::getInstance().persistHostProperty("HDMI0.audio.Level",_AudioLevel);
+                    if(persist_audioLevel_timer_threadIsAlive) {
+                      audioLevel_cache_hdmi = {param->level};
+                    }
+                    else {
+                      device::HostPersistence::getInstance().persistHostProperty("HDMI0.audio.Level",_AudioLevel);
+                    }
                     break;
                 case dsAUDIOPORT_TYPE_SPEAKER:
-                   // printf("%s: port: %s , persist audio level: %f\n",__func__,"SPEAKER0", param->level);
-                    device::HostPersistence::getInstance().persistHostProperty("SPEAKER0.audio.Level",_AudioLevel);
+		    if(persist_audioLevel_timer_threadIsAlive) {
+                      audioLevel_cache_speaker = {param->level};
+                    }
+                    else {
+                      device::HostPersistence::getInstance().persistHostProperty("SPEAKER0.audio.Level",_AudioLevel);
+                    }
                     break;
                 case dsAUDIOPORT_TYPE_HEADPHONE:
-                    printf("%s: port: %s , persist audio level: %f\n",__func__,"HEADPHONE0", param->level);
-                    device::HostPersistence::getInstance().persistHostProperty("HEADPHONE0.audio.Level",_AudioLevel);
+                    if(persist_audioLevel_timer_threadIsAlive) {
+                      audioLevel_cache_headphone = {param->level};
+                    }
+                    else {
+                      device::HostPersistence::getInstance().persistHostProperty("HEADPHONE0.audio.Level",_AudioLevel);
+                    }
                     break;
                 default:
                     break;
         }
+	if(persist_audioLevel_timer_threadIsAlive){
+		if(!audioLevel_timer_set){
+                  	pthread_mutex_lock(&audioLevelMutex);
+			audioLevel_timer_set = true;
+                  	if(pthread_cond_signal(&audioLevelTimerCV) != 0){
+                        	printf("Error in signalling pthread CV\n");
+                        }
+                  	pthread_mutex_unlock(&audioLevelMutex);
+                }
+	}
+
 #endif
     }
 
@@ -6835,6 +6893,55 @@ IARM_Result_t _dsGetHDMIARCPortId(void *arg)
     IARM_BUS_Unlock(lock);
     return IARM_RESULT_SUCCESS;
 }
+
+#ifdef DS_AUDIO_SETTINGS_PERSISTENCE
+
+static void* persist_audioLevel_timer_threadFunc(void* arg) {
+	float prev_audioLevel_spdif = 0.0, prev_audioLevel_speaker = 0.0, prev_audioLevel_hdmi = 0.0, prev_audioLevel_headphone = 0.0;
+	printf("%s Audio level persistence update timer thread running...\n",__func__);
+	    while(1){
+              // wait for 3 sec, then update the latest audio level from cache variable
+
+              pthread_mutex_lock(&audioLevelMutex);
+              pthread_cond_wait(&audioLevelTimerCV, &audioLevelMutex);
+              if(!persist_audioLevel_timer_threadIsAlive){
+                break;
+              }
+              sleep(3);
+
+              if(float(audioLevel_cache_spdif) != prev_audioLevel_spdif){
+                printf("%s: port: %s ,persist audio level: %f\n",__func__,"SPDIF0.audio.Level",float(audioLevel_cache_spdif));
+                device::HostPersistence::getInstance().persistHostProperty("SPDIF0.audio.Level",std::to_string(audioLevel_cache_spdif));
+                prev_audioLevel_spdif = float(audioLevel_cache_spdif);
+              }
+              if(float(audioLevel_cache_hdmi) != prev_audioLevel_hdmi){
+                printf("%s: port: %s ,persist audio level: %f\n",__func__,"HDMI0.audio.Level",float(audioLevel_cache_hdmi));
+                device::HostPersistence::getInstance().persistHostProperty("HDMI0.audio.Level",std::to_string(audioLevel_cache_hdmi));
+                prev_audioLevel_hdmi = float(audioLevel_cache_hdmi);
+              }
+              if(float(audioLevel_cache_speaker) != prev_audioLevel_speaker){
+                printf("%s: port: %s ,persist audio level: %f\n",__func__,"SPEAKER0.audio.Level",float(audioLevel_cache_speaker));
+                device::HostPersistence::getInstance().persistHostProperty("SPEAKER0.audio.Level",std::to_string(audioLevel_cache_speaker));
+                prev_audioLevel_speaker = float(audioLevel_cache_speaker);
+              }
+              if(float(audioLevel_cache_headphone) != prev_audioLevel_headphone){
+                printf("%s: port: %s ,persist audio level: %f\n",__func__,"HEADPHONE0.audio.Level",float(audioLevel_cache_headphone));
+                device::HostPersistence::getInstance().persistHostProperty("HEADPHONE0.audio.Level",std::to_string(audioLevel_cache_headphone));
+                prev_audioLevel_headphone = float(audioLevel_cache_headphone);
+              }
+              else{
+                printf("%s Audio level is same as last set value.Not updating persistence\n",__func__);
+              }
+
+              audioLevel_timer_set = false;
+              pthread_mutex_unlock(&audioLevelMutex);
+            }
+
+        pthread_exit(NULL);
+        return NULL;
+}
+
+#endif
 
 /** @} */
 /** @} */
