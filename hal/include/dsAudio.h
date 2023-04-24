@@ -67,6 +67,12 @@ typedef void (*dsAudioFormatUpdateCB_t)(dsAudioFormat_t audioFormat);
  */
 
 /**
+ * @brief Call back fundtion used to notify audio sink Atmos capability change
+ * @param atmosCap current atmos capability of the sink device
+ * @return None
+**/
+typedef void (*dsAtmosCapsChangeCB_t) (dsATMOSCapability_t atmosCaps, bool status);
+/**
  * @brief Initialize the underlying Audio Port sub-system.
  * 
  * This function must initialize all the audio specific output ports. It must return
@@ -910,6 +916,14 @@ dsError_t dsAudioOutRegisterConnectCB(dsAudioOutPortConnectCB_t CBFunc);
  * @retval    ::dsError_t
  */
 dsError_t dsAudioFormatUpdateRegisterCB (dsAudioFormatUpdateCB_t cbFun);
+
+/**
+ * @brief Register for the Atmos capability change event of the sink device
+ * @param [in] cbFun atmos caps update callback function
+ * @return Device Settings error code
+ * @retval    ::dsError_t 
+**/
+dsError_t dsAudioAtmosCapsChangeRegisterCB (dsAtmosCapsChangeCB_t cbFun);
 
 /**
  * @brief To find the HDR capabilities of SoC

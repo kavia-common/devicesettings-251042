@@ -175,7 +175,9 @@ static dsAudioPortType_t _GetAudioPortType(intptr_t handle);
 void _dsAudioOutPortConnectCB(dsAudioPortType_t portType, unsigned int uiPortNo, bool isPortConnected);
 static dsError_t _dsAudioOutRegisterConnectCB (dsAudioOutPortConnectCB_t cbFun);
 void _dsAudioFormatUpdateCB(dsAudioFormat_t audioFormat);
+void _dsAudioAtmosCapsChangeCB(dsATMOSCapability_t atmosCap, bool status);
 static dsError_t _dsAudioFormatUpdateRegisterCB (dsAudioFormatUpdateCB_t cbFun);
+static dsError_t _dsAudioAtmosCapsChangeRegisterCB(dsAtmosCapsChangeCB_t CBFunc);
 static std::string _dsGetCurrentProfileProperty(std::string property);
 static void _dsMS12ProfileSettingOverride(intptr_t handle);
 static std::string _dsGenerateProfileProperty(std::string profile,std::string property);
@@ -2210,10 +2212,9 @@ IARM_Result_t dsAudioMgr_init()
         {
 			_srv_AudioAuto = 0;
         }
-		__TIMESTAMP();printf("The HDMI Audio Auto Setting on startup  is %s \r\n",_AudioModeAuto.c_str());
-                __TIMESTAMP();printf("The HDMI ARC Audio Auto Setting on startup  is %s \r\n",_ARCAudioModeAuto.c_str());
-                __TIMESTAMP();printf("The SPDIF Audio Auto Setting on startup  is %s \r\n",_SPDIFAudioModeAuto.c_str());
-		
+        __TIMESTAMP();printf("The HDMI Audio Auto Setting on startup  is %s \r\n",_AudioModeAuto.c_str());
+        __TIMESTAMP();printf("The HDMI ARC Audio Auto Setting on startup  is %s \r\n",_ARCAudioModeAuto.c_str());
+        __TIMESTAMP();printf("The SPDIF Audio Auto Setting on startup  is %s \r\n",_SPDIFAudioModeAuto.c_str());
 		/* Get the AudioModesettings for SPDIF from Persistence */
 		std::string _SPDIFModeSettings("STEREO");
 		_SPDIFModeSettings = device::HostPersistence::getInstance().getProperty("SPDIF0.AudioMode",_SPDIFModeSettings);
@@ -2392,6 +2393,12 @@ IARM_Result_t _dsAudioPortInit(void *arg)
         if (dsERR_NONE != eRet) {
             printf ("%s: _dsAudioFormatUpdateRegisterCB eRet:%04x", __FUNCTION__, eRet);
         }
+
+		eRet = _dsAudioAtmosCapsChangeRegisterCB (_dsAudioAtmosCapsChangeCB) ;
+        if (dsERR_NONE != eRet) {
+            printf ("%s: _dsAudioAtmosCapsChangeRegisterCB eRet:%04x", __FUNCTION__, eRet);
+        }
+
 
         m_isInitialized = 1;
     }
@@ -5117,7 +5124,6 @@ IARM_Result_t _dsGetMS12AudioProfileList(void *arg)
         {
 	    printf("%s: Total number of supported profiles: %d\n",__FUNCTION__, pList.audioProfileCount);
 	    printf("%s: Profile List: %s\n",__FUNCTION__, pList.audioProfileList);
-
 	    param->profileList.audioProfileCount = pList.audioProfileCount;
 	    strncpy(param->profileList.audioProfileList,pList.audioProfileList,MAX_PROFILE_LIST_BUFFER_LEN);
             result = IARM_RESULT_SUCCESS;
@@ -5221,13 +5227,11 @@ IARM_Result_t _dsSetMS12AudioProfile(void *arg)
             result = IARM_RESULT_SUCCESS;
         }
     }
-
     if(strcmp(param->profile,"Off")) {
        /* override the user changed MS12 Audio Profile settings if its not OFF profile */
        printf("%s: override user changed MS12 Audio Profile settings : %s\n", __func__, param->profile);
        _dsMS12ProfileSettingOverride(param->handle);
     }
-
     IARM_BUS_Unlock(lock);
     return result;
 }
@@ -6358,6 +6362,55 @@ static dsError_t _dsAudioFormatUpdateRegisterCB (dsAudioFormatUpdateCB_t cbFun) 
     return eRet;
 }
 
+void _dsAudioAtmosCapsChangeCB(dsATMOSCapability_t atmosCaps, bool status)
+{
+    IARM_Bus_DSMgr_EventData_t atmos_caps_change_event_data;
+    printf("%s: Atmos caps changed :%d \r\n", __FUNCTION__, atmosCaps);
+    atmos_caps_change_event_data.data.AtmosCapsChange.caps = atmosCaps;
+    atmos_caps_change_event_data.data.AtmosCapsChange.status = status;
+
+    IARM_Bus_BroadcastEvent(IARM_BUS_DSMGR_NAME,
+                           (IARM_EventId_t)IARM_BUS_DSMGR_EVENT_ATMOS_CAPS_CHANGED,
+                           (void *)&atmos_caps_change_event_data,
+                           sizeof(atmos_caps_change_event_data));
+}
+
+static dsError_t _dsAudioAtmosCapsChangeRegisterCB (dsAtmosCapsChangeCB_t cbFun) {
+    dsError_t eRet = dsERR_GENERAL;
+    printf("%s: %d - Inside \n", __FUNCTION__, __LINE__);
+
+	typedef dsError_t (*dsAudioAtmosCapsChangeRegisterCB_t) (dsAtmosCapsChangeCB_t cbFunc);
+    static dsAudioAtmosCapsChangeRegisterCB_t dsAudioAtmosCapsChangeRegisterCBFunc = 0;
+    if (dsAudioAtmosCapsChangeRegisterCBFunc == 0) {
+        void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
+        if (dllib) {
+            dsAudioAtmosCapsChangeRegisterCBFunc = (dsAudioAtmosCapsChangeRegisterCB_t) dlsym(dllib, "dsAudioAtmosCapsChangeRegisterCB");
+            if(dsAudioAtmosCapsChangeRegisterCBFunc == 0) {
+                printf("%s: dsAudioAtmosCapsChangeRegisterCB is not defined %s\r\n", __FUNCTION__, dlerror());
+                eRet = dsERR_GENERAL;
+            }
+            else {
+                printf("%s: dsAudioAtmosCapsChangeRegisterCB is loaded\r\n", __FUNCTION__);
+            }
+            dlclose(dllib);
+        }
+        else {
+            printf("%s: Opening RDK_DSHAL_NAME [%s] failed %s\r\n",
+                   __FUNCTION__, RDK_DSHAL_NAME, dlerror());
+            eRet = dsERR_GENERAL;
+        }
+    }
+    if (0 != dsAudioAtmosCapsChangeRegisterCBFunc) {
+        eRet = dsAudioAtmosCapsChangeRegisterCBFunc (cbFun);
+        printf("%s: dsAudioAtmosCapsChangeRegisterCBFunc registered\r\n", __FUNCTION__);
+    }
+    else {
+        printf("%s: dsAudioAtmosCapsChangeRegisterCBFunc NULL\r\n", __FUNCTION__);
+    }
+
+    return eRet;
+}
+
 IARM_Result_t _dsResetBassEnhancer(void *arg)
 {
    _DEBUG_ENTER();
@@ -6643,7 +6696,6 @@ static std::string _dsGenerateProfileProperty(std::string profile,std::string pr
 
 void _dsMS12ProfileSettingOverride(intptr_t handle)
 {
-
     typedef dsError_t (*dsSetDialogEnhancement_t)(intptr_t handle, int enhancerLevel);
     static dsSetDialogEnhancement_t dsSetDialogEnhancementfunc = 0;
     if (dsSetDialogEnhancementfunc == 0) {
@@ -6829,6 +6881,7 @@ void _dsMS12ProfileSettingOverride(intptr_t handle)
             device::HostPersistence::getInstance().persistHostProperty(_PropertyMode,_SVMode);
             printf("%s: persist surround virtualizer boost value: %d\n",__func__, m_virtualizer.boost);
             device::HostPersistence::getInstance().persistHostProperty(_PropertyBoost,_SVBoost);
+ 
         }
     }
 }
