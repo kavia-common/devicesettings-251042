@@ -111,6 +111,7 @@ void _dsHdmiInSignalChangeCB(dsHdmiInPort_t port, dsHdmiInSignalStatus_t sigStat
 void _dsHdmiInStatusChangeCB(dsHdmiInStatus_t inputStatus);
 void _dsHdmiInVideoModeUpdateCB(dsHdmiInPort_t port, dsVideoPortResolution_t videoResolution);
 void _dsHdmiInAllmChangeCB(dsHdmiInPort_t port, bool allm_mode);
+void _dsHdmiInAviContentTypeChangeCB(dsHdmiInPort_t port, dsAviContentType_t content_type);
 
 static dsHdmiInCap_t hdmiInCap_gs;
 
@@ -477,7 +478,25 @@ IARM_Result_t _dsHdmiInInit(void *arg)
         if(allmChangeCBFunc) {
             allmChangeCBFunc(_dsHdmiInAllmChangeCB);
         }
+        typedef dsError_t (*dsHdmiInRegisterAviContentTypeChangeCB_t)(dsHdmiInAviContentTypeChangeCB_t CBFunc);
+        static dsHdmiInRegisterAviContentTypeChangeCB_t contentTypeChangeCBFunc = 0;
+        if (contentTypeChangeCBFunc == 0) {
+            void *dllib = dlopen(RDK_DSHAL_NAME, RTLD_LAZY);
+            if (dllib) {
+                contentTypeChangeCBFunc = (dsHdmiInRegisterAviContentTypeChangeCB_t) dlsym(dllib, "dsHdmiInRegisterAviContentTypeChangeCB");
+                if(contentTypeChangeCBFunc == 0) {
+                    printf("dsHdmiInRegisterContentTypeChangeCB(dsHdmiInContentTypeChangeCB_t) is not defined\r\n");
+                }
+                dlclose(dllib);
+            }
+            else {
+                printf("Opening RDK_DSHAL_NAME [%s] failed\r\n", RDK_DSHAL_NAME);
+            }
+        }
 
+        if(contentTypeChangeCBFunc) {
+            contentTypeChangeCBFunc(_dsHdmiInAviContentTypeChangeCB);
+        }
 #endif
         IARM_Bus_RegisterCall(IARM_BUS_DSMGR_API_dsHdmiInTerm,                  _dsHdmiInTerm);
         IARM_Bus_RegisterCall(IARM_BUS_DSMGR_API_dsHdmiInGetNumberOfInputs,     _dsHdmiInGetNumberOfInputs);
@@ -789,7 +808,19 @@ void _dsHdmiInAllmChangeCB(dsHdmiInPort_t port, bool allm_mode)
                                 sizeof(hdmi_in_allmMode_eventData));
 
 }
+void _dsHdmiInAviContentTypeChangeCB(dsHdmiInPort_t port, dsAviContentType_t avi_content_type)
+{
+    IARM_Bus_DSMgr_EventData_t hdmi_in_contentType_eventData;
+    __TIMESTAMP();
+    printf("%s:%d - HDMI In Content Type update!!!!!! Port: %d, content type: %d\r\n", __FUNCTION__,__LINE__,port, avi_content_type);
+    hdmi_in_contentType_eventData.data.hdmi_in_content_type.port = port;
+    hdmi_in_contentType_eventData.data.hdmi_in_content_type.aviContentType = avi_content_type;
 
+    IARM_Bus_BroadcastEvent(IARM_BUS_DSMGR_NAME,
+                                (IARM_EventId_t)IARM_BUS_DSMGR_EVENT_HDMI_IN_AVI_CONTENT_TYPE,
+                                (void *)&hdmi_in_contentType_eventData,
+                                sizeof(hdmi_in_contentType_eventData));
+}
 IARM_Result_t _dsGetEDIDBytesInfo (void *arg) 
 {
     errno_t rc = -1;

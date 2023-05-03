@@ -1149,6 +1149,17 @@ typedef enum _dsAudioPortState {
    dsAUDIOPORT_STATE_MAX
 } dsAudioPortState_t;
 
+ /** @addtogroup DSHAL_HDMI_IN_TYPES Device Settings HAL HDMI IN AVI Info Content Type Definitions
+ *  @ingroup DSHAL_HDMI_IN
+ *  @{
+ */
+typedef enum dsAviContentType {
+  dsAVICONTENT_TYPE_GRAPHICS,
+  dsAVICONTENT_TYPE_PHOTO,
+  dsAVICONTENT_TYPE_CINEMA,
+  dsAVICONTENT_TYPE_GAME,
+  dsAVICONTENT_TYPE_INVALID,
+}dsAviContentType_t;
   /** @addtogroup DSHAL_VERSION_TYPES Device Settings HAL VERSION Definitions
  *  @ingroup DSHAL_VERSION
  *  @{

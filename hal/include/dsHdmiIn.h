@@ -279,7 +279,18 @@ typedef void (*dsHdmiInVideoModeUpdateCB_t)(dsHdmiInPort_t port, dsVideoPortReso
  * @return None.
  */
 typedef void (*dsHdmiInAllmChangeCB_t)(dsHdmiInPort_t port, bool allm_mode);
-
+/**
+ * @brief Callback function used to notify applications of HDMI Input Content Type change
+ *
+ * HAL Implementation should call this method to deliver HDMI Input Content Type change 
+ * to the application
+ *
+ * @param port			HDMI Input port 
+ * @param avi_content_type	HDMI port AVI Content Type Info
+ *
+ * @return None.
+ */
+typedef void (*dsHdmiInAviContentTypeChangeCB_t)(dsHdmiInPort_t port, dsAviContentType_t avi_content_type);
 /**
  * @brief Register for the HDMI Input hot plug event.
  * 
@@ -334,6 +345,17 @@ dsError_t dsHdmiInRegisterVideoModeUpdateCB(dsHdmiInVideoModeUpdateCB_t CBFunc);
  * @retval    ::dsError_t
  */
 dsError_t dsHdmiInRegisterAllmChangeCB (dsHdmiInAllmChangeCB_t CBFunc);
+
+/**
+ * @brief Register for the HDMI Input Content type Change event.
+ *
+ * This function is used to register for the HDMI Input content type  Change event.
+ *
+ * @param[in] CBFunc HDMI Input content type change callback function.
+ * @return Device Settings error code
+ * @retval    ::dsError_t
+ */
+dsError_t dsHdmiInRegisterAviContentTypeChangeCB (dsHdmiInAviContentTypeChangeCB_t CBFunc);
 
 bool dsIsHdmiARCPort (int iPort);
 
