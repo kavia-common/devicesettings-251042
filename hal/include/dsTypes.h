@@ -684,6 +684,12 @@ typedef struct _dsVideoPortTypeConfig_t {
 #define HDCP_KEY_MAX_SIZE  (4*1024)
 
 /**
+ * defines the maximum size of buffer to hold ms12 config type details
+ * Ex: CONFIG_Z, CONFIG_X, CONFIG_Y etc.
+ */
+#define MS12_CONFIG_BUF_SIZE 16
+
+/**
  * Enumeration defines all of the standard HDR types.
  * Each bit of uint32_t represent a standard. 
  * If a device supports multiple standards, the capability is the bitwise OR

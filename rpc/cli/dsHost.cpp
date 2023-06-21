@@ -224,5 +224,39 @@ dsError_t dsGetHostEDID( unsigned char *edid, int *length)
     }
 }
 
+dsError_t dsGetMS12ConfigType(const char *ms12ConfigType)
+{
+   errno_t rc = -1;
+   IARM_Result_t rpcRet = IARM_RESULT_SUCCESS;
+   dsError_t ret = dsERR_NONE;
+   _DEBUG_ENTER();
+
+   dsMS12ConfigTypeParam_t param;
+
+   rpcRet = IARM_Bus_Call(IARM_BUS_DSMGR_NAME,
+                                                        (char *)IARM_BUS_DSMGR_API_dsGetMS12ConfigType,
+                                                        (void *)&param,
+                                                        sizeof(param));
+   if (IARM_RESULT_SUCCESS == rpcRet)
+   {
+       if (param.result == dsERR_NONE) {
+	  rc = strcpy_s((char*)ms12ConfigType, MS12_CONFIG_BUF_SIZE, param.configType);
+          if(rc!=EOK)
+          {
+              ret = dsERR_GENERAL;
+              ERR_CHK(rc);
+          }
+       } else {
+            printf("%s: Fecthing the MS12 config failed\n", __FUNCTION__);
+            ret = dsERR_GENERAL;
+       }
+   } else {
+        ret = dsERR_GENERAL;
+   }
+
+   return ret;
+}
+
+
 /** @} */
 /** @} */

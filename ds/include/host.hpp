@@ -102,7 +102,7 @@ public:
     std::string getDefaultVideoPortName();
     std::string getDefaultAudioPortName();
     void getCurrentAudioFormat(dsAudioFormat_t &audioFormat);
-
+    void getMS12ConfigDetails(std::string &configType);
 private:
 	Host();
 	virtual ~Host();

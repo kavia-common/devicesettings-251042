@@ -63,7 +63,7 @@ IARM_Result_t _dsGetVersion(void *arg);
 IARM_Result_t _dsSetVersion(void *arg);
 IARM_Result_t _dsGetSocIDFromSDK(void *arg);
 IARM_Result_t _dsGetHostEDID(void *arg);
-
+IARM_Result_t _dsGetMS12ConfigType(void *arg);
 
 static dsSleepMode_t _SleepMode = dsHOST_SLEEP_MODE_LIGHT;
 
@@ -71,7 +71,6 @@ using namespace std;
 
 static string enumToString( dsSleepMode_t mode );
 static dsSleepMode_t stringToEnum ( string mode );
-
 #define DSHAL_API_VERSION_MAJOR_DEFAULT     1 
 #define DSHAL_API_VERSION_MINOR_DEFAULT     0
 
@@ -102,6 +101,7 @@ IARM_Result_t dsHostMgr_init()
         IARM_Bus_RegisterCall(IARM_BUS_DSMGR_API_dsSetVersion,_dsSetVersion);
         IARM_Bus_RegisterCall(IARM_BUS_DSMGR_API_dsGetSocIDFromSDK,_dsGetSocIDFromSDK);
 	IARM_Bus_RegisterCall(IARM_BUS_DSMGR_API_dsGetHostEDID,_dsGetHostEDID);
+	IARM_Bus_RegisterCall(IARM_BUS_DSMGR_API_dsGetMS12ConfigType,_dsGetMS12ConfigType);
 
         
         uint32_t  halVersion = 0x10000;
@@ -276,6 +276,37 @@ IARM_Result_t _dsSetVersion(void *arg)
     return ret;
 }
 
+IARM_Result_t _dsGetMS12ConfigType(void *arg)
+{
+   _DEBUG_ENTER();
+   IARM_Result_t ret = IARM_RESULT_INVALID_STATE;
+   dsMS12ConfigTypeParam_t *param = (dsMS12ConfigTypeParam_t*) arg;
+   dsError_t retValue = dsERR_NONE;
+   string ms12ConfigType;
+   errno_t rc = -1;
+
+   printf("Read default platform ms12 config type\n");
+   try {
+       ms12ConfigType = device::HostPersistence::getInstance().getDefaultProperty("MS12.Config.Type");
+       printf("MS12 config type %s\n", ms12ConfigType.c_str());
+   }
+   catch(...){
+	printf("Failed to retrieve config from default persistace, default to NONE");
+	ms12ConfigType = "CONFIG_NONE";
+   }
+   if (retValue == dsERR_NONE) {
+       rc = strcpy_s(param->configType, MS12_CONFIG_BUF_SIZE, ms12ConfigType.c_str());
+       if(rc!=EOK)
+       {
+            param->result = dsERR_GENERAL;
+            ERR_CHK(rc);
+       } else {
+            param->result = dsERR_NONE;
+	    ret = IARM_RESULT_SUCCESS;
+       }
+    }
+    return ret; 
+}
 IARM_Result_t _dsGetSocIDFromSDK(void *arg)
 {
     dsGetSocIDFromSDKParam_t *param = (dsGetSocIDFromSDKParam_t*) arg;

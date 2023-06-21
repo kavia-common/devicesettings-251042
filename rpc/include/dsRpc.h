@@ -260,6 +260,7 @@ extern "C" {
 #define IARM_BUS_DSMGR_API_dsSetVersion				"dsSetVersion"
 #define IARM_BUS_DSMGR_API_dsGetSocIDFromSDK               "dsGetSocIDFromSDK"
 #define IARM_BUS_DSMGR_API_dsGetHostEDID               "dsGetHostEDID"
+#define IARM_BUS_DSMGR_API_dsGetMS12ConfigType         "dsGetMS12ConfigType"
 
 /*
  * Declare Reset MS12 setting  Interface  API names
@@ -617,6 +618,10 @@ typedef struct _dsDisplayGetEDIDBytesParam_t {
     unsigned char bytes[1024];
 } dsDisplayGetEDIDBytesParam_t;
 
+typedef struct _dsMS12ConfigTypeParam_t {
+   dsError_t result;
+   char configType[MS12_CONFIG_BUF_SIZE]; 
+}dsMS12ConfigTypeParam_t;
 typedef struct _dsFPDTimeParam
 {
     dsFPDTimeFormat_t eTime;

@@ -64,7 +64,6 @@ extern "C" {
 
 #define EDID_DATA_SIZE 256
 #define EDID_MAX_DATA_SIZE 512
-  
 /** @addtogroup DSHAL_HOST_API Device Settings HAL Host Public API
  *  @ingroup devicesettingshalapi
  *
@@ -201,6 +200,15 @@ dsError_t dsGetSocIDFromSDK(char *socID);
  */
 dsError_t dsGetHostEDID(unsigned char *edid, int *length);
 
+
+/**
+ * @brief This function is used to get the MS12 config platform supports.
+ * @param[out] ms12 config type.
+ * @return Device Settings error code
+ * @retval dsERR_NONE If sucessfully dsGetMS12ConfigType api has read the ms12 configType from persistance
+ * @retval dsERR_GENERAL General failure.
+ */
+dsError_t dsGetMS12ConfigType(const char *configType);
 /**
  * @}
  */

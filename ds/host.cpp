@@ -600,6 +600,32 @@ namespace device
        }
    }
 
+    /**
+     * @fn Host::getMS12ConfigDetails(std::string &configType)
+     * @brief This API is used to retrieve the ms12 config supported by platform.
+     *
+     * If return is not equal to dsERR_NONE, it will throw the ret to IllegalArgumentException Handler and
+     * it will pass the message as "No message for this exception" with the value of "dsERR_INVALID_PARAM" from dsError type.
+     *
+     * @param[in] ms12 config type.
+     *
+     * @return None
+     */
+   void Host::getMS12ConfigDetails(std::string &configType)
+   {
+       dsError_t ret = dsERR_NONE;
+       char type[MS12_CONFIG_BUF_SIZE];
+       ret = dsGetMS12ConfigType(type);
+       if (ret == dsERR_NONE)
+       {
+           configType.assign(type);
+       }
+       else
+       {
+           throw Exception(ret);
+       }
+   }
+
    void Host::setAudioAtmosOutputMode(bool enable)
    {
        dsError_t ret = dsERR_NONE;
